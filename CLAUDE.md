@@ -143,6 +143,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - Fuentes al pie (Diego, 28-11): solo la cita, como en las tablas del informe (autores, instituciones, «elaboración propia»,
   «libro de cálculo del proyecto»), más la marca de supuesto o simulación si corresponde. **Nunca «informe final» como fuente** ni
   explicaciones de método en el pie. El FODA cierra con los tres temas del cruce (Tabla 2.6), no con «fijar el precio».
+- Guía del profesor (Orientaciones académicas Fases 1, 2 y 3): fuentes con su formato, «Fuente: INE (2025). Título.»,
+  «Fuente: Elaboración propia con base en…», «Fuente: Encuesta del equipo, n = 196, 2026», «Fuente: Entrevistas a expertos, 2026»;
+  siglas explicadas la primera vez; beneficios y no características en la propuesta de valor; competidores con 3 a 5 atributos y una
+  frase de diferenciación; el contexto cierra con una frase que interpreta los datos.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 

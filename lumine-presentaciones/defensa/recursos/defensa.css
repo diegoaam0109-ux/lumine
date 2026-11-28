@@ -458,3 +458,4 @@ body{font-family:Archivo,sans-serif}
 .acciones li span{display:flex;flex-direction:column}
 .acciones li small{font:400 28px/1.25 Archivo,sans-serif;color:var(--gris-p);margin-top:4px}
 .acciones li{padding:20px 0;align-items:flex-start}
+.p-tit .sub{max-width:860px}
