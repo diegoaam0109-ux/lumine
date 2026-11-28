@@ -832,6 +832,37 @@ lam('negro', '''<img class="foto" src="img/segmento-oscuro.jpg" alt=""><div clas
     ['<b>Diego:</b> Lumine Motors.', '<b>[Clic] Torres:</b> Tu mismo auto,', '<b>[Clic] Lukas:</b> ahora híbrido. Muchas gracias.'],
     'Cierre: Lumine Motors, tu mismo auto, ahora híbrido', turnos={'Diego': 3, 'Torres': 3, 'Lukas': 4}, clase='cierre')
 
+# =========================================================================== Guion oral (generador/guion.py)
+import sys
+sys.path.insert(0, AQUI)
+from guion import G, RECORTE, PREGUNTAS
+PPM = 130
+def _palabras(t):
+    t = re.sub(r'\[[^\]]*\]', ' ', t); t = re.sub(r'<b>\w+:</b>', ' ', t); t = re.sub(r'<[^>]+>', ' ', t)
+    return len([w for w in H.unescape(t).split() if re.search(r'\w', w)])
+def _segundos(t):
+    extra = 2 if 'silencio de 2 segundos' in t else 0
+    return _palabras(t) / PPM * 60 + t.count('[Clic') * 1 + t.count('[PAUSA') * 1.5 + extra
+def _marcas(t):
+    t = re.sub(r'\[PAUSA[^\]]*\]', lambda m: f'<span style="color:#ffd38a">{m.group(0)}</span>', t)
+    t = re.sub(r'\[(?!PAUSA)[^\]]*\]', lambda m: f'<span style="color:#7fc8e6;font-style:italic">{m.group(0)}</span>', t)
+    return t.replace(' / ', ' <span style="color:#7fc8e6">/</span> ')
+usados = set()
+for s_ in L:
+    g = G.get(s_['titulo']); assert g, 'falta guion para: ' + s_['titulo']
+    usados.add(s_['titulo'])
+    s_['notas'] = [_marcas(p) for p in g]
+    hablantes = re.findall(r'<b>(\w+):</b>', ' '.join(g))
+    if hablantes:
+        tu = {}
+        for p in g:
+            m = re.match(r'<b>(\w+):</b>', p); tu[m.group(1)] = tu.get(m.group(1), 0) + _segundos(p)
+        s_['turnos'] = {k: round(v) for k, v in tu.items()}; s_['sec'] = sum(s_['turnos'].values())
+        s_['who'] = ' · '.join(dict.fromkeys(hablantes))
+    else:
+        s_['sec'] = round(_segundos(' '.join(g)))
+assert usados == set(G), 'guion sin lámina: ' + str(set(G) - usados)
+
 # =========================================================================== Anexos
 A = []
 def anexo(code, titulo, pregunta, claves, cuerpo, fuente_, fondo='blanco'):
@@ -1014,7 +1045,10 @@ for k, a in enumerate(A):
     slides.append(dict(title=f'{a["code"]} {a["titulo"]}', frame=f'laminas.html?embed&v={V}#lamina-{n}', preview=f'laminas.html?embed&todo&v={V}#lamina-{n}',
                        notes=f'<p>Anexo {a["code"]}: {a["pregunta"]}</p>'))
     annex.append(dict(code=a['code'], title=f'{a["code"]} {a["titulo"]}', question=a['pregunta'], keywords=a['claves'], slide=n))
-deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, oradores=['Diego', 'Torres', 'Lukas'], slides=slides, annex=annex)
+pos = {s_['titulo']: i for i, s_ in enumerate(L, 1)}
+recorte = [dict(n=pos[t], title=t, sec=L[pos[t] - 1]['sec'], motivo=m) for t, m in RECORTE]
+preguntas = [dict(quien=q, pregunta=pr, respuesta=r, anexo=a) for q, pr, r, a in PREGUNTAS]
+deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, oradores=['Diego', 'Torres', 'Lukas'], ppm=PPM, slides=slides, annex=annex, recorte=recorte, preguntas=preguntas)
 js = 'window.DECK = ' + json.dumps(deck, ensure_ascii=False, indent=1) + ';\n'
 open(os.path.join(DEF, 'deck-data.js'), 'w').write(js)
 

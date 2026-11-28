@@ -31,6 +31,16 @@ section .txt p+p{margin-top:8px}
 .anexos{margin-top:28px}
 .anexos li{list-style:none;border-top:1px solid var(--linea);padding:8px 0}
 .anexos b{color:var(--ac);font:700 16px ArchivoC,sans-serif;margin-right:8px}
+section .txt u{text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:3px}
+section .txt b{color:var(--ac)}
+.bloque{margin-top:34px}
+.bloque h3{font:400 22px/1.2 Michroma,sans-serif;text-transform:uppercase;margin-bottom:10px}
+.bloque li{list-style:none;border-top:1px solid var(--linea);padding:10px 0}
+.bloque li b{font:700 16px ArchivoC,sans-serif;color:var(--ac);margin-right:8px}
+.bloque .q{font-weight:700}
+.bloque .r{margin-top:4px}
+.bloque .meta{font:500 13px ArchivoSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+@media print{.bloque{break-inside:auto}.bloque li{break-inside:avoid}}
 @media (max-width:600px){.resumen{grid-template-columns:1fr 1fr}section .txt{margin-left:0}}
 @media print{body{padding:0;font-size:12.5px}h1,h1 em{font-size:26px}section{padding:10px 0}.resumen b{font-size:24px}@page{size:A4;margin:16mm 14mm}}
 </style></head>
@@ -47,11 +57,18 @@ section .txt p+p{margin-top:8px}
   const mmss = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
   let h = '<div class="resumen"><div><b>' + mmss(total) + '</b><span>Total</span></div>' +
     D.oradores.map(o => '<div><b>' + mmss(t[o] || 0) + '</b><span>' + o + '</span></div>').join('') + '</div>' +
-    '<p class="nota">' + main.length + ' láminas y ' + D.annex.length + ' anexos. «[Clic]» marca cada paso dentro de la lámina. Las cifras salen del informe final.</p>';
+    '<p class="nota">' + main.length + ' láminas y ' + D.annex.length + ' anexos. Tiempo calculado a ' + (D.ppm || 130) + ' palabras por minuto, más los clics y las pausas. Marcas: «/» pausa breve, [PAUSA 1.5s] dejar procesar un dato, [Clic: …] lo que aparece, subrayado para el énfasis. Las cifras exactas están en pantalla; al hablar se dicen como magnitud.</p>';
   main.forEach((s, i) => {
     h += '<section><header><span class="n">' + (i + 1) + '</span><h2>' + s.title + '</h2><span class="quien">' + s.who + ' · ' + s.sec + ' s</span></header>' +
       '<div class="txt">' + s.notes + '</div></section>';
   });
+  if (D.recorte) {
+    let acum = 0;
+    h += '<div class="bloque"><h3>Versión recortable</h3><p class="nota">Si la comisión reduce el tiempo, estas láminas pasan al anexo, en este orden.</p><ul>' +
+      D.recorte.map(r => { acum += r.sec; return '<li><b>' + r.n + '</b>' + r.title + ' <span class="meta">· ' + r.sec + ' s · acumulado ' + mmss(acum) + '</span><br><span class="nota">' + r.motivo + '</span></li>'; }).join('') + '</ul></div>';
+  }
+  if (D.preguntas) h += '<div class="bloque"><h3>Preguntas difíciles</h3><p class="nota">Respuesta de 20 a 30 segundos; entre paréntesis, el anexo que la respalda.</p><ul>' +
+    D.preguntas.map(q => '<li><span class="meta">Responde ' + q.quien + ' · ' + q.anexo + '</span><p class="q">' + q.pregunta + '</p><p class="r">' + q.respuesta + '</p></li>').join('') + '</ul></div>';
   h += '<ul class="anexos"><li><p class="ceja">Anexos para las preguntas</p></li>' +
     D.annex.map(a => '<li><b>' + a.code + '</b>' + a.title.replace(a.code + ' ', '') + ' · ' + a.question + '</li>').join('') + '</ul>';
   m.insertAdjacentHTML('beforeend', h);

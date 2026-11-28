@@ -152,6 +152,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   con los videos de la Fase 3 (`fase3/video/pagina.mp4`, `habilita.mp4`) sobre la lámina y un QR a cada demo publicada.
 - Sensibilidad en barras (cuánto mueve el VAN cada variable); la tabla de colores quedó en el anexo A16. Sin nombres de los
   expositores en la conclusión. Cierre centrado con el logo, «ahora híbrido.» con resplandor y los autos del segmento.
+- Guion oral en `defensa/generador/guion.py` (fuente única de las notas), con la skill `guion-defensa-grupal` como referencia:
+  apertura con gancho (dato del colectivo) antes del saludo, relevos sin «te paso la palabra», cifras habladas como magnitud
+  (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
+  preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa):
+  18:33 en total, Diego 6:23, Torres 6:18 y Lukas 5:52. Pasada con `revisar-tics-ia`.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 

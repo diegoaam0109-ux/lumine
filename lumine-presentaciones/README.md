@@ -119,6 +119,8 @@ ruta de 213 km en la parte superior) y el sistema tipográfico de la Fase 4. 41 
 - **Contenido único:** `defensa/generador/armar.py` (titulares, cifras, fuentes, pasos por clic, orador, tiempo y guion de
   cada lámina). Se edita ahí y se regenera con `python3 lumine-presentaciones/defensa/generador/armar.py`; escribe
   `laminas.html` y `deck-data.js`. Toda cifra sale del informe final.
+- **Guion:** `defensa/generador/guion.py`, una entrada por lámina con su titular como clave; `armar.py` lo vuelve notas del orador,
+  calcula el tiempo de cada lámina desde las palabras y agrega la versión recortable y las preguntas difíciles a `guion.html`.
 - **Cifras:** `python3 defensa/generador/verificar_cifras.py informe.txt` busca cada cifra de las láminas y del guion, tal
   cual, en el texto del informe (que no se sube) y revisa los términos prohibidos.
 - **Expertos:** nombre, cargo, foto y logo en `defensa/expertos/` (`expertos.json`), públicos con su autorización.
