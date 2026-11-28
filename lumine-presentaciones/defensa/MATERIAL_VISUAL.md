@@ -39,7 +39,7 @@ Las fotos de personas y los documentos del curso no se suben al repositorio (es 
 
 **Notas de uso:**
 
-- Fotos y logos de expertos: versiones vigentes en `privado/expertos/`; las reemplazadas quedan en `privado/expertos/anteriores/`. La foto vigente de Alfonso Cádiz es la segunda que subieron.
+- Fotos y logos de expertos: versiones vigentes en `privado/expertos/`; las reemplazadas quedan en `privado/expertos/anteriores/`. Para uno de los expertos vale la segunda foto que subieron (detalle en `privado/`).
 - Renders de WhatsApp: llegaron comprimidos (1600 × 900). Hay dos versiones en `material/claros/`: la original y una reescalada a 2560 px (`-2560.jpg`, Lanczos con enfoque suave). El reescalado mejora los bordes pero no agrega detalle: a pantalla completa, usar la `-2560`; en tamaño mediano o menor, cualquiera de las dos.
 - Los cinco expertos van con foto, nombre y cargo (lo de «uno solo por su cargo» fue un error de transcripción).
 
