@@ -8,8 +8,8 @@ import hashlib, json, math, os, re, html as H
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DEF = os.path.dirname(AQUI)
-N_MAIN = 41
-PARADAS = [('Problema', 2), ('Entorno', 7), ('Evidencia', 13), ('Plan', 22), ('Números', 29), ('Decisión', 39)]
+N_MAIN = 43
+PARADAS = [('Problema', 2), ('Entorno', 7), ('Evidencia', 13), ('Plan', 22), ('Números', 31), ('Decisión', 41)]
 
 # ---------------------------------------------------------------- piezas comunes
 def ruta(n):
@@ -95,13 +95,13 @@ def gauge(cx, cy, R, vmax, marca, valor, lbl):
             f'<g class="aguja" style="--rot:{rot:.2f}deg;transform-origin:{cx}px {cy}px"><path d="M{cx - 10} {cy - R + 150} L{cx} {cy - R + 44} L{cx + 10} {cy - R + 150} Z"/></g>')
 
 # ---------------------------------------------------------------- fuentes que se repiten
-F_INF = 'Fuente: elaboración propia con el libro de cálculo del proyecto.'
-F_ENC = 'Fuente: encuesta del equipo, n = 196, corte del 12 de noviembre de 2026. Muestra no probabilística: resultados indicativos.'
-F_COL = 'Fuente: Garretón, Emol (2026b). Kilometraje y rendimiento: supuesto del equipo.'
+F_INF = 'Fuente: Elaboración propia.'
+F_ENC = 'Fuente: Encuesta del equipo, n = 196, 2026. Muestra no probabilística: resultados indicativos.'
+F_COL = 'Fuente: Garretón (2026b). Combustibles se disparan: los nuevos precios por región. Emol. Kilometraje y rendimiento: supuesto del equipo.'
 
 L = []   # láminas principales
-def lam(fondo, cuerpo, who, sec, notas, titulo, turnos=None, ruta_n=True, clase=''):
-    L.append(dict(fondo=fondo, cuerpo=cuerpo, who=who, sec=sec, notas=notas, titulo=titulo, turnos=turnos, ruta=ruta_n, clase=clase))
+def lam(fondo, cuerpo, who, sec, notas, titulo, turnos=None, ruta_n=True, clase='', extra=None):
+    L.append(dict(fondo=fondo, cuerpo=cuerpo, who=who, sec=sec, notas=notas, titulo=titulo, turnos=turnos, ruta=ruta_n, clase=clase, extra=extra or {}))
 
 # Expertos: nombre, cargo, foto y logo, públicos con su autorización (defensa/expertos/).
 EXPERTOS = {e['eje']: e for e in json.load(open(os.path.join(DEF, 'expertos', 'expertos.json'), encoding='utf-8'))}
@@ -126,7 +126,7 @@ lam('negro', f'''<img class="foto" src="img/rayos-oscuro.jpg" alt="">
 <header class="barra"><span class="lg" data-logo="40"></span><span>Defensa final</span><span>ICMA 1001 · Grupo 1</span><span class="der">Ruta 213 · <b>0</b> km</span></header>
 <div class="p-tit"><p class="rot">Informe final · Taller Integrador II</p>
 <h1 class="tit">Tu mismo auto, <em>ahora híbrido.</em></h1>
-<p class="sub">Plan de negocios de un taller que hibridaría autos a combustión en uso</p></div>
+<p class="sub">Un taller que hibridaría autos a combustión en uso para que gasten menos bencina sin cambiarlos</p></div>
 <svg class="osc" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true"><g class="mueve m1"><path class="t1" d="{onda(0, 58, 96)}" pathLength="1"/></g><g class="mueve m2"><path class="t2" d="{onda(.02, 50, 158)}" pathLength="1"/></g></svg>
 <div class="osc-et"><span><i class="c1"></i>Consumo · auto original</span><span><i class="c2"></i>Consumo · con el kit</span></div>
 <footer class="pie">Diego Alarcón · Benjamín Torres · Lukas Verdugo<span>Profesor guía Roberto Brito · UNAB · diciembre de 2026</span></footer>
@@ -150,8 +150,8 @@ lam('blanco', cab('01 · El problema', 'Contexto', 'La bencina subió $370 por l
   <p class="leyenda" style="max-width:none">por litro, de una sola vez: la mayor alza de combustibles desde que existen registros.</p>
   <div style="margin-top:20px">{salto()}</div></div>
  {kpis([('Más de 99%', 'del transporte depende de derivados del petróleo', 1),
-        ('2035', 'desde ese año solo se venderían livianos cero emisiones: la meta mira al auto nuevo', 2)])}
-</div></div>''' + fuente('Fuente: Garretón, Emol (2026a; 2026b); Ministerio de Energía (2021).'),
+        ('2035', 'desde ese año solo se venderían livianos cero emisiones', 2)])}
+</div><p class="nota" data-f="2" style="position:absolute;left:1080px;right:0;bottom:0;font-size:32px">La bencina se encareció de golpe y la transición mira al auto nuevo, no al que ya circula.</p></div>''' + fuente('Fuentes: Garretón (2026a y 2026b). Emol; Ministerio de Energía (2021). Estrategia Nacional de Electromovilidad.'),
     'Torres', 25,
     ['El 26 de marzo la bencina de 93 subió $370 por litro de una sola vez, la mayor alza de combustibles desde que existen registros. En la Región Metropolitana pasó de $1.168,9 a $1.538,9.',
      '[Clic] Chile importa casi todo el petróleo que consume, y el transporte depende en más de 99% de sus derivados. [Clic] El Estado fijó 2035 para vender solo vehículos livianos cero emisiones, pero esa meta mira al auto que se va a vender, no al que ya circula.'],
@@ -164,7 +164,7 @@ lam('blanco', cab('01 · El problema', 'A quién afecta', 'Quien trabaja con su 
   {kpis([('$7.400', 'más por jornada con 200 km diarios <span class="marca">supuesto</span>', 1),
         ('$13.990.000', 'el eléctrico más barato: unos 20 meses del ingreso mediano', 2)]).replace('<dl class="kpis">', '<dl class="kpis" style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:20px">')}</div>
  {foto('aplicacion-dia')}
-</div></div>''' + fuente('Fuente: INE (2025 y 2026); Autofact (2026). Autos de aplicación: estimación del equipo.'),
+</div></div>''' + fuente('Fuentes: INE (2025). Parque de vehículos en circulación 2024; INE (2026). Encuesta Suplementaria de Ingresos 2025; Autofact (2026). Los autos eléctricos más baratos en Chile en 2026. Autos de aplicación: estimación del equipo.'),
     'Torres', 30,
     ['El alza pesa más sobre quien usa el auto para trabajar, porque para esa persona la bencina es un costo diario que no puede postergar. En la Región Metropolitana son unos 162.780 vehículos: taxis, colectivos y autos de aplicación.',
      '[Clic] Con 200 kilómetros al día, el alza de marzo significó unos $7.400 más por jornada. [Clic] Y cambiar de auto no está a su alcance: el eléctrico más barato cuesta $13.990.000, unos 20 meses del ingreso mediano.'],
@@ -196,7 +196,7 @@ lam('blanco', cab('01 · El problema', 'Cómo se resuelve hoy', 'Las salidas act
  <div><p class="via">Modificación informal</p>{PROH}<p class="corte">Sin certificar</p><p class="det">Ni revisión técnica ni seguro</p></div>
  <div class="nada"><p class="via">No hacer nada</p>{ALZA}<p class="corte">Pagar cada alza</p></div></div>
  <p class="nota" style="position:absolute;left:0;right:0;bottom:0" data-f="1">Se transfieren 3,4 usados por cada auto nuevo, y el auto con años no tiene salida formal.</p>
-</div>''' + fuente('Fuente: Ministerio de Energía (2026b); Gasco (s.f.); Subsecretaría de Transportes (2026a); CAVEM (2026).'),
+</div>''' + fuente('Fuentes: Ministerio de Energía (2026b). Programa Mi Taxi Eléctrico; Gasco (s.f.). Convierte tu auto a gas; Subsecretaría de Transportes (2026a). Certificación de vehículos a gas; CAVEM (2026). Informe de transferencias e inscripciones de vehículos.'),
     'Torres', 25,
     ['Ese conductor tiene hoy cuatro salidas. El eléctrico con subsidio exige entregar su auto y aportar $8.092.400, y en la Región Metropolitana los cupos están cerrados. La conversión a gas de Gasco y Abastible solo admite autos con hasta siete años desde su primera inscripción. La modificación informal no se puede certificar. Y la mayoría elige no hacer nada.',
      '[Clic] En un país que transfiere 3,4 usados por cada auto nuevo, el auto con años queda sin una salida formal.'],
@@ -205,11 +205,11 @@ lam('blanco', cab('01 · El problema', 'Cómo se resuelve hoy', 'Las salidas act
 lam('negro', cab('01 · La solución', 'Propuesta de valor', 'Dos motores eléctricos atrás', 'y el motor original, intacto') + f'''
 <div class="zona"><div class="kitimg"><img src="img/kit-oscuro.jpg" alt=""></div>
  <div class="kit-et"><span style="left:20px"><b>01</b>Unidad de control</span><span style="left:410px"><b>02</b>Batería 2,14 kWh</span><span style="left:770px"><b>03</b>Dos motores en rueda</span></div>
- <div style="position:absolute;left:1190px;right:0;top:0">{kpis([('4.000 W <small>o</small> 6.000 W', 'motores de Esencial y Plus; batería de litio-titanato, sin enchufe', 1),
-   ('$153.286 <small>al mes</small>', 'ahorro del colectivo con Plus (18,0%); Esencial: $123.480 (14,5%) <span class="marca">simulación</span>', 2)])}
-  <p class="nota" data-f="2" style="font-size:30px;margin-top:8px">El motor original, el freno y el ABS no se tocan.</p></div>
+ <div style="position:absolute;left:1190px;right:0;top:0"><p class="rot">Para quien trabaja con su auto</p>{kpis([('$153.286 <small>al mes</small>', 'menos en bencina para el colectivo con Plus (18,0%); Esencial: $123.480 (14,5%) <span class="marca">simulación</span>', 1),
+   ('Sin enchufe', 'la batería se carga al frenar: no depende de una red de carga', 2)])}
+  <p class="nota" data-f="2" style="font-size:30px;margin-top:4px">Mismo auto: motor, transmisión y frenos originales.</p></div>
  <p class="cred" style="right:auto;left:0;bottom:-4px;color:var(--gris)">Imagen ilustrativa</p>
-</div>''' + fuente('Fuente: elaboración propia. Ahorro: simulación del equipo, sin medición en autos chilenos.'),
+</div>''' + fuente('Fuente: Elaboración propia. Ahorro: simulación del equipo, sin medición en autos chilenos.'),
     'Torres', 30,
     ['Lumine sería un taller que hibrida el auto que el cliente ya tiene. El kit suma dos motores eléctricos en las ruedas traseras, una batería de litio-titanato de 2,14 kWh que se carga al frenar y una unidad de control calibrada para cada modelo. No toca el motor, la transmisión ni la alimentación.',
      '[Clic] Hay dos versiones: Esencial, con motores de 4.000 watts, y Plus, con 6.000. [Clic] En nuestra simulación, el colectivo de referencia ahorraría $153.286 al mes con Plus, un 18,0%. Es una estimación que el proyecto experimental tiene que medir. Y el freno, el ABS y el control de estabilidad originales se conservan.'],
@@ -230,7 +230,7 @@ lam('blanco', cab('02 · El entorno', 'PESTEL', 'Entorno favorable moderado:', '
  <div><p class="rot">Balance ponderado</p><p class="prota" style="font-size:150px">+{cuenta(1.85, 2, esp=.8)}</p>
   <div data-f="1" style="margin-top:18px"><p class="rot" style="color:var(--fg)">Oportunidades</p><p class="leyenda" style="font-size:28px;margin-top:6px">Tecnología madura · el conductor conserva su auto</p></div>
   <div data-f="2" style="margin-top:18px"><p class="rot" style="color:var(--fg)">Amenazas</p><p class="leyenda" style="font-size:28px;margin-top:6px">Sin norma no se vende · dólar y litio al alza</p></div></div>
-</div></div>''' + fuente('Fuente: elaboración propia.'),
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Ley N° 21.793 (2026), Banco Central de Chile (2026), INE (2026), Ministerio del Medio Ambiente (2026) y Dornoff et al. (2022).'),
     'Torres', 25,
     ['El análisis PESTEL da +1,85 en una escala de −5 a +5: un entorno favorable moderado. Lo que más pesa es la tecnología, con +4, y lo legal, con apenas +1.',
      '[Clic] Las dos oportunidades más fuertes: la tecnología ya se fabrica a escala y se vende como kit en otros mercados, y el conductor chileno conserva su auto. [Clic] Las dos amenazas deciden cuándo y a qué costo entrar: sin una norma que incluya los sistemas aditivos no se vende, y el dólar y el litio encarecen el kit justo cuando el cliente puede pagar menos.'],
@@ -251,24 +251,25 @@ lam('blanco', cab('02 · El entorno', 'Cinco fuerzas de Porter', 'Industria de a
  <div>{''.join(sv)}</div>
  <div><p class="rot">Intensidad ponderada</p><p class="prota" style="font-size:150px">{cuenta(3.12, 2, esp=.7)}</p><p class="leyenda" style="font-size:28px">sobre 5. Industria: las alternativas para gastar menos combustible.</p>
   <p class="nota" data-f="1" style="margin-top:24px">Los sustitutos aportan 1,10: el conductor tiene opciones sin riesgo regulatorio.</p></div>
-</div></div>''' + fuente('Fuente: elaboración propia con base en Porter (2008).'),
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Porter (2008). Estrategia competitiva.'),
     'Torres', 20,
     ['Definimos la industria como las alternativas que tiene un conductor para gastar menos combustible. La intensidad ponderada es 3,12 sobre 5: atractivo medio. La amenaza de nuevos entrantes es la más intensa, 3,75, porque la misma vía legal que usaríamos queda abierta a otros.',
      '[Clic] Pero la fuerza principal son los sustitutos, que aportan 1,10 de los 3,12: el conductor tiene opciones sin riesgo regulatorio, o puede no hacer nada.'],
     'Industria de atractivo medio: los sustitutos son la fuerza principal')
 
 ALT = [('Gas', 'Gasco y Abastible'), ('Híbrido nuevo', 'MG 3 Hybrid'), ('Eléctrico nuevo', 'Changan Lumin 3P'), ('Lumine', 'hibridación aditiva')]
-FILAS = [('Baja el gasto por kilómetro', 'ssss', False), ('Conserva el auto del cliente', 'snns', False), ('Sirve al auto con más de siete años', 'nnns', True),
+FILAS = [('Conserva el auto del cliente', 'snns', False), ('Sirve al auto con más de siete años', 'nnns', True),
          ('Cuesta menos que un auto nuevo', 'snns', False), ('Funciona sin red de carga', 'ssns', False), ('Certificación reconocida hoy', 'sssp', False)]
 def punto(v):
     return {'s': '<i class="pt si"></i>', 'n': '<i class="pt no"></i>', 'p': '<i class="pt pend"></i><span class="pend-t">con la norma</span>'}[v]
 mc = '<div class="fila cab"><div></div>' + ''.join(f'<div class="alt{" lu" if i == 3 else ""}"><b>{a}</b><span>{m}</span></div>' for i, (a, m) in enumerate(ALT)) + '</div>'
 mc += ''.join(f'<div class="fila{" clave" if k else ""}"><div class="atr">{t}</div>' + ''.join(f'<div class="c{" lu" if i == 3 else ""}">{punto(v)}</div>' for i, v in enumerate(vs)) + '</div>' for t, vs, k in FILAS)
 lam('blanco', cab('02 · El entorno', 'Competidores y posicionamiento', 'Nadie más conserva', 'el auto con más de siete años') + f'''
-<div class="zona"><div class="comp">{mc}<i class="foco" data-f="1"></i></div></div>''' +
-    fuente('Fuente: elaboración propia con base en Gasco (s.f.), Subsecretaría de Transportes (2026a), Autocosmos (2026), Autofact (2026) y OLADE (2026).'),
+<div class="zona"><div class="comp">{mc}<i class="foco" data-f="1"></i></div>
+ <p class="nota" data-f="1" style="position:absolute;left:0;right:0;bottom:0">Nos diferenciamos con el mismo auto, sin enchufe ni límite de antigüedad.</p></div>''' +
+    fuente('Fuente: Elaboración propia con base en Gasco (s.f.), Subsecretaría de Transportes (2026a), Autocosmos (2026), Autofact (2026) y OLADE (2026).'),
     'Torres', 25,
-    ['Comparamos a Lumine con las alternativas que existen hoy en seis atributos que el conductor valora. El gas es la más barata, pero solo admite autos con hasta siete años. El MG 3 Hybrid y el Changan Lumin 3P exigen cambiar de auto. A Lumine le falta la certificación, que llega con la norma.',
+    ['Comparamos a Lumine con las alternativas que existen hoy en cinco atributos que el conductor valora. El gas es la más barata, pero solo admite autos con hasta siete años. El MG 3 Hybrid y el Changan Lumin 3P exigen cambiar de auto. A Lumine le falta la certificación, que llega con la norma.',
      '[Clic] La fila que decide es esta: el auto con más de siete años no tiene hoy ninguna alternativa formal, y Lumine sería la única. Por eso no competimos por precio, sino por conservar cualquier auto, y el proyecto experimental va antes que cualquier venta.'],
     'Nadie más conserva el auto con más de siete años')
 
@@ -281,7 +282,7 @@ lam('blanco', cab('02 · El entorno', 'FODA', 'Las amenazas son la norma', 'y el
   <div class="q a"><b>A</b><h4>Amenazas</h4><p>Sin norma no hay venta · dólar y litio al alza</p></div></div>
  <div class="acciones" data-f="1"><p class="rot">Once estrategias, tres temas</p>
   <ol><li><b>01</b><span>Habilitación formal<small>proyecto experimental y convenios</small></span></li><li><b>02</b><span>Acceso comercial<small>modelos frecuentes, cuotas y kit a precio fijo</small></span></li><li><b>03</b><span>Conocimiento y escala<small>ahorro medido por un tercero y técnicos propios</small></span></li></ol></div>
-</div></div>''' + fuente('Fuente: elaboración propia con base en Weihrich (1982).'),
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Weihrich (1982). The TOWS matrix.'),
     'Torres', 20,
     ['El FODA resume lo anterior. Las fortalezas son internas: la biblioteca de calibraciones y la formación propia de técnicos. Las debilidades: un ahorro que varía con el uso y un precio alto para pagar al contado. Las oportunidades: un segmento sin competidores directos y una vía legal para probar. Y las amenazas: la norma y el costo del kit.',
      '[Clic] El cruce da once estrategias en tres temas. Habilitación formal: el proyecto experimental y los convenios con una aseguradora y una planta de revisión. Acceso comercial: calibrar primero los modelos más frecuentes, pagar en cuotas con terceros y comprar el kit a precio fijo por doce meses. Y conocimiento y escala: medir el ahorro con un tercero y formar a nuestros técnicos.'],
@@ -294,7 +295,7 @@ eb = ''.join(f'<div data-f="{i}" style="display:flex;align-items:center;gap:24px
              f'<b style="font:700 46px ArchivoC;color:{"#fff" if i in (2, 4) else "var(--tinta-p)"}">{f"{v:,}".replace(",", ".")}</b></div><div style="flex:1;min-width:0"><p style="font:500 24px ArchivoSC;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)">{t}</p><p style="font:400 24px Archivo;color:var(--mu)">{d}</p></div></div>'
              for i, (t, v, d, w) in enumerate(emb))
 lam('blanco', cab('02 · El mercado', 'TAM, SAM y SOM', 'Entrada: 73.908 autos laborales', 'y meta de 2.850 en cinco años') + f'<div class="zona" style="top:392px">{eb}</div>' +
-    fuente('Fuente: INE (2025); encuesta del equipo (n = 196). Supuesto del equipo: 30% de los autos de aplicación son de alto kilometraje.'),
+    fuente('Fuentes: INE (2025). Parque de vehículos en circulación 2024; Encuesta del equipo, n = 196, 2026. Supuesto del equipo: 30% de los autos de aplicación son de alto kilometraje.'),
     'Torres', 25,
     ['El mercado total son 4.409.729 autos y taxis a combustión; el disponible, 1.685.930 en la Región Metropolitana.',
      '[Clic] Nuestro segmento de entrada son 73.908 vehículos de uso laboral de alto kilometraje. [Clic] Con la intención medida en la encuesta, el techo de adopción sería 22.561 autos. [Clic] Y nuestra meta son 2.850 instalaciones en cinco años, el 12,6% de ese techo. El techo no es una tasa de compra: la muestra no es probabilística.'],
@@ -302,7 +303,7 @@ lam('blanco', cab('02 · El mercado', 'TAM, SAM y SOM', 'Entrada: 73.908 autos l
 
 lam('negro', cab('02 · El modelo', 'Canvas', 'La biblioteca de calibraciones', 'une los nueve bloques del modelo') + '''
 <div class="zona" style="top:396px"><div class="canvas">
- <div style="grid-column:1;grid-row:1/3"><h4>Socios clave</h4><p>Proveedores, 3CV, revisión técnica, aseguradoras y pagos</p></div>
+ <div style="grid-column:1;grid-row:1/3"><h4>Socios clave</h4><p>Proveedores, 3CV (certificación vehicular), revisión técnica, aseguradoras y pagos</p></div>
  <div style="grid-column:2;grid-row:1"><h4>Actividades clave</h4><p>Calibrar, instalar y formar técnicos</p></div>
  <div style="grid-column:3;grid-row:1/3"><h4>Propuesta de valor</h4><p>Tu mismo auto, ahora híbrido: menos bencina, con el ahorro estimado antes de pagar</p></div>
  <div style="grid-column:4;grid-row:1"><h4>Relación</h4><p>Garantía e informe a tres meses</p></div>
@@ -311,7 +312,7 @@ lam('negro', cab('02 · El modelo', 'Canvas', 'La biblioteca de calibraciones', 
  <div style="grid-column:4;grid-row:2"><h4>Canales</h4><p>Plataforma y taller; luego la Red Lumine</p></div>
  <div style="grid-column:1/3;grid-row:3"><h4>Costos</h4><p>Kit importado (variable) · personas y taller (fijo)</p></div>
  <div style="grid-column:3/6;grid-row:3"><h4>Ingresos</h4><p>Pago único por instalación, en cuotas con terceros · licencias a la red</p></div>
-</div></div>''' + fuente('Fuente: elaboración propia con base en Osterwalder y Pigneur (2012).'),
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Osterwalder y Pigneur (2012). Generación de modelos de negocio.'),
     'Torres', 20,
     ['El modelo de negocio se ordena en los nueve bloques del lienzo. Paga el dueño del auto, en un pago único por instalación, con cuotas a través de terceros: Lumine no da crédito directo. Llegamos por la plataforma comercial y el taller propio, y desde el tercer año por la Red Lumine.',
      'La pieza que une todo es la biblioteca de calibraciones: permite prometer un ahorro por modelo antes de instalar, no se compra en el mercado y se licencia a la red sin entregarla.'],
@@ -323,7 +324,7 @@ lam('blanco', cab('03 · La evidencia', 'Supuestos abiertos', 'Cinco preguntas a
  <div><b>3</b><p>¿Qué respaldos necesita para confiar?</p></div><div><b>4</b><p>¿Cuánto pagaría?</p></div><div><b>5</b><p>¿Cómo lo financiaría?</p></div></div>
  <div class="estado-p"><div><span class="rot" style="color:var(--mu)">Ya respaldado</span>La necesidad y el entorno, con fuentes secundarias</div>
   <div class="ac"><span class="rot">Todavía supuesto</span>Que el segmento pagaría, cuánto y cómo</div></div>
-</div>''' + fuente('Fuente: elaboración propia.'),
+</div>''' + fuente('Fuente: Elaboración propia.'),
     'Torres', 20,
     ['Al cerrar el modelo teníamos respaldo secundario para la necesidad y el entorno, pero que el segmento pagaría, cuánto y cómo eran supuestos nuestros. Por eso, antes de definir el plan comercial, nos planteamos cinco preguntas: quién hibridaría primero, qué pesa más entre precio y confianza, qué respaldos necesita el cliente, cuánto pagaría y cómo lo financiaría.'],
     'Cinco preguntas abiertas antes de invertir')
@@ -333,8 +334,9 @@ et = [('Exploratoria', '4', '', 'entrevistas', 'Lenguaje y barreras del cliente'
 eh = ''.join(f'<div class="e{" ac" if i == 2 else ""}" style="left:{i * 456}px"{f" data-f={chr(34)}{i}{chr(34)}" if i else ""}><p class="n">{n}{f"<small>{sm}</small>" if sm else ""}</p><p class="u">{u}</p>'
              f'<i class="dot"></i><p class="nom">{i + 1} · {a}</p><p class="para">{c}</p></div>' for i, (a, n, sm, u, c) in enumerate(et))
 lam('blanco', cab('03 · La evidencia', 'Diseño de la investigación', 'Investigamos en cuatro etapas,', 'de escuchar a medir') + f'''
-<div class="zona"><div class="etapas"><div class="eje-t"><i></i></div>{eh}</div></div>''' +
-    fuente('Fuente: investigación de mercado del equipo, octubre y noviembre de 2026.'),
+<div class="zona"><p class="leyenda" style="margin:0 0 30px;max-width:none"><span class="rot" style="margin-right:16px">Objetivo</span>medir la disposición a adoptar la hibridación aditiva y qué la explica.</p>
+ <div class="etapas" style="height:calc(100% - 92px)"><div class="eje-t"><i></i></div>{eh}</div></div>''' +
+    fuente('Fuentes: Entrevistas a expertos, 2026; Encuesta del equipo, n = 196, 2026.'),
     'Torres', 25,
     ['El objetivo fue medir la disposición a adoptar la hibridación aditiva y qué la explica. Lo hicimos en cuatro etapas. Cuatro entrevistas exploratorias nos dieron el lenguaje y las barreras del cliente.',
      '[Clic] Cinco expertos fijaron las condiciones técnicas y legales. [Clic] Una encuesta de 201 respuestas, 196 válidas, midió intención, precio y forma de pago. [Clic] Y cuatro entrevistas en profundidad nos ayudaron a interpretar los resultados.'],
@@ -350,7 +352,7 @@ fi = ''.join(f'<div class="ficha"><div class="ph"><img class="foto" src="experto
              f'<p class="area">{a}</p><p class="nom">{EXPERTOS[k]["nombre"]}</p><p class="cargo">{EXPERTOS[k]["cargo"]}</p><p class="valido">{VALIDO[k]}</p></div>' for k, a in EXP)
 lam('blanco', cab('03 · La evidencia', 'Expertos consultados', 'Cinco expertos, cinco miradas:', 'Estado, academia, industria y técnica') +
     f'<div class="zona" style="top:392px;bottom:120px"><div class="fichas">{fi}</div></div>' +
-    fuente('Fuente: entrevistas a expertos, octubre y noviembre de 2026.'),
+    fuente('Fuente: Entrevistas a expertos, 2026.'),
     'Torres', 35,
     ['Escuchamos a cinco especialistas, uno por área. Desde el Estado, {{estado.nombre}}, {{estado.cargo}}, validó la vía del proyecto experimental. Desde el transporte, {{transporte.nombre}}, el seguimiento del ahorro a tres meses. Desde la industria, {{industria.nombre}}, que ya hibrida camiones, la necesidad de probar antes de vender. Desde la mecánica, {{mecanica.nombre}}, la seguridad y la garantía de la batería. Y desde la innovación, {{innovacion.nombre}}, que sin comprensión no hay adopción.'],
     'Cinco expertos, cinco miradas: Estado, academia, industria y técnica')
@@ -363,7 +365,7 @@ lam('blanco', cab('03 · La evidencia', 'Conclusiones comunes', 'Los cinco coinc
  <div>''' + kpis([('Autorización por taller y modelo', 'Estado, mecánica y transporte', 1), ('La barrera: confianza en el ahorro', 'industria, innovación, transporte y mecánica', 1),
                    ('Garantía de la batería', 'mecánica, transporte e industria', 1)]).replace('<dt>', '<dt style="font:700 40px/1.1 ArchivoC">') + '''
   <p class="nota" data-f="2" style="margin-top:18px">Nos cuestionaron: los motores en rueda suelen ser de baja potencia y quedan expuestos.</p></div>
-</div></div>''' + fuente('Fuente: elaboración propia con la matriz de análisis de las entrevistas.'),
+</div></div>''' + fuente('Fuente: Entrevistas a expertos, 2026.'),
     'Diego', 35,
     ['Los cinco expertos coincidieron en una conclusión: probar en autos reales antes de vender, con la medición de un tercero. La industria recomendó recorrer entre 30.000 y 50.000 kilómetros por auto.',
      '[Clic] También coincidieron en que la autorización se da por taller y por combinación de kit y modelo, en que la barrera es la confianza en el ahorro y en que la batería necesita garantía. [Clic] Y nos cuestionaron algo: los motores en rueda suelen ser de baja potencia y quedan expuestos. Lo respondemos con la garantía y con la prueba del proyecto experimental.'],
@@ -375,7 +377,7 @@ hip = [('H1', 'La intención es mayor en el uso laboral', 'intención por tipo d
 hb = ''.join(f'<div><b>{a}</b><p>{b}</p><small>Se mide con: {c}</small></div>' for a, b, c in hip)
 lam('blanco', cab('03 · La evidencia', 'Hipótesis', 'De lo que escuchamos salieron', 'seis hipótesis medibles') +
     f'<div class="zona"><div class="hip">{hb}</div></div>' +
-    fuente('Fuente: elaboración propia.'),
+    fuente('Fuente: Elaboración propia.'),
     'Diego', 20,
     ['De la segmentación y de lo que escuchamos salieron seis hipótesis, formuladas antes de ver los datos. Cada una se mide con una variable de la encuesta: la intención por tipo de uso, por edad y por género; la valoración de las motivaciones; la primera duda; la confianza que da cada respaldo, y la preferencia frente a un auto nuevo.'],
     'De lo que escuchamos salieron seis hipótesis medibles')
@@ -393,7 +395,7 @@ lam('blanco', cab('03 · La evidencia', 'Etapa cuantitativa', '196 conductores e
  <div class="leyenda-w"><div><i style="background:var(--ac)"></i><b>111</b><span>uso laboral</span></div><div><i style="background:var(--fg);opacity:.78"></i><b>85</b><span>uso particular</span></div>
   <div><i style="border:2px solid var(--mu)"></i><b style="color:var(--mu)">5</b><span>descartadas, de 201 respuestas en línea</span></div>
   <p class="nota" data-f="1" style="margin-top:18px;font-size:30px">No probabilística: una aleatoria habría exigido 385 casos. Resultados indicativos.</p></div>
-</div></div>''' + fuente('Fuente: encuesta del equipo (n = 196).'),
+</div></div>''' + fuente('Fuente: Encuesta del equipo, n = 196, 2026.'),
     'Diego', 20,
     ['La encuesta tuvo 33 preguntas en línea, entre el 15 de octubre y el 12 de noviembre. Usamos cuotas, con al menos 40 casos de uso laboral y 40 particulares. De 201 respuestas quedaron 196 válidas.',
      '[Clic] La muestra no es probabilística: una aleatoria habría exigido 385 casos y no existe un listado de conductores. Por eso leemos los resultados como indicativos.'],
@@ -407,7 +409,7 @@ lam('blanco', cab('03 · La evidencia', 'Medimos y encontramos', 'El uso laboral
 <div class="zona"><div class="g2" style="grid-template-columns:600px 1fr;gap:80px">
  <div><p class="rot">Instalaría el kit</p>{barras}</div>
  <table class="tabla g"><tr><th></th><th>Resultado</th><th>Dato</th></tr>{vb}</table>
-</div></div>''' + fuente('Fuente: encuesta del equipo (n = 196). Muestra no probabilística: resultados indicativos.'),
+</div></div>''' + fuente(F_ENC),
     'Diego', 40,
     ['Medimos y encontramos que el uso laboral tiene más intención de instalar: 69,4% frente a 41,2% en los particulares, una diferencia significativa. La intención no varió con la edad ni con el género, y el ahorro fue la motivación mejor valorada, con 4,40 de 5.',
      '[Clic] Dos hipótesis no se cumplieron: el precio empató con el temor a dañar el auto como primera duda, y la garantía escrita dio más confianza que el respaldo externo. Entre los interesados, el 89,3% prefiere hibridar a cambiar de auto.'],
@@ -419,7 +421,7 @@ inte = [('Probar antes de vender', 'Precio y daño empatan como primera duda', '
 ib = ''.join(''.join(f'<div class="{k}"{f" data-f={chr(34)}{i}{chr(34)}" if i else ""}>{t}</div>' for k, t in (('c', a), ('f', '→'), ('c', b), ('f', '→'), ('d', c))) for i, (a, b, c) in enumerate(inte))
 lam('blanco', cab('03 · La evidencia', 'Conclusión integrada', 'Pagarían si pueden financiarlo', 'y si ven el ahorro medido') +
     f'<div class="zona"><div class="cruce"><div class="h">Expertos</div><div class="h" style="border:0"></div><div class="h">Encuesta</div><div class="h" style="border:0"></div><div class="h">Decisión</div>{ib}</div></div>' +
-    fuente('Fuente: entrevistas a expertos y encuesta del equipo (n = 196).'),
+    fuente('Fuentes: Entrevistas a expertos, 2026; Encuesta del equipo, n = 196, 2026.'),
     'Diego', 25,
     ['Al cruzar ambas etapas, la conclusión es una: el segmento pagaría si puede financiarlo y si ve el ahorro medido. Expertos y encuesta coinciden en probar antes de vender. [Clic] Coinciden en la garantía. [Clic] Y en el financiamiento: la aceptación de Plus queda entre 27% y 52%.',
      'Difieren en algo: los expertos ponían la confianza como barrera principal y la encuesta mostró que el precio pesa igual. Por eso comunicamos precio y evidencia juntos.'],
@@ -430,7 +432,7 @@ lam('negro', cab('03 · La evidencia', 'Qué cambió en el proyecto', 'La eviden
  <div><p class="k">1</p><h3>Se mantuvo</h3><ul><li>Prioridad del uso laboral</li></ul></div>
  <div class="ac" data-f="1"><p class="k">5</p><h3>Se modificaron</h3><ul><li>Vender después de medir</li><li>Ahorro informado con un intervalo</li><li>Foco en la intensidad de uso</li><li>Garantía de batería al centro</li><li>Mensaje según el perfil</li></ul></div>
  <div data-f="2"><p class="k">2</p><h3>Se descartaron</h3><ul><li>Segmentar por edad o género</li><li>Leer la preferencia como participación</li></ul></div>
-</div></div>''' + fuente('Fuente: elaboración propia con la investigación de mercado.'),
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Entrevistas a expertos, 2026, y Encuesta del equipo, n = 196, 2026.'),
     'Diego', 25,
     ['La evidencia cambió el plan. Mantuvimos la prioridad del uso laboral.',
      '[Clic] Modificamos cinco decisiones: la venta parte después de medir en el proyecto experimental; el ahorro se informa con un intervalo, según el kilometraje; el foco está en la intensidad de uso; la garantía de la batería pasa al centro de la oferta, y el mensaje cambia según el perfil. [Clic] Y descartamos segmentar por edad o género.'],
@@ -447,7 +449,7 @@ lam('negro', cab('04 · El plan', 'Objetivos de marketing', 'Meta del primer añ
     f'<p class="leyenda" style="font-size:28px;color:var(--suave);margin-top:12px">{t}</p></div>'
     for v, t in ((60, 'de las ventas en Plus'), (80, 'de clientes con el ahorro mínimo, a tres meses'), (80, 'de notas 4 o 5 en confianza'))) + '''</div>
 </div></div>''' +
-    fuente('Fuente: elaboración propia con base en Kaplan y Norton (1997 y 2004).'),
+    fuente('Fuente: Elaboración propia con base en Kaplan y Norton (1997 y 2004). Cuadro de mando integral; Mapas estratégicos.'),
     'Diego', 25,
     ['Con segmentación concentrada en el dueño de un auto de alto kilometraje urbano, el objetivo general es instalar y certificar 2.850 kits en cinco años con un ahorro medido en cada uno. Para el primer año: 270 instalaciones, con una conversión que sube de 15% a 30% al mes 12.',
      '[Clic] Que Plus llegue al 60% de las ventas; que al menos el 80% de los clientes cumpla el ahorro mínimo informado a los tres meses, y al menos 80% de notas 4 o 5 en confianza.'],
@@ -472,7 +474,7 @@ mapa = '''<svg class="svg" viewBox="0 0 800 500" width="800" height="500"><line 
 <circle cx="680" cy="320" r="20" fill="#22b8f0"/><text x="680" y="282" text-anchor="middle" class="vl ac">Lumine</text><text x="680" y="372" text-anchor="middle" class="et fg">$4,6 a $5,3 M</text></svg>'''
 lam('negro', cab('04 · El plan', 'Ansoff y posicionamiento', 'Entrada con producto nuevo,', 'crecimiento por profundidad') + f'''
 <div class="zona"><div class="g2" style="grid-template-columns:760px 1fr;gap:60px"><div>{ans}</div><div data-f="1">{mapa}</div></div></div>''' +
-    fuente('Fuente: elaboración propia con base en Ansoff (1957), BioBioChile (2026), Gasco (s.f.), Autofact (2026) y Autocosmos (2026).'),
+    fuente('Fuente: Elaboración propia con base en Ansoff (1957), BioBioChile (2026), Gasco (s.f.), Autofact (2026) y Autocosmos (2026).'),
     'Diego', 25,
     ['Entramos con desarrollo de producto: el mercado ya busca gastar menos, pero no existe hibridación aditiva para autos livianos en Chile. Desde el segundo año crecemos por penetración, con más instalaciones sobre cada modelo ya calibrado: crecemos por profundidad. Desde el tercero sumamos la Red Lumine, una diversificación relacionada.',
      '[Clic] En el mapa de posicionamiento quedamos solos en la franja de los autos que se conservan sin límite de antigüedad, con una inversión de $4,6 a $5,3 millones, entre un cuarto y un tercio del híbrido nuevo.'],
@@ -489,11 +491,29 @@ mb = ''.join(f'<div{" data-f=" + chr(34) + str(f) + chr(34) if f else ""}><h4>{a
 mb += '<div class="une" data-f="2"><h4 style="color:var(--celeste)">Plataforma comercial</h4><p>Une plaza, promoción, procesos y evidencia física</p></div>'
 lam('negro', cab('04 · El plan', 'Mix de marketing · 7P', 'Cada variable del mix', 'responde a una duda que medimos') +
     f'<div class="zona"><div class="mix">{mb}</div></div>' +
-    fuente('Fuente: elaboración propia.'),
-    'Diego', 40,
+    fuente('Fuente: Elaboración propia.'),
+    'Diego', 35,
     ['Cada variable del mix responde a lo que medimos. Producto: Esencial o Plus, con garantía de tres años para la batería y dos para el resto. Precio, basado en el valor para el cliente: $4.590.000 y $5.290.000 con IVA; el colectivo de referencia recupera Plus en 34,5 meses y su ahorro cubre la cuota de un crédito a 48 meses.',
      '[Clic] Plaza: el taller propio y la plataforma comercial; desde el tercer año, la red. Promoción educativa, con casos medidos. [Clic] Personas formadas por nosotros, procesos estandarizados y, como evidencia física, el informe a tres meses. La plataforma comercial une plaza, promoción, procesos y evidencia física.'],
     'Cada variable del mix responde a una duda que medimos')
+
+def resultado(poster, pasos_, marca_, qr, url_txt):
+    pz = ''.join(f'<div class="paso"{f" data-f={chr(34)}{i}{chr(34)}" if i else ""}><b>{i + 1}</b><div><h4>{a}</h4><p>{b}</p></div></div>' for i, (a, b) in enumerate(pasos_))
+    return (f'<div class="zona"><div class="pantalla"><img src="img/{poster}" alt=""></div>'
+            f'<div class="pasos-r">{pz}<span class="marca">{marca_}</span>'
+            f'<div class="qr-r"><img src="recursos/{qr}" alt=""><p>Pruébala<br><b>{url_txt}</b></p></div></div></div>')
+VIDEO_BOX = {'x': 5.0, 'y': 37.037, 'w': 54.167, 'h': 54.167}
+QR_BOX = {'x': 61.458, 'y': 78.704, 'w': 7.292}
+lam('negro', cab('04 · El plan', 'Resultado de la estrategia comercial', 'La puerta del canal directo', 'ya está construida') +
+    resultado('pagina-poster.jpg', [('Conoce', 'la propuesta y casos con ahorro medido'), ('Calcula', 'su ahorro según modelo y kilometraje'),
+                                    ('Verifica', 'si su auto es compatible'), ('Agenda', 'el diagnóstico en el taller')],
+              'Ahorro referencial, no garantizado', 'qr-ventas.svg', 'diegoaam0109-ux.github.io/lumine/ventas') +
+    fuente('Fuente: Elaboración propia. Plataforma comercial de Lumine Motors, prototipo funcional.'),
+    'Diego', 25,
+    ['Esa mezcla ya tiene su herramienta. La plataforma comercial, que ya desarrollamos, es la puerta de entrada del canal directo: el conductor conoce la propuesta, calcula su ahorro con el estimador según su modelo y su kilometraje, [Clic] verifica si su auto es compatible [Clic] y agenda un diagnóstico. [Clic] El estimador entrega una referencia, no un ahorro garantizado. Pueden probarla con el código.'],
+    'La puerta del canal directo ya está construida',
+    extra={'video': {'src': '../fase3/video/pagina.mp4', 'box': VIDEO_BOX},
+           'qr': {'src': 'recursos/qr-ventas.svg', 'url': 'https://diegoaam0109-ux.github.io/lumine/ventas/', 'box': QR_BOX, 'label': '', 'alt': 'QR a la plataforma comercial de Lumine'}})
 
 col_inst = columnas([270, 505, 640, 650, 785], ['Año 1', 'Año 2', 'Año 3', 'Año 4', 'Año 5'], w=1000, h=480, vmin=0, vmax=900, dec=0)
 lam('negro', cab('04 · El plan', 'Demanda y presupuesto', 'La captación limita las ventas,', 'no el tamaño del mercado') + f'''
@@ -501,8 +521,8 @@ lam('negro', cab('04 · El plan', 'Demanda y presupuesto', 'La captación limita
  <div><p class="rot">Instalaciones por año</p>{col_inst}</div>
  <div>{kpis([('$1.113,6 → $3.393,5 <small>M</small>', 'ingresos del año 1 al año 5', 1), ('$10.000', 'por cotización; conversión de 15% a 30%', 1),
             ('$273,1 <small>M</small>', 'presupuesto de marketing en cinco años: 2,3% de los ingresos', 2)])}</div>
-</div></div>''' + fuente('Fuente: elaboración propia con el libro de cálculo del proyecto.'),
-    'Diego', 30,
+</div></div>''' + fuente(F_INF),
+    'Diego', 25,
     ['Las ventas se estiman de abajo hacia arriba. Así llegamos a 270 instalaciones el primer año y 785 el quinto. El mercado no es el límite: instalaríamos entre 44% y 57% de la demanda atendible.',
      '[Clic] En pesos, los ingresos pasan de $1.113,6 a $3.393,5 millones. La pauta digital genera cotizaciones a unos $10.000 cada una, solo de modelos calibrados, y la conversión sube de 15% a 30%. [Clic] El presupuesto de marketing suma $273,1 millones, 2,3% de los ingresos.'],
     'La captación limita las ventas, no el tamaño del mercado')
@@ -515,8 +535,8 @@ lam('blanco', cab('04 · El plan', 'Operaciones', 'Un auto por jornada de dúo,'
 <div class="zona"><div class="tarjetas" style="grid-template-columns:repeat(4,1fr)">{fb}</div>
  <div style="position:absolute;left:0;bottom:0;width:1000px">{kpis([('8,4 h', 'por auto: una jornada de dúo', 1), ('15 autos', 'al mes por dúo; uso de 70% a 73%', 1), ('Kits', 'su llegada es el cuello de botella', 2)]).replace('<dl class="kpis">', '<dl class="kpis" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px">')}</div>
 </div>''' +
-    fuente('Fuente: elaboración propia. Tiempos: estimación del equipo.'),
-    'Diego', 25,
+    fuente('Fuente: Elaboración propia. Tiempos: estimación del equipo.'),
+    'Diego', 20,
     ['Seguimos un auto desde la cotización hasta la posventa. El verificador confirma que el modelo está calibrado y el estimador entrega su ahorro. En el taller, un dúo interviene el auto en una jornada, con cuatro controles que detienen el avance: que el auto sea apto, la masa y el reparto entre ejes, la aislación de alta tensión y el frenado en el dinamómetro. El Responsable Técnico firma el certificado.',
      '[Clic] Son 8,4 horas por auto; un dúo instala 15 autos al mes y usaríamos entre 70% y 73% de la capacidad. El cuello de botella es la llegada de los kits.'],
     'Un auto por jornada de dúo, con cuatro controles')
@@ -530,11 +550,22 @@ lam('blanco', cab('04 · El plan', 'Recursos humanos · Lumine Habilita', 'Técn
  <div data-f="1"><p class="rot">Cuatro niveles</p>{nb}</div>
  <div data-f="2"><p class="rot">Dotación</p>{columnas([13, 15, 19, 24, 25], ['A1', 'A2', 'A3', 'A4', 'A5'], w=500, h=380, vmin=0, vmax=30, dec=0)}
   <p class="leyenda" style="font-size:26px">Gestión contratada en el mercado; técnicos formados en casa.</p></div>
-</div></div>''' + fuente('Fuente: elaboración propia; Observatorio Laboral Metropolitano et al. (2020).'),
-    'Diego', 30,
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Observatorio Laboral Metropolitano et al. (2020). Electromovilidad en Chile: escenarios de implementación y desarrollo de capital humano.'),
+    'Diego', 20,
     ['El kit trabaja a 71,3 volts, sobre el umbral de alta tensión, y el técnico que combina mecánica y alta tensión casi no existe formado. Según nuestra estimación, ninguna formación en Chile entrega hoy 24 de las 39 competencias del cargo.',
-     '[Clic] Por eso formamos a nuestros técnicos con Lumine Habilita, en cuatro niveles, de aprendiz a formador, y siempre en dúo. [Clic] La gestión se contrata en el mercado. La dotación crecería de 13 personas el primer año a 25 el quinto.'],
+     '[Clic] Por eso formamos a nuestros técnicos con Lumine Habilita, en cuatro niveles, de aprendiz a formador, y siempre en dúo. [Clic] La gestión se contrata en el mercado. La dotación crecería de 13 personas el primer año a 25 el quinto. Le paso la palabra a Lukas.'],
     'Técnicos formados en casa: los que el mercado no entrega')
+
+lam('negro', cab('04 · El plan', 'Resultado de la estrategia de personas', 'La formación propia ya tiene', 'su plataforma: Lumine Habilita') +
+    resultado('habilita-poster.jpg', [('Selecciona', 'prueba, jornada técnica y entrevista'), ('Forma', 'avanza solo al demostrar lo anterior'),
+                                      ('Valida', 'la seguridad, con un evaluador externo'), ('Escala', 'suscripción de la red por técnico')],
+              'Prototipo demostrable', 'qr-habilita.svg', 'diegoaam0109-ux.github.io/lumine/habilita') +
+    fuente('Fuente: Elaboración propia con base en Bloom (1968) y DGUV (2021). Lumine Habilita, prototipo funcional.'),
+    'Lukas', 25,
+    ['Gracias, Diego. La formación propia también ya tiene su plataforma: Lumine Habilita. Selecciona con una prueba de fundamentos, una jornada técnica y una entrevista, [Clic] y el técnico avanza solo cuando demuestra lo anterior. [Clic] La seguridad eléctrica la valida un evaluador externo, [Clic] y la red pagaría una suscripción por cada técnico. Pueden probarla con el código.'],
+    'La formación propia ya tiene su plataforma: Lumine Habilita',
+    extra={'video': {'src': '../fase3/video/habilita.mp4', 'box': VIDEO_BOX},
+           'qr': {'src': 'recursos/qr-habilita.svg', 'url': 'https://diegoaam0109-ux.github.io/lumine/habilita/', 'box': QR_BOX, 'label': '', 'alt': 'QR a la demostración de Lumine Habilita'}})
 
 # =========================================================================== 28 a 39 · Lukas
 def gantt():
@@ -565,7 +596,7 @@ def gantt():
     return ''.join(out)
 lam('blanco', cab('04 · El plan', 'Implementación · Carta Gantt', 'Primero probar, luego normar', 'y recién después abrir') +
     f'<div class="zona" style="top:384px;bottom:120px">{gantt()}</div>' +
-    fuente('Fuente: elaboración propia con los plazos del D.S. N° 67 de 2020. Fecha de la norma: supuesto del equipo.'),
+    fuente('Fuente: Elaboración propia con base en el Decreto Supremo N° 67 de 2020, Ministerio de Transportes y Telecomunicaciones. Fecha de la norma: supuesto del equipo.'),
     'Lukas', 35,
     ['La implementación sigue una secuencia: probar, normar y recién después abrir. En 2027, el proyecto experimental bajo el Decreto 67 prueba el kit en tres autos, sin cobrar, y postularía a un fondo público de investigación y desarrollo, el Startup CTCI de la ANID. Suponemos la norma en enero de 2028.',
      '[Clic] Con ella parte una preapertura de seis meses que desembolsa $218,6 millones, y el taller abriría en julio de 2028 con un dúo, hasta llegar a cuatro en el décimo mes. El primer año, las personas cuestan $160,6 millones y el local, $66,1. [Clic] Desde el tercer año, la Red Lumine suma 3, 8 y 16 talleres.'],
@@ -583,7 +614,7 @@ sb.append('</svg>')
 lam('blanco', cab('05 · Los números', 'Inversión inicial', 'Abrir el taller exige', '$402,1 millones en el año 0') + f'''
 <div class="zona"><p class="prota" style="font-size:150px">${cuenta(402.1, 1, esp=.3)} <small>millones</small></p><div style="margin-top:24px">{''.join(sb)}</div>
  <p class="leyenda" style="font-size:26px;max-width:none">Más garantía de arriendo ($3,6 M) y costo financiero del calendario ($2,7 M).</p></div>''' +
-    fuente('Fuente: elaboración propia con el libro de cálculo del proyecto.'),
+    fuente(F_INF),
     'Lukas', 25,
     ['Primero, lo que necesita el proyecto. Abrir el taller exige $402,1 millones en el año cero. $88,4 millones son equipos, y la partida mayor es el dinamómetro de chasis, que alimenta la biblioteca de calibraciones. $77,0 millones son la puesta en marcha y el software. Y $230,4 millones son capital de trabajo.'],
     'Abrir el taller exige $402,1 millones en el año 0')
@@ -604,7 +635,7 @@ lam('blanco', cab('05 · Los números', 'Capital de trabajo', 'La caja toca fond
 <div class="zona"><div class="g2" style="grid-template-columns:1200px 1fr;gap:56px">
  <div><p class="rot">Caja acumulada del primer año, millones</p>{linea_caja()}</div>
  <div>{kpis([('$180,8 <small>M</small>', 'el mayor déficit de la caja operativa', 1), ('2 meses', 'viaja el kit: se paga al pedir y al embarcar; el cliente paga al instalar', 2)])}</div>
-</div></div>''' + fuente('Fuente: elaboración propia con base en Sapag Chain et al. (2014).'),
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Sapag Chain et al. (2014). Preparación y evaluación de proyectos.'),
     'Lukas', 30,
     ['El capital de trabajo se calculó con el déficit acumulado máximo, mes a mes. La caja parte con los desembolsos de la preapertura y toca fondo en el décimo mes de operación.',
      '[Clic] El mayor déficit operativo llega a $180,8 millones. [Clic] La causa es el ciclo del kit: lo pagamos al pedirlo y al embarcarlo, viaja cerca de dos meses, y el cliente paga el saldo recién al instalar.'],
@@ -619,7 +650,7 @@ lam('blanco', cab('05 · Los números', 'Ingresos y costos', 'De cada $100 de in
 <div class="zona"><div class="g2" style="grid-template-columns:1100px 1fr;gap:60px"><div><p class="rot">Por instalación, mezcla 40% Esencial y 60% Plus</p><div style="margin-top:22px">{wf}</div></div>
  <div>{foto('kit-claro', 'height:300px;margin-top:-10px')}<p class="leyenda" style="font-size:30px">Costeado pieza por pieza, sin descuentos por volumen.</p>
   <p class="nota" data-f="1" style="margin-top:18px;font-size:30px">Margen de contribución desde el año 3, después de garantía, medios de pago y comisiones.</p></div></div></div>''' +
-    fuente('Fuente: elaboración propia; SII, dólar observado del 12-11-2026.'),
+    fuente('Fuente: Elaboración propia con base en Servicio de Impuestos Internos (2026). Dólar observado 2026.'),
     'Lukas', 30,
     ['Por instalación entran $4.210.084 netos, ponderando 40% Esencial y 60% Plus. El kit cuesta $3,23 millones en esa mezcla: de cada $100 de ingreso, se lleva $76,8. Lo costeamos pieza por pieza, al precio publicado más bajo entre las opciones que cumplen la ficha técnica, sin descuentos por volumen.',
      '[Clic] Después de la garantía, los medios de pago y las comisiones, quedan $0,78 millones de margen de contribución por instalación desde el tercer año.'],
@@ -645,15 +676,15 @@ def escalera():
             + barra(350, 2.63, 8.13, 'bar', .5) + f'<text x="465" y="{y(5.4):.0f}" text-anchor="middle" class="vl" style="fill:#fff;font-size:30px">1,03 ×</text><text x="465" y="{y(5.4) + 38:.0f}" text-anchor="middle" class="vl" style="fill:#fff;font-size:28px">(4,23% + 1,10%)</text>'
             + f'<text x="465" y="{Y0 + 40}" text-anchor="middle" class="et fg">Beta × premios</text><line x1="580" y1="{y(8.13):.0f}" x2="680" y2="{y(8.13):.0f}" class="guia"/>'
             + barra(680, 0, 8.13, 'bar', .8).replace('class="bar', 'style="fill:var(--fg)" class="bar') + f'<text x="795" y="{y(8.13) - 16:.0f}" text-anchor="middle" class="vl" style="font-size:44px">8,13%</text><text x="795" y="{Y0 + 40}" text-anchor="middle" class="et fg">Ku</text></svg>')
-lam('blanco', cab('05 · Los números', 'Tasa de descuento', 'Ku de 8,13%:', 'dos industrias, según su peso') + f'''
+lam('blanco', cab('05 · Los números', 'Ku: tasa exigida al proyecto sin deuda', 'Ku de 8,13%:', 'dos industrias, según su peso') + f'''
 <div class="zona"><div class="g2" style="grid-template-columns:1fr 960px;gap:72px">
  <div><p class="rot">Beta de dos industrias, por su peso</p>
   <div style="display:flex;height:120px;margin-top:22px;gap:4px"><div style="flex:76.8;background:var(--celeste-t);color:#fff;padding:18px 20px;font:700 52px/1 ArchivoC">76,8%</div><div style="flex:23.2;background:var(--linea2-p);padding:18px 14px;font:700 52px/1 ArchivoC">23,2%</div></div>
   <div class="leyenda-w" style="margin-top:18px"><div><i style="background:var(--celeste-t)"></i><span style="color:var(--fg)">Autopartes: el kit es una autoparte</span></div><div><i style="background:var(--linea2-p)"></i><span style="color:var(--fg)">Servicio automotriz: lo instalamos y calibramos</span></div></div>
   <p class="prota" style="font-size:120px;margin-top:18px">β 1,03 <small>beta ponderado</small></p></div>
- <div data-f="1"><p class="rot">CAPM</p>{escalera()}</div></div>
+ <div data-f="1"><p class="rot">CAPM: modelo de valoración de activos de capital</p>{escalera()}</div></div>
  <p class="nota" data-f="2" style="position:absolute;left:0;right:0;bottom:-8px">Si vendemos una pieza y un servicio, nuestro riesgo es la mezcla de ambos.</p></div>''' +
-    fuente('Fuente: elaboración propia con base en Damodaran (2026a) y Banco Central de Chile (2026).'),
+    fuente('Fuente: Elaboración propia con base en Damodaran (2026a y 2026b). Betas by sector; Country risk premiums; Banco Central de Chile (2026). Bonos de la Tesorería en UF a 10 años.'),
     'Lukas', 30,
     ['La tasa sale del CAPM. Como no existe una industria igual a la nuestra, combinamos dos de la base de Damodaran según su peso en el negocio: autopartes, porque el kit es una autoparte, y servicio automotriz, porque lo instalamos y calibramos.',
      '[Clic] Con una tasa libre de riesgo de 2,63%, un premio de mercado de 4,23% y 1,10% de riesgo país, Ku llega a 8,13%. [Clic] Dicho simple: si vendemos una pieza y un servicio, nuestro riesgo es la mezcla de ambos.'],
@@ -664,7 +695,7 @@ lam('negro', cab('05 · Los números', 'Cómo se financia', 'Como sus comparable
  <div data-f="1" style="display:flex;height:220px;gap:6px"><div style="flex:70.24;background:var(--celeste);padding:24px 28px;color:#031015"><b style="font:700 72px/1 ArchivoC">$279,5 M</b><p style="font:500 26px ArchivoSC;letter-spacing:.1em;text-transform:uppercase;margin-top:10px">Socios · 70,24%</p></div>
  <div style="flex:29.76;background:var(--linea2);padding:24px 28px"><b style="font:700 72px/1 ArchivoC">$122,6 M</b><p style="font:500 26px ArchivoSC;letter-spacing:.1em;text-transform:uppercase;margin-top:10px;color:var(--suave)">Crédito · 29,76%</p></div></div>
  <p class="leyenda" data-f="2" style="margin-top:28px;max-width:none">Crédito a cinco años: cinco cuotas de $30,6 M y un costo real de 7,86%. <span class="marca">supuesto</span></p></div>''' +
-    fuente('Fuente: elaboración propia con base en Damodaran (2026a). Plazo del crédito: supuesto del equipo.'),
+    fuente('Fuente: Elaboración propia con base en Damodaran (2026a). Betas by sector. Plazo del crédito: supuesto del equipo.'),
     'Lukas', 25,
     ['¿Cómo se financian los proyectos de esta industria? Las empresas comparables tienen una deuda equivalente al 42,37% de su patrimonio: cerca de 30% deuda y 70% patrimonio.',
      '[Clic] Seguimos esa proporción: los socios aportan $279,5 millones y un crédito bancario pone $122,6 millones. [Clic] Es a cinco años, con cinco cuotas de $30,6 millones y un costo real de 7,86%. Una empresa sin historia accedería al crédito con garantías estatales como Fogape.'],
@@ -721,14 +752,35 @@ def celda(v):
     cero = ' cero' if abs(v) < 1 else ''
     return f'<td class="{"p" if v >= 0 else "m"}{cero}" style="--a:{a:.2f}"{" data-f=" + chr(34) + "1" + chr(34) if cero else ""}>{"−" if v < 0 else ""}{t}</td>'
 sb_ = ''.join(f'<tr{" class=fila-k" if k == "+2,5%" else ""}><th style="text-align:right">{k}</th>{"".join(celda(v) for v in vs)}</tr>' for k, vs in sens)
-lam('negro', cab('05 · Los números', 'Sensibilidad de dos variables', 'El costo del kit pesa más', 'que la conversión del primer año') + f'''
-<div class="zona"><div class="g2" style="grid-template-columns:1080px 1fr;gap:56px">
- <div><table class="sens" style="width:100%;border-collapse:collapse"><tr><th style="text-align:right">Kit ↓ · conversión →</th><th>10%</th><th>12,5%</th><th>15%</th><th>17,5%</th><th>20%</th></tr>{sb_}</table>
-  <p class="et" style="font:400 24px Archivo;color:var(--gris);margin-top:12px">VAN puro en millones de pesos, a Ku = 8,13%</p></div>
+def tornado():
+    lo, hi, X0, X1 = -200, 480, 470, 1180
+    X = lambda v: X0 + (v - lo) / (hi - lo) * (X1 - X0)
+    f = lambda v: (('−' if v < 0 else '') + f'{abs(v):,.1f}'.replace(',', 'X').replace('.', ',').replace('X', '.'))
+    o = [f'<svg class="svg" viewBox="0 0 1180 470" width="1180" height="470">']
+    filas = [('Costo del kit', 'de −5% a +5%', 437.7, -165.1, 'kit −5%', 'kit +5%', 40), ('Conversión del primer mes', 'de 10% a 20%', 160.7, 123.1, '20%', '10%', 250)]
+    for t, sub, v1, v2, e1, e2, y in filas:
+        a_, b_ = min(v1, v2), max(v1, v2)
+        o.append(f'<text x="0" y="{y + 62}" class="etq">{t}</text><text x="0" y="{y + 100}" class="etq2">{sub}</text>')
+        if a_ < 0:
+            o.append(f'<rect x="{X(a_):.0f}" y="{y + 20}" width="{X(0) - X(a_):.0f}" height="110" class="bar g bx" style="transform-origin:right;--d:.5s"/>')
+        o.append(f'<rect x="{X(max(a_, 0)):.0f}" y="{y + 20}" width="{X(b_) - X(max(a_, 0)):.0f}" height="110" class="bar bx" style="--d:.5s"/>')
+        if b_ - a_ > 150:
+            o.append(f'<text x="{X(b_) - 14:.0f}" y="{y + 88}" text-anchor="end" class="vgr" style="fill:#031015;font-size:44px">{f(b_)}</text>')
+            o.append(f'<text x="{X(a_) + 14:.0f}" y="{y + 88}" class="vgr" style="font-size:44px">{f(a_)}</text>')
+        else:
+            o.append(f'<text x="{X(a_) - 14:.0f}" y="{y + 88}" text-anchor="end" class="vgr" style="font-size:44px">{f(a_)}</text>')
+            o.append(f'<text x="{X(b_) + 14:.0f}" y="{y + 88}" class="vgr" style="font-size:44px">{f(b_)}</text>')
+    o.append(f'<line x1="{X(0):.0f}" y1="20" x2="{X(0):.0f}" y2="410" class="zona-cero"/><text x="{X(0):.0f}" y="446" text-anchor="middle" class="et fg">VAN = 0</text>')
+    o.append(f'<line x1="{X(140.2):.0f}" y1="20" x2="{X(140.2):.0f}" y2="410" class="guia"/><text x="{X(140.2):.0f}" y="446" text-anchor="middle" class="et">central: $140,2 M</text>')
+    o.append(f'<g data-f="1"><circle cx="{X(0):.0f}" cy="115" r="16" class="punto cero-k"/><text x="{X(0) - 26:.0f}" y="20" text-anchor="end" class="vl ac">kit +2,3%: VAN en cero</text></g></svg>')
+    return ''.join(o)
+lam('negro', cab('05 · Los números', 'Sensibilidad · VAN puro en millones de pesos', 'El costo del kit pesa más', 'que la conversión del primer año') + f'''
+<div class="zona"><div class="g2" style="grid-template-columns:1180px 1fr;gap:56px">
+ <div>{tornado()}</div>
  <div>{kpis([('+2,3%', 'en el kit, o −1,96% en el precio, deja el VAN puro en cero', 1), ('$25.229', 'más por kit con cada $10 de alza del dólar', 2)])}</div>
 </div></div>''' + fuente(F_INF),
     'Lukas', 30,
-    ['Cruzamos las dos variables que más pesan, como se pidió. La conversión del primer mes mueve el VAN en unos $38 millones; el costo del kit, en más de $600 millones entre −5% y +5%.',
+    ['Medimos cuánto mueve el VAN cada variable. La conversión del primer mes, entre 10% y 20%, lo mueve en unos $38 millones; el costo del kit, entre −5% y +5%, en más de $600 millones.',
      '[Clic] Un alza de 2,3% en el kit, o una baja de 1,96% en el precio, deja el VAN puro en cero. [Clic] Y como cada $10 de alza del dólar suma $25.229 al kit, bastaría un alza de unos $30 sobre los $984,49 que usamos para llegar a ese umbral.'],
     'El costo del kit pesa más que la conversión del primer año')
 
@@ -747,10 +799,10 @@ def umbral():
 lam('negro', cab('06 · La decisión', 'Mitigación del riesgo del kit', 'Si el kit cotiza sobre $3,31 M,', 'no se invierte') + f'''
 <div class="zona">{umbral()}<div class="tarjetas" style="grid-template-columns:repeat(3,1fr);gap:48px;margin-top:22px">
  <div class="tarjeta ac" data-f="1"><h3>Contrato marco</h3><p style="color:var(--tinta)">Licitación entre proveedores y precio fijo por doce meses</p></div>
- <div class="tarjeta ac" data-f="1"><h3>Cobertura cambiaria</h3><p style="color:var(--tinta)">Forward de dólares por embarque, con respaldo de COBEX</p></div>
+ <div class="tarjeta ac" data-f="1"><h3>Cobertura cambiaria</h3><p style="color:var(--tinta)">Forward de dólares por embarque, con la garantía COBEX de Corfo</p></div>
  <div class="tarjeta ac" data-f="1"><h3>Precio</h3><p style="color:var(--tinta)">Palanca adicional, dentro de la disposición a pagar medida</p></div></div>
  <p class="nota" data-f="2" style="position:absolute;left:0;right:0;bottom:0">Y otro riesgo, a la vista: sin las recuperaciones del año 5, el VAN puro es −$14,4 millones.</p></div>''' +
-    fuente('Fuente: elaboración propia; Corfo (COBEX).'),
+    fuente('Fuente: Elaboración propia con base en ChileAtiende (2026). Garantía Corfo: programa de Cobertura al Fomento del Comercio Exterior (COBEX).'),
     'Lukas', 25,
     ['Por eso fijamos una regla: la inversión comercial se compromete solo con una cotización formal del kit ponderado bajo $3,31 millones.',
      '[Clic] El suministro se licita entre proveedores, con un contrato a precio fijo por doce meses; cada embarque se cubre con un forward de dólares, y el precio queda como palanca adicional. [Clic] Y somos transparentes con otro riesgo: el valor depende de operar hasta el quinto año; sin sus recuperaciones, el VAN puro sería −$14,4 millones.'],
@@ -759,31 +811,31 @@ lam('negro', cab('06 · La decisión', 'Mitigación del riesgo del kit', 'Si el 
 # =========================================================================== 40 y 41 · Conclusión y cierre
 lam('negro', cab('06 · La decisión', 'Conclusión integrada', 'Invertir por etapas:', 'probar, normar y recién vender') + '''
 <div class="zona"><div class="conc" style="height:330px">
- <div class="col" data-f="1"><h3>Entorno · Lukas</h3><p class="cifra">+1,85</p><p>Necesidad real, sin oferta que la cubra. El obstáculo es el plazo de la norma.</p></div>
- <div class="col" data-f="2"><h3>Mercado y plan · Torres</h3><p class="cifra">69,4<span class="pc">%</span></p><p>de intención en el uso laboral. 2.850 instalaciones, con Lumine Habilita.</p></div>
- <div class="col" data-f="3"><h3>Números y riesgo · Diego</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN con financiamiento mixto. El riesgo es el kit: regla de $3,31 M.</p></div></div>
+ <div class="col" data-f="1"><h3>Entorno</h3><p class="cifra">+1,85</p><p>Necesidad real, sin oferta que la cubra. El obstáculo es el plazo de la norma.</p></div>
+ <div class="col" data-f="2"><h3>Mercado y plan</h3><p class="cifra">69,4<span class="pc">%</span></p><p>de intención en el uso laboral. 2.850 instalaciones, con Lumine Habilita.</p></div>
+ <div class="col" data-f="3"><h3>Números y riesgo</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN con financiamiento mixto. El riesgo es el kit: regla de $3,31 M.</p></div></div>
  <div class="etapas-f" data-f="3"><div class="l"></div>
   <div class="p" style="left:0"><i></i><b>2027</b><span>Proyecto experimental, 3 autos</span></div>
   <div class="p" style="left:600px"><i></i><b>Enero 2028</b><span>Norma <span class="marca" style="font-size:24px">supuesto</span></span></div>
   <div class="p" style="left:1200px"><i></i><b>Julio 2028</b><span>Apertura del taller</span></div></div>
-</div>''' + fuente('Fuente: elaboración propia con el libro de cálculo del proyecto.'),
+</div>''' + fuente(F_INF),
     'Lukas · Torres · Diego', 90,
     ['<b>[Clic] Lukas:</b> En conclusión. La necesidad es real y ninguna oferta actual la cubre. El entorno es favorable moderado, +1,85, y el obstáculo legal es el plazo de la norma, no la legalidad del servicio. Competimos por diferenciación enfocada, con la biblioteca de calibraciones y el método Lumine como ventajas sostenibles.',
      '<b>[Clic] Torres:</b> El cliente existe y se mide por su kilometraje: el uso laboral mostró 69,4% de intención. La operación cabe en un taller, con 2.850 instalaciones en cinco años, y Lumine Habilita resuelve la falta de técnicos.',
      '<b>[Clic] Diego:</b> Los números cierran, con poco margen: un VAN de $140,2 millones, con financiamiento mixto. El mayor riesgo es el kit, que pesa 76,8% del ingreso; lo mitigamos con un contrato a precio fijo, cobertura cambiaria y la regla de $3,31 millones. Por eso recomendamos avanzar por etapas: el proyecto experimental en 2027 con tres autos, la norma que suponemos para enero de 2028 y la apertura en julio, solo con la norma publicada, el ahorro medido y el kit bajo el umbral.'],
     'Invertir por etapas: probar, normar y recién vender', turnos={'Lukas': 25, 'Torres': 25, 'Diego': 40})
 
-lam('negro', '''<img class="foto" src="img/segmento-oscuro.jpg" alt=""><div class="velo"></div>
-<div class="lineas"><div>Lumine Motors</div><div data-f="1">Tu mismo auto,</div><em data-f="2">ahora híbrido.</em></div>
-<p class="quien">Diego Alarcón · Benjamín Torres · Lukas Verdugo · Taller Integrador II · UNAB</p><p class="cred">Imagen ilustrativa</p>''',
+lam('negro', '''<img class="foto" src="img/segmento-oscuro.jpg" alt=""><div class="velo"></div><div class="brillo"></div>
+<div class="lineas"><p class="marca-c"><span data-logo="56"></span>Motors</p><div class="l2" data-f="1">Tu mismo auto,</div><em data-f="2">ahora híbrido.</em><i class="horizonte" data-f="2"></i></div>
+<p class="cred">Imagen ilustrativa</p>''',
     'Diego · Torres · Lukas', 10,
     ['<b>Diego:</b> Lumine Motors.', '<b>[Clic] Torres:</b> Tu mismo auto,', '<b>[Clic] Lukas:</b> ahora híbrido. Muchas gracias.'],
     'Cierre: Lumine Motors, tu mismo auto, ahora híbrido', turnos={'Diego': 3, 'Torres': 3, 'Lukas': 4}, clase='cierre')
 
 # =========================================================================== Anexos
 A = []
-def anexo(code, titulo, pregunta, claves, cuerpo, fuente_):
-    A.append(dict(code=code, titulo=titulo, pregunta=pregunta, claves=claves, cuerpo=cuerpo, fuente=fuente_))
+def anexo(code, titulo, pregunta, claves, cuerpo, fuente_, fondo='blanco'):
+    A.append(dict(code=code, titulo=titulo, pregunta=pregunta, claves=claves, cuerpo=cuerpo, fuente=fuente_, fondo=fondo))
 
 kit = [('Dos motores en las ruedas traseras', '1.013.119', '1.149.431'), ('Dos controladores Fardriver', '606.446', '606.446'), ('31 celdas de litio-titanato', '327.308', '327.308'),
        ('Gestión de la batería, 200 A', '146.965', '146.965'), ('Contactor principal', '138.496', '138.496'), ('Pinzas y discos traseros', '134.269', '134.269'),
@@ -795,7 +847,7 @@ def tabla_kit(r):
         f'<tr><td style="font-size:24px;padding:8px 10px">{a}</td><td class="r" style="font-size:24px;padding:8px 10px">${b}</td><td class="r" style="font-size:24px;padding:8px 10px">${c}</td></tr>' for a, b, c in r) + '</table>'
 anexo('A1', 'Costo del kit pieza por pieza', '¿Cuánto cuesta el kit y cómo se costeó?', ['kit', 'costo', 'proveedor', 'piezas', 'precio'],
       f'<div class="g2" style="gap:48px">{tabla_kit(kit[:8])}{tabla_kit(kit[8:])}</div>',
-      'Fuente: elaboración propia con precios de proveedores consultados en noviembre de 2026; pesos netos de IVA, dólar de $984,49. Total: Esencial $3,15 M, Plus $3,29 M, mezcla $3,23 M. «est.»: estimación de costo de fabricación.')
+      'Fuente: Elaboración propia con precios de proveedores consultados en noviembre de 2026; pesos netos de IVA, dólar de $984,49. Total: Esencial $3,15 M, Plus $3,29 M, mezcla $3,23 M. «est.»: estimación de costo de fabricación.')
 anexo('A2', 'Criterios del proyecto experimental', '¿Qué pasa si la norma no llega o el ahorro no se cumple?', ['norma', 'proyecto experimental', 'D.S. 67', 'ahorro', 'criterios'],
       '<table class="tabla"><tr><th>Qué se mide</th><th>Avanzar</th><th>Ajustar</th><th>Detener o postergar</th></tr>'
       '<tr><td>Ahorro urbano</td><td>Plus se recupera en 36 meses o menos (cerca de 17%)</td><td>Entre 12% y 17%</td><td>Bajo 12%: rediseñar</td></tr>'
@@ -803,26 +855,26 @@ anexo('A2', 'Criterios del proyecto experimental', '¿Qué pasa si la norma no l
       '<tr><td>Batería</td><td>Dentro de lo declarado</td><td>Degradación mayor</td><td>Riesgo térmico</td></tr>'
       '<tr><td>Costo del kit</td><td>Cotización con margen</td><td>Margen estrecho</td><td>Sin margen: postergar</td></tr></table>'
       '<p class="leyenda" style="margin-top:24px;max-width:none">Ruta: preparación (meses 1 a 3 de 2027) · resolución en 30 días hábiles · circulación con kit (meses 5 a 10) · memoria en 45 días hábiles · decisión en el mes 12.</p>',
-      'Fuente: elaboración propia con base en el D.S. N° 67 de 2020.')
+      'Fuente: Elaboración propia con base en el Decreto Supremo N° 67 de 2020, Ministerio de Transportes y Telecomunicaciones.')
 anexo('A3', 'Ahorro simulado y referencias', '¿El ahorro está medido o es simulado?', ['ahorro', 'simulado', 'medido', 'ICCT', 'SEG'],
       '<div class="tarjetas" style="grid-template-columns:1.2fr 1fr 1fr;gap:40px">'
       '<div class="tarjeta ac"><h3>Simulación del equipo</h3><p>Colectivo: 14,5% con Esencial y 18,0% con Plus. Aplicación: 12,2% y 14,9%. Estimación de ingeniería, sin medición en autos chilenos.</p></div>'
       '<div class="tarjeta"><h3>ICCT (2022)</h3><p>Híbridos ligeros de 48 V: de cerca de 7% a casi 16% menos CO2, en homologación y con motores de 15 a 16 kW.</p></div>'
       '<div class="tarjeta"><h3>SEG Automotive</h3><p>Declara hasta 25% para sus máquinas de 48 V en el eje trasero; cifra del fabricante, sin medición independiente.</p></div></div>'
       '<p class="nota" style="margin-top:30px">Las tres cifras no se mezclan: el proyecto experimental mide el ahorro real.</p>',
-      'Fuentes: Dornoff et al. (2022), ICCT. SEG Automotive (s.f.). Simulación del equipo.')
+      'Fuentes: Dornoff et al. (2022). Mild-hybrid vehicles, ICCT. SEG Automotive (s.f.). Our 48V mild hybrid e-machines. Simulación del equipo.')
 anexo('A4', 'Precio, cuota y recuperación', '¿En cuánto tiempo se paga el kit?', ['recuperación', 'payback', 'cuota', 'crédito', 'kilometraje', 'precio'],
       '<div class="g2" style="gap:56px"><table class="tabla"><tr><th>Concepto</th><th class="r">Esencial</th><th class="r">Plus</th></tr>'
       '<tr><td>Precio con IVA</td><td class="r">$4.590.000</td><td class="r">$5.290.000</td></tr><tr><td>Pie de 30%</td><td class="r">$1.377.000</td><td class="r">$1.587.000</td></tr>'
       '<tr><td>Cuota a 48 meses</td><td class="r">$101.600</td><td class="r">$117.100</td></tr><tr><td>Ahorro del colectivo</td><td class="r">$123.480</td><td class="r">$153.286</td></tr>'
       '<tr><td>Meses para recuperar</td><td class="r">37,2</td><td class="r">34,5</td></tr></table>'
       + kpis([('3 años', 'Plus se recupera en tres años desde unos 204 km diarios'), ('4 años', 'desde unos 153 km diarios'), ('Más de 5', 'con 120 km diarios o menos')]) + '</div>',
-      'Fuente: elaboración propia; crédito de consumo a 24,6% anual (octubre de 2026); ahorro simulado; bencina a $1.538,9 y 10 km por litro (supuesto del equipo).')
+      'Fuente: Elaboración propia; crédito de consumo a 24,6% anual (octubre de 2026); ahorro simulado; bencina a $1.538,9 y 10 km por litro (supuesto del equipo).')
 anexo('A5', 'Embudo y conversión', '¿De dónde sale la conversión y cuánto cuesta captar?', ['conversión', 'embudo', 'cotización', 'pauta', 'demanda'],
       kpis([('$10.000', 'por cotización: US$0,70 por clic ÷ 7,52% de conversión × $984,49 = $9.164, redondeado al alza'),
             ('15% → 30%', 'conversión de cotización a pedido, del primer mes al mes 12'), ('$700.000 → $1.500.000', 'pauta mensual, desde el décimo mes'),
             ('15 autos', 'al mes por dúo; un dúo nuevo cuando los pedidos superan el 80% de la capacidad')]),
-      'Fuente: elaboración propia con base en el costo por clic publicado para Chile y el libro de cálculo del pronóstico.')
+      'Fuente: Elaboración propia con base en el costo por clic publicado para Chile y el libro de cálculo del pronóstico.')
 anexo('A6', 'Escenarios completos', '¿Qué variable es la más sensible?', ['escenarios', 'sensibilidad', 'VAN', 'TIR', 'pesimista', 'optimista'],
       '<table class="tabla"><tr><th>Concepto</th><th class="r">Pesimista</th><th class="r">Central</th><th class="r">Optimista</th></tr>'
       '<tr><td>Costo por cotización</td><td class="r">$15.000</td><td class="r">$10.000</td><td class="r">$7.500</td></tr>'
@@ -832,7 +884,7 @@ anexo('A6', 'Escenarios completos', '¿Qué variable es la más sensible?', ['es
       '<tr><td>TIR</td><td class="r">−19,84%</td><td class="r">18,41%</td><td class="r">32,70%</td></tr>'
       '<tr><td>Recuperación descontada</td><td class="r">No recupera</td><td class="r">4,45 años</td><td class="r">3,55 años</td></tr></table>'
       '<p class="leyenda" style="margin-top:20px;max-width:none">El crédito se mantiene en $122,6 M en los tres escenarios; la diferencia de caja la absorben los socios.</p>',
-      'Fuente: elaboración propia con el libro de cálculo, hoja de escenarios.')
+      'Fuente: Elaboración propia con el libro de cálculo, hoja de escenarios.')
 anexo('A7', 'Tasas de descuento', '¿Por qué ese beta y esa tasa?', ['beta', 'tasa', 'Ku', 'Ke', 'CAPM', 'Damodaran', 'WACC'],
       '<table class="tabla"><tr><th>Parámetro</th><th class="r">Valor</th><th>Origen</th></tr>'
       '<tr><td>Tasa libre de riesgo real</td><td class="r">2,63%</td><td>Bonos de la Tesorería en UF a 10 años, 28-10-2026</td></tr>'
@@ -841,11 +893,11 @@ anexo('A7', 'Tasas de descuento', '¿Por qué ese beta y esa tasa?', ['beta', 't
       '<tr><td>Beta apalancado</td><td class="r">1,05</td><td>Con el beta de la deuda (0,98)</td></tr>'
       '<tr><td>Ku · Ke · Kd</td><td class="r">8,13% · 8,22% · 7,86%</td><td>Kd: tasa comercial 8,1% + 3 puntos, real</td></tr>'
       '<tr><td>WACC (referencia)</td><td class="r">7,58%</td><td>70,24% × Ke + 29,76% × Kd × (1 − t)</td></tr></table>',
-      'Fuente: elaboración propia con base en Damodaran (2026a) y Banco Central de Chile (2026); recargo de 3 puntos: supuesto del equipo.')
+      'Fuente: Elaboración propia con base en Damodaran (2026a y 2026b) y Banco Central de Chile (2026). Recargo de 3 puntos: supuesto del equipo.')
 anexo('A8', 'El crédito', '¿Cuánto cuesta el crédito y qué aporta?', ['crédito', 'deuda', 'cuota', 'intereses', 'banco', 'Fogape'],
       kpis([('$122,6 M', 'a cinco años, cuota francesa de $30,6 M, sin año de gracia'), ('$30,4 M', 'de intereses en cinco años'),
             ('$5,2 M', 'VAN de la deuda: el ahorro tributario llega tarde por las pérdidas de arrastre'), ('$145,4 M', 'VAN ajustado (VAN puro + VAN de la deuda)')]),
-      'Fuente: elaboración propia con el libro de cálculo del proyecto. Plazo del crédito: supuesto del equipo.')
+      'Fuente: Elaboración propia con el libro de cálculo del proyecto. Plazo del crédito: supuesto del equipo.')
 anexo('A9', 'La operación, años 1 a 5', '¿Cómo crece la capacidad?', ['capacidad', 'dúos', 'modelos', 'biblioteca', 'operación', 'Gantt'],
       '<table class="tabla"><tr><th></th><th class="r">Año 1</th><th class="r">Año 2</th><th class="r">Año 3</th><th class="r">Año 4</th><th class="r">Año 5</th></tr>'
       '<tr><td>Instalaciones</td><td class="r">270</td><td class="r">505</td><td class="r">640</td><td class="r">650</td><td class="r">785</td></tr>'
@@ -853,19 +905,19 @@ anexo('A9', 'La operación, años 1 a 5', '¿Cómo crece la capacidad?', ['capac
       '<tr><td>Dúos al cierre</td><td class="r">4</td><td class="r">4</td><td class="r">5</td><td class="r">5</td><td class="r">6</td></tr>'
       '<tr><td>Personas al cierre</td><td class="r">13</td><td class="r">15</td><td class="r">19</td><td class="r">24</td><td class="r">25</td></tr></table>'
       '<p class="leyenda" style="margin-top:22px;max-width:none">Biblioteca: 11 modelos el primer año, 19 al cierre del segundo y 31 al quinto.</p>',
-      'Fuente: elaboración propia con el libro de cálculo, escenario central.')
+      'Fuente: Elaboración propia con el libro de cálculo, escenario central.')
 anexo('A10', 'La Red Lumine', '¿Cómo gana dinero la red y cuándo parte?', ['red', 'talleres', 'licencia', 'regiones'],
       kpis([('$6.000.000', 'paquete de entrada por taller, con la formación de dos técnicos <span class="marca">supuesto</span>'),
             ('$250.000 + $45.000', 'cuota mensual del taller y por cada técnico inscrito <span class="marca">supuesto</span>'),
             ('3, 8 y 16', 'talleres en los años 3, 4 y 5'), ('$24,1 → $97,0 M', 'ingresos de la red del año 3 al año 5')]),
-      'Fuente: elaboración propia. Precios de la red: supuestos del equipo.')
+      'Fuente: Elaboración propia. Precios de la red: supuestos del equipo.')
 habtab = ''.join(f'<tr><td class="num" style="color:var(--ac)">{a}</td><td>{b}</td><td>{c}</td><td class="r">{d}</td><td class="r">{e}</td></tr>' for a, b, c, d, e in
                  [('1', 'Aprendiz asistido', 'Encargado de seguridad del dúo', '7', '64'), ('2', 'Habilitado con supervisión', 'Instala con un nivel 3 o 4 al lado', '23', '136'),
                   ('3', 'Autónomo', 'Instala en dúo y firma su trabajo', '8', '40'), ('4', 'Formador', 'Enseña y valida a otros', '1', '24')])
 anexo('A11', 'Lumine Habilita: niveles', '¿Cómo se forma y valida un técnico?', ['Habilita', 'técnicos', 'competencias', 'niveles', 'formación', 'INACAP'],
       f'<table class="tabla"><tr><th></th><th>Nivel</th><th>Qué habilita</th><th class="r">Competencias</th><th class="r">Horas</th></tr>{habtab}</table>'
       '<p class="leyenda" style="margin-top:22px;max-width:none">39 competencias en 13 módulos. Seguridad con evaluador externo y 100% de aprobación; nivel 3 tras 90 días de trabajo observado.</p>',
-      'Fuente: elaboración propia con base en DGUV 209-093; horas del kit: estimación del equipo.')
+      'Fuente: Elaboración propia con base en DGUV (2021). Information 209-093. Horas del kit: estimación del equipo.')
 anexo('A12', 'Encuesta: precio y forma de pago', '¿Cuánto pagarían y cómo?', ['encuesta', 'precio', 'disposición a pagar', 'pago', 'crédito', 'cuotas'],
       kpis([('53 de 194', 'aceptaron $5.990.000'), ('47 de 194', 'aceptaron $4.990.000 tras rechazar el primero'), ('94 de 194', 'rechazaron ambos'),
             ('50 · 39 · 22', 'de 111 de uso laboral: crédito bancario, cuotas con tarjeta, contado')]),
@@ -876,23 +928,29 @@ anexo('A13', 'Nombre de cada estrategia', '¿Cómo se llama la estrategia de…?
       '<tr><td>Posicionamiento</td><td>Por beneficio y ocasión de uso (Kotler y Armstrong)</td></tr><tr><td>Crecimiento</td><td>Desarrollo de producto → penetración → diversificación relacionada (Ansoff)</td></tr>'
       '<tr><td>Precio</td><td>Basado en el valor para el cliente (Nagle y Müller)</td></tr><tr><td>Promoción</td><td>Atracción e impulso (Kotler y Keller)</td></tr>'
       '<tr><td>Procesos</td><td>Estandarización (Shostack)</td></tr><tr><td>Personas</td><td>Formar técnicos dentro; contratar la gestión en el mercado</td></tr></table>',
-      'Fuente: elaboración propia con base en los autores citados.')
+      'Fuente: Elaboración propia con base en los autores citados.')
 anexo('A14', 'Mensaje a taxis y colectivos', '¿Por qué no decir «ahora híbrido» a un colectivero?', ['mensaje', 'D.S. 212', 'taxis', 'colectivos', 'híbrido'],
       kpis([('70 kW', 'exige el D.S. N° 212 de 1992 para inscribir un taxi o colectivo como híbrido o eléctrico: el kit no lo alcanza'),
             ('Dos mensajes', 'particulares: «Tu mismo auto, ahora híbrido»; uso laboral: primero «gasta menos bencina en ciudad» y el ahorro en pesos al mes')]),
-      'Fuente: elaboración propia con base en el D.S. N° 212 de 1992 (Ministerio de Transportes y Telecomunicaciones).')
+      'Fuente: Elaboración propia con base en el Decreto Supremo N° 212 de 1992, Ministerio de Transportes y Telecomunicaciones.')
 mes = [(1, 3, 1, '8,4', '−20,8', '−244,6'), (2, 7, 1, '25,3', '−15,8', '−269,1'), (3, 10, 1, '37,9', '−14,9', '−298,0'), (4, 15, 1, '58,9', '−12,7', '−311,0'),
        (5, 15, 1, '58,9', '−13,3', '−346,0'), (6, 20, 2, '82,1', '−7,3', '−379,9'), (7, 30, 3, '126,3', '0,5', '−370,9'), (8, 25, 3, '105,3', '−3,3', '−390,1'),
        (9, 35, 3, '147,4', '4,8', '−387,7'), (10, 30, 4, '126,3', '−0,8', '−412,0'), (11, 40, 4, '168,4', '7,7', '−405,6'), (12, 40, 4, '168,4', '8,0', '−402,4')]
 mt = ''.join(f'<tr><td style="padding:5px 12px;font-size:24px">{a}</td><td class="r" style="padding:5px 12px;font-size:24px">{b}</td><td class="r" style="padding:5px 12px;font-size:24px">{c}</td><td class="r" style="padding:5px 12px;font-size:24px">{d}</td><td class="r" style="padding:5px 12px;font-size:24px">{e}</td><td class="r" style="padding:5px 12px;font-size:24px">{f}</td></tr>' for a, b, c, d, e, f in mes)
 anexo('A15', 'El primer año, mes a mes', '¿Qué pasa en los primeros meses?', ['primer año', 'mes a mes', 'caja', 'EBITDA', 'arranque'],
       f'<table class="tabla"><tr><th>Mes</th><th class="r">Instalaciones</th><th class="r">Dúos</th><th class="r">Ingresos</th><th class="r">EBITDA</th><th class="r">Caja acumulada</th></tr>{mt}</table>',
-      'Fuente: elaboración propia con el libro de cálculo, primer año (julio de 2028 a junio de 2029), millones de pesos.')
+      'Fuente: Elaboración propia con el libro de cálculo, primer año (julio de 2028 a junio de 2029), millones de pesos.')
+
+sens_anexo = sb_.replace(' data-f="1"', '')
+anexo('A16', 'Sensibilidad de dos variables', '¿Qué pasa si cambian a la vez el kit y la conversión?', ['sensibilidad', 'kit', 'conversión', 'VAN', 'dólar'],
+      '<table class="sens" style="width:1300px;border-collapse:collapse"><tr><th style="text-align:right">Kit ↓ · conversión del primer mes →</th><th>10%</th><th>12,5%</th><th>15%</th><th>17,5%</th><th>20%</th></tr>' + sens_anexo + '</table>'
+      '<p class="leyenda" style="margin-top:18px;max-width:none;color:var(--gris)">VAN puro en millones de pesos, a Ku = 8,13%. Conversión de régimen de 30% al mes 12.</p>',
+      F_INF, fondo='negro')
 
 # ---------------------------------------------------------------- índice de anexos (lámina 42)
-idx = ''.join(f'<div style="border-top:1px solid var(--ln);padding:10px 0;height:110px"><b style="font:700 30px ArchivoC;color:var(--ac);margin-right:12px">{a["code"]}</b><span style="font:400 26px Archivo">{a["titulo"]}</span></div>' for a in A)
+idx = ''.join(f'<div style="border-top:1px solid var(--ln);padding:8px 0;height:94px"><b style="font:700 30px ArchivoC;color:var(--ac);margin-right:12px">{a["code"]}</b><span style="font:400 26px Archivo">{a["titulo"]}</span></div>' for a in A)
 INDICE = (cab('Anexos', 'Para las preguntas de la comisión', 'Anexos', 'tecla P para buscar') +
-          f'<div class="zona" style="top:390px;bottom:90px"><div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:column;grid-template-rows:repeat(5,1fr);gap:0 48px;height:100%">{idx}</div></div>')
+          f'<div class="zona" style="top:390px;bottom:90px"><div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:column;grid-template-rows:repeat(6,1fr);gap:0 48px;height:100%">{idx}</div></div>')
 
 # ---------------------------------------------------------------- escribir laminas.html
 partes = []
@@ -901,7 +959,7 @@ for i, s in enumerate(L, 1):
     partes.append(f'<section class="lam {s["fondo"]} {s["clase"]}" data-n="{i}">\n{r}\n{s["cuerpo"]}\n</section>')
 partes.append(f'<section class="lam blanco" data-n="{len(L) + 1}">{INDICE}</section>')
 for k, a in enumerate(A):
-    partes.append(f'<section class="lam blanco" data-n="{len(L) + 2 + k}">' + cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], '') +
+    partes.append(f'<section class="lam {a["fondo"]}" data-n="{len(L) + 2 + k}">' + cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], '') +
                   f'<div class="zona" style="top:{330 if len(a["titulo"]) <= 30 else 384}px">{a["cuerpo"]}</div>' + fuente(a['fuente']) + '<p class="cred" style="top:146px;bottom:auto">← Esc vuelve a la lámina</p></section>')
 # Versión de los archivos para que GitHub Pages no sirva copias viejas.
 V = hashlib.md5((''.join(partes) + ''.join(open(os.path.join(DEF, 'recursos', f), encoding='utf-8').read() for f in ('defensa.css', 'laminas.js', 'marca.js'))
@@ -941,13 +999,14 @@ for i, s in enumerate(L, 1):
     e = dict(title=s['titulo'], frame=f'laminas.html?embed&v={V}#lamina-{i}', preview=f'laminas.html?embed&todo&v={V}#lamina-{i}', who=s['who'], sec=s['sec'],
              notes=notas, steps=pasos(s['cuerpo']))
     if s['turnos']: e['turnos'] = s['turnos']
+    e.update(s['extra'])
     slides.append(e)
 n_idx = len(L) + 1
-cols = 3; filas_ = 5
+cols = 3; filas_ = 6
 links = []
 for k, a in enumerate(A):
     c, r = k // filas_, k % filas_
-    links.append({'to': len(L) + 2 + k, 'box': {'x': round((96 + c * (1728 + 48) / 3) / 19.2, 2), 'y': round((390 + r * 120) / 10.8, 2), 'w': round(((1728 - 96) / 3) / 19.2, 2), 'h': round(110 / 10.8, 2)}})
+    links.append({'to': len(L) + 2 + k, 'box': {'x': round((96 + c * (1728 + 48) / 3) / 19.2, 2), 'y': round((390 + r * 100) / 10.8, 2), 'w': round(((1728 - 96) / 3) / 19.2, 2), 'h': round(94 / 10.8, 2)}})
 slides.append(dict(title='Índice de anexos', frame=f'laminas.html?embed&v={V}#lamina-{n_idx}', preview=f'laminas.html?embed&todo&v={V}#lamina-{n_idx}', notes='<p>Índice de anexos: clic en uno para abrirlo, o tecla P para buscar.</p>', links=links))
 annex = []
 for k, a in enumerate(A):

@@ -14,6 +14,7 @@ def plano(t):
     return html.unescape(t).replace(' ', ' ').replace(' ', ' ')
 
 def norm(t):
+    t = re.sub(r'[\w.-]+\.(?:io|cl|com|org)(?:/[\w./-]*)?', ' ', t)  # los dominios y enlaces no son cifras
     return t.replace('−', '-').replace('–', '-')
 
 informe = norm(open(sys.argv[1], encoding='utf-8').read())

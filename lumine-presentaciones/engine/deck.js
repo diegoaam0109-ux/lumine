@@ -168,11 +168,13 @@
       }
       if (s.qr) {
         const a = document.createElement('a'); a.className = 'closing-qr'; a.href = s.qr.url;
-        a.target = '_blank'; a.rel = 'noopener noreferrer'; a.ariaLabel = 'Prueba la página comercial (abre otra pestaña)';
+        const etiqueta = s.qr.label ?? 'Prueba la página comercial';
+        a.target = '_blank'; a.rel = 'noopener noreferrer'; a.ariaLabel = (etiqueta || s.qr.alt || 'Abrir enlace') + ' (abre otra pestaña)';
         place(a, s.qr.box);
-        const q = document.createElement('img'); q.src = s.qr.src; q.alt = 'QR a la página comercial de Lumine';
-        const label = document.createElement('span'); label.textContent = 'Prueba la página comercial';
-        a.append(q, label); content.appendChild(a);
+        const q = document.createElement('img'); q.src = s.qr.src; q.alt = s.qr.alt || 'QR a la página comercial de Lumine';
+        a.append(q);
+        if (etiqueta) { const label = document.createElement('span'); label.textContent = etiqueta; a.append(label); }
+        content.appendChild(a);
       }
     }
     return layer;
