@@ -42,7 +42,7 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 | `.claude/skills/presentaciones/` | Skill con el método de presentaciones del equipo: lámina como apoyo y no como guion, tiempo según la rúbrica, anexo para la defensa y un plan aprobado antes de construir. | Úsala con `lumine-marca` para cualquier presentación nueva. |
 | `.claude/skills/lumine-marca/` | Skill con el sistema visual de Lumine (colores, tipografías, motivos, recursos). | Úsala para cualquier pieza nueva con la marca. |
 | `entrega3/`, `entrega4/` | **Trabajo final de IA aplicada** (UNAB, Grupo 1, NRC 4153): estimador de ahorro con IA, prototipo, informe técnico del modelo matemático y revisión cruzada con varias IA. | Pasos para reproducir en `entrega3/README.md`; resultados de la Entrega 4 en `entrega4/Resultados_mejoras_modelo_E4.md`. |
-| `lumine-presentaciones/` | **Sitio de presentaciones** (GitHub Pages): motor propio `engine/` (orador, lupa, láser, anexos con P, sin red), Fase 3, Fase 4, IA aplicada y `defensa/` (defensa final, diciembre 2026: hoy, tres conceptos en `defensa/conceptos/`). | Pruebas en `engine/tests/` con un servidor en el puerto 8765. Ver `lumine-presentaciones/README.md`. |
+| `lumine-presentaciones/` | **Sitio de presentaciones** (GitHub Pages): motor propio `engine/` (orador, lupa, láser, anexos con P, sin red), Fase 3, Fase 4, IA aplicada y `defensa/` (defensa final publicada; contenido en `defensa/generador/armar.py`, conceptos descartados en `defensa/conceptos/`). | Pruebas en `engine/tests/` con un servidor en el puerto 8765. Ver `lumine-presentaciones/README.md`. |
 | `fase-3/` | **Presentación de la Fase 3** de Integrador II: Taller de Empresas (ICMA 1001, Grupo 1, profesor Roberto Brito): Capítulo III, Plan de Marketing, Operaciones y RR.HH. | Generador propio copiado del de Control de Gestión: `generador/deck.js` + `guion.js` + `render.sh` (también en Git Bash para Windows). El informe .docx no se sube. |
 
 
@@ -140,6 +140,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   también en el repositorio (`defensa/expertos/`): autorizaron su identificación y las fotos son públicas (Diego, 28-11).
 - Pulido visual (28-11): portada del concepto «Banco de pruebas» (auto en rayos X y curva de consumo que se dibuja), fondo con
   rejilla como la Fase 4 y una cifra o un gráfico que llena cada lámina. Imágenes del socio en `defensa/img/` (seis de trece).
+- Fuentes al pie (Diego, 28-11): solo la cita, como en las tablas del informe (autores, instituciones, «elaboración propia»,
+  «libro de cálculo del proyecto»), más la marca de supuesto o simulación si corresponde. **Nunca «informe final» como fuente** ni
+  explicaciones de método en el pie. El FODA cierra con los tres temas del cruce (Tabla 2.6), no con «fijar el precio».
+- Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
+  la nota «trazo ilustrativo» (pedido del equipo).
 
 ## Pendientes y preguntas abiertas
 
