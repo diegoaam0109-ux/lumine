@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumine Motors · Defensa final · Guion</title>
+<style>
+@font-face{font-family:'Michroma';src:url(fuentes/Michroma-Regular.ttf) format('truetype')}
+@font-face{font-family:'ArchivoXL';font-style:italic;src:url(fuentes/ArchivoExpandedLight-Italic.ttf) format('truetype')}
+@font-face{font-family:'Archivo';font-weight:400;src:url(fuentes/Archivo-Regular.ttf) format('truetype')}
+@font-face{font-family:'Archivo';font-weight:700;src:url(fuentes/Archivo-Bold.ttf) format('truetype')}
+@font-face{font-family:'ArchivoSC';font-weight:500;src:url(fuentes/ArchivoSemiCondensed-Medium.ttf) format('truetype')}
+@font-face{font-family:'ArchivoC';font-weight:700;src:url(fuentes/ArchivoCondensed-Bold.ttf) format('truetype')}
+:root{--papel:#f5f5f7;--tinta:#1d1d1f;--gris:#5f6368;--linea:#dcdde1;--ac:#0a6f9e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--papel) !important;color:var(--tinta)}
+body{font:400 17px/1.55 Archivo,sans-serif;padding:48px 20px 80px}
+main{max-width:860px;margin:0 auto}
+.ceja{font:500 14px ArchivoSC,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ac)}
+h1{font:400 34px/1.15 Michroma,sans-serif;text-transform:uppercase;margin-top:12px}
+h1 em{display:block;font:italic 400 34px/1.2 ArchivoXL,serif;text-transform:none;color:var(--ac)}
+.resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 8px}
+.resumen div{border-top:2px solid var(--tinta);padding-top:8px}
+.resumen b{display:block;font:700 30px ArchivoC,sans-serif}
+.resumen span{font:500 13px ArchivoSC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.nota{color:var(--gris);font-size:15px;margin-top:10px}
+section{border-top:1px solid var(--linea);padding:18px 0;break-inside:avoid}
+section header{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+section .n{font:700 22px ArchivoC,sans-serif;color:var(--ac);min-width:34px}
+section h2{font:700 18px/1.3 Archivo,sans-serif;flex:1;min-width:240px}
+section .quien{font:500 13px ArchivoSC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);white-space:nowrap}
+section .txt{margin:8px 0 0 48px}
+section .txt p+p{margin-top:8px}
+.anexos{margin-top:28px}
+.anexos li{list-style:none;border-top:1px solid var(--linea);padding:8px 0}
+.anexos b{color:var(--ac);font:700 16px ArchivoC,sans-serif;margin-right:8px}
+@media (max-width:600px){.resumen{grid-template-columns:1fr 1fr}section .txt{margin-left:0}}
+@media print{body{padding:0;font-size:12.5px}h1,h1 em{font-size:26px}section{padding:10px 0}.resumen b{font-size:24px}@page{size:A4;margin:16mm 14mm}}
+</style></head>
+<body><main id="guion"><p class="ceja">Lumine Motors · Defensa final · Taller Integrador II</p>
+<h1>Guion de la defensa <em>Ruta 213</em></h1></main>
+<script src="deck-data.js"></script>
+<script>
+/* Guion legible y para imprimir, armado desde deck-data.js (la fuente única es generador/armar.py). */
+(function () {
+  const D = window.DECK, m = document.getElementById('guion');
+  const main = D.slides.slice(0, D.mainSlides);
+  const t = {}; let total = 0;
+  main.forEach(s => { const tu = s.turnos || {[s.who]: s.sec || 0}; for (const k in tu) t[k] = (t[k] || 0) + tu[k]; total += s.sec || 0; });
+  const mmss = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+  let h = '<div class="resumen"><div><b>' + mmss(total) + '</b><span>Total</span></div>' +
+    D.oradores.map(o => '<div><b>' + mmss(t[o] || 0) + '</b><span>' + o + '</span></div>').join('') + '</div>' +
+    '<p class="nota">' + main.length + ' láminas y ' + D.annex.length + ' anexos. «[Clic]» marca cada paso dentro de la lámina. Las cifras salen del informe final.</p>';
+  main.forEach((s, i) => {
+    h += '<section><header><span class="n">' + (i + 1) + '</span><h2>' + s.title + '</h2><span class="quien">' + s.who + ' · ' + s.sec + ' s</span></header>' +
+      '<div class="txt">' + s.notes + '</div></section>';
+  });
+  h += '<ul class="anexos"><li><p class="ceja">Anexos para las preguntas</p></li>' +
+    D.annex.map(a => '<li><b>' + a.code + '</b>' + a.title.replace(a.code + ' ', '') + ' · ' + a.question + '</li>').join('') + '</ul>';
+  m.insertAdjacentHTML('beforeend', h);
+})();
+</script>
+</body></html>

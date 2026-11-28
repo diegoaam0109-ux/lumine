@@ -1,0 +1,32 @@
+[
+ {
+  "eje": "industria",
+  "nombre": "Gonzalo Pacheco",
+  "cargo": "Fundador y director ejecutivo de Movener",
+  "institucion": "Movener"
+ },
+ {
+  "eje": "innovacion",
+  "nombre": "Esteban Gómez Sotta",
+  "cargo": "Académico y coordinador nacional de innovación y emprendimiento",
+  "institucion": "Universidad Santo Tomás"
+ },
+ {
+  "eje": "estado",
+  "nombre": "Alfonso Cádiz Soto",
+  "cargo": "Secretario técnico del Centro de Control y Certificación Vehicular (3CV)",
+  "institucion": "Ministerio de Transportes y Telecomunicaciones"
+ },
+ {
+  "eje": "transporte",
+  "nombre": "Julio Villalobos",
+  "cargo": "Director del Centro de Transporte y Logística, Facultad de Ingeniería",
+  "institucion": "Universidad Andrés Bello"
+ },
+ {
+  "eje": "mecanica",
+  "nombre": "Claudio Villavicencio Espinoza",
+  "cargo": "Asesor nacional del área de mecánica y docente especialista en electromovilidad",
+  "institucion": "INACAP"
+ }
+]
