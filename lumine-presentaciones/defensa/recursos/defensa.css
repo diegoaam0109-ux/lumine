@@ -429,3 +429,32 @@ body{font-family:Archivo,sans-serif}
 @keyframes desliza{to{transform:translateX(-1920px)}}
 .todo .osc .mueve{animation:none !important}
 @media (prefers-reduced-motion: reduce){.osc .mueve{animation:none !important}}
+/* 9 · Competidores: puntos grandes, columna de Lumine destacada y la fila que decide */
+.comp{position:relative}
+.comp .fila{display:grid;grid-template-columns:620px repeat(4,1fr);align-items:center;height:68px;border-bottom:1px solid var(--linea-p);transition:opacity .25s ease,background .25s ease}
+.comp .fila.cab{height:110px;border-bottom:2px solid var(--tinta-p)}
+.comp .alt{text-align:center;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.comp .alt b{font:700 38px/1 ArchivoC,sans-serif}
+.comp .alt span{font:400 24px/1.2 Archivo,sans-serif;color:var(--gris-p);margin-top:6px}
+.comp .lu{background:var(--tinta-p);color:#fff;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:12px}
+.comp .alt.lu{flex-direction:column;gap:0}.comp .alt.lu b{color:var(--celeste)}.comp .alt.lu span{color:var(--suave)}
+.comp .atr{font:400 32px/1.2 Archivo,sans-serif;padding-left:6px}
+.comp .c{display:flex;align-items:center;justify-content:center;align-self:stretch}
+.comp .pt{display:inline-block;width:34px;height:34px;border-radius:50%}
+.comp .pt.si{background:var(--tinta-p)}
+.comp .pt.no{border:3px solid var(--linea2-p)}
+.comp .lu .pt.si{background:var(--celeste)}
+.comp .pt.pend{border:3px dashed var(--celeste)}
+.comp .pend-t{font:500 24px ArchivoSC,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.comp .foco{position:absolute;width:0;height:0}
+.comp:has(.foco.ver) .fila:not(.clave):not(.cab) > :not(.lu){opacity:.28}
+.comp:has(.foco.ver) .fila:not(.clave):not(.cab) .lu > *{opacity:.35}
+.comp .fila > *{transition:opacity .25s ease}
+.comp:has(.foco.ver) .fila.clave{background:rgba(10,111,158,.12);box-shadow:inset 6px 0 0 var(--celeste-t)}
+.comp:has(.foco.ver) .fila.clave .atr{font-weight:700;color:var(--celeste-t)}
+.comp .fila.clave .lu .pt.si{box-shadow:0 0 0 0 rgba(34,184,240,0)}
+.comp:has(.foco.ver) .fila.clave .lu .pt.si{box-shadow:0 0 22px 4px rgba(34,184,240,.8)}
+/* 10 · acciones del FODA con su detalle */
+.acciones li span{display:flex;flex-direction:column}
+.acciones li small{font:400 28px/1.25 Archivo,sans-serif;color:var(--gris-p);margin-top:4px}
+.acciones li{padding:20px 0;align-items:flex-start}
