@@ -147,6 +147,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   «Fuente: Elaboración propia con base en…», «Fuente: Encuesta del equipo, n = 196, 2026», «Fuente: Entrevistas a expertos, 2026»;
   siglas explicadas la primera vez; beneficios y no características en la propuesta de valor; competidores con 3 a 5 atributos y una
   frase de diferenciación; el contexto cierra con una frase que interpreta los datos.
+- La plataforma comercial y Lumine Habilita van en la defensa (aunque la guía no las pida, funcionaron en la Fase 3) como
+  **resultado** de la estrategia comercial (lámina 25, la dice Diego) y de la estrategia de personas (lámina 29, la dice Lukas),
+  con los videos de la Fase 3 (`fase3/video/pagina.mp4`, `habilita.mp4`) sobre la lámina y un QR a cada demo publicada.
+- Sensibilidad en barras (cuánto mueve el VAN cada variable); la tabla de colores quedó en el anexo A16. Sin nombres de los
+  expositores en la conclusión. Cierre centrado con el logo, «ahora híbrido.» con resplandor y los autos del segmento.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 

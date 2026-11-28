@@ -459,3 +459,37 @@ body{font-family:Archivo,sans-serif}
 .acciones li small{font:400 28px/1.25 Archivo,sans-serif;color:var(--gris-p);margin-top:4px}
 .acciones li{padding:20px 0;align-items:flex-start}
 .p-tit .sub{max-width:860px}
+/* 38 · sensibilidad en barras */
+.cero-k{fill:var(--celeste);stroke:var(--negro);stroke-width:5}
+[data-f].ver .cero-k{filter:drop-shadow(0 0 18px rgba(34,184,240,.95))}
+/* 41 · cierre centrado */
+.cierre .lineas{left:0;right:0;top:168px;text-align:center}
+.cierre .marca-c{display:flex;align-items:center;justify-content:center;gap:22px;font:400 40px/1 Michroma,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--suave);animation:sube .6s .1s both}
+.cierre .marca-c [data-logo]{color:var(--tinta);display:flex}
+.cierre .lineas .l2{font:400 118px/1.1 Michroma,sans-serif;text-transform:uppercase;margin-top:40px}
+.cierre .lineas em{display:block;font:italic 400 156px/1.05 ArchivoXL,serif;color:var(--celeste);text-shadow:0 0 46px rgba(34,184,240,.55),0 0 120px rgba(34,184,240,.25)}
+.cierre .horizonte{display:block;width:1100px;height:3px;margin:28px auto 0;background:linear-gradient(90deg,transparent,var(--celeste) 30%,#bfefff 50%,var(--celeste) 70%,transparent)}
+.cierre .horizonte.ver{animation:crece .9s .2s cubic-bezier(.3,0,.2,1) both;transform-origin:center}
+.cierre .foto{top:300px;filter:brightness(.95) saturate(.95)}
+.cierre .velo{background:linear-gradient(180deg,var(--negro) 30%,rgba(2,3,4,.55) 50%,rgba(2,3,4,0) 72%,rgba(2,3,4,.55))}
+.cierre .brillo{position:absolute;left:0;right:0;bottom:0;height:420px;background:radial-gradient(ellipse 55% 60% at 50% 100%,rgba(34,184,240,.22),transparent 70%);z-index:1;pointer-events:none}
+.cierre .cred{z-index:3}
+/* Resultados de la estrategia: plataforma comercial y Lumine Habilita (video del motor encima de la pantalla) */
+.pantalla{position:absolute;left:0;top:0;width:1040px;height:585px;border:1px solid var(--linea2);background:#05080c;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(34,184,240,.15)}
+.pantalla img{width:100%;height:100%;object-fit:cover;display:block}
+.pasos-r{position:absolute;left:1084px;right:0;top:0;bottom:-40px}
+.pasos-r .paso{display:flex;gap:22px;align-items:flex-start;padding:0 0 22px}
+.pasos-r .paso>b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--celeste);color:#031015;display:grid;place-items:center;font:700 28px ArchivoC,sans-serif}
+.pasos-r h4{font:400 30px/1.1 Michroma,sans-serif;text-transform:uppercase;color:var(--tinta);margin-top:6px}
+.pasos-r p{font:400 26px/1.25 Archivo,sans-serif;color:var(--suave);margin-top:6px}
+.pasos-r .marca{color:#ffd38a;border-color:#ffd38a;margin-top:2px}
+.qr-r{position:absolute;left:0;bottom:0;display:flex;gap:20px;align-items:center}
+.qr-r img{width:140px;height:140px;display:block}
+.qr-r p{font:400 24px/1.35 Archivo,sans-serif;color:var(--suave)}
+.qr-r p b{font:500 24px ArchivoSC,sans-serif;letter-spacing:.04em;color:var(--celeste)}
+.pasos-r{display:flex;flex-direction:column}
+.pasos-r .marca{align-self:flex-start}
+.qr-r{position:static;margin-top:auto}
+.pasos-r .paso{padding-bottom:14px}
+.pasos-r .marca{position:absolute;top:384px;left:0}
+.qr-r{position:absolute;top:450px;left:0;margin:0}

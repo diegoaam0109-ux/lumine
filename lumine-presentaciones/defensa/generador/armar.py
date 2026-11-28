@@ -8,8 +8,8 @@ import hashlib, json, math, os, re, html as H
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DEF = os.path.dirname(AQUI)
-N_MAIN = 41
-PARADAS = [('Problema', 2), ('Entorno', 7), ('Evidencia', 13), ('Plan', 22), ('Números', 29), ('Decisión', 39)]
+N_MAIN = 43
+PARADAS = [('Problema', 2), ('Entorno', 7), ('Evidencia', 13), ('Plan', 22), ('Números', 31), ('Decisión', 41)]
 
 # ---------------------------------------------------------------- piezas comunes
 def ruta(n):
@@ -100,8 +100,8 @@ F_ENC = 'Fuente: Encuesta del equipo, n = 196, 2026. Muestra no probabilística:
 F_COL = 'Fuente: Garretón (2026b). Combustibles se disparan: los nuevos precios por región. Emol. Kilometraje y rendimiento: supuesto del equipo.'
 
 L = []   # láminas principales
-def lam(fondo, cuerpo, who, sec, notas, titulo, turnos=None, ruta_n=True, clase=''):
-    L.append(dict(fondo=fondo, cuerpo=cuerpo, who=who, sec=sec, notas=notas, titulo=titulo, turnos=turnos, ruta=ruta_n, clase=clase))
+def lam(fondo, cuerpo, who, sec, notas, titulo, turnos=None, ruta_n=True, clase='', extra=None):
+    L.append(dict(fondo=fondo, cuerpo=cuerpo, who=who, sec=sec, notas=notas, titulo=titulo, turnos=turnos, ruta=ruta_n, clase=clase, extra=extra or {}))
 
 # Expertos: nombre, cargo, foto y logo, públicos con su autorización (defensa/expertos/).
 EXPERTOS = {e['eje']: e for e in json.load(open(os.path.join(DEF, 'expertos', 'expertos.json'), encoding='utf-8'))}
@@ -492,10 +492,28 @@ mb += '<div class="une" data-f="2"><h4 style="color:var(--celeste)">Plataforma c
 lam('negro', cab('04 · El plan', 'Mix de marketing · 7P', 'Cada variable del mix', 'responde a una duda que medimos') +
     f'<div class="zona"><div class="mix">{mb}</div></div>' +
     fuente('Fuente: Elaboración propia.'),
-    'Diego', 40,
+    'Diego', 35,
     ['Cada variable del mix responde a lo que medimos. Producto: Esencial o Plus, con garantía de tres años para la batería y dos para el resto. Precio, basado en el valor para el cliente: $4.590.000 y $5.290.000 con IVA; el colectivo de referencia recupera Plus en 34,5 meses y su ahorro cubre la cuota de un crédito a 48 meses.',
      '[Clic] Plaza: el taller propio y la plataforma comercial; desde el tercer año, la red. Promoción educativa, con casos medidos. [Clic] Personas formadas por nosotros, procesos estandarizados y, como evidencia física, el informe a tres meses. La plataforma comercial une plaza, promoción, procesos y evidencia física.'],
     'Cada variable del mix responde a una duda que medimos')
+
+def resultado(poster, pasos_, marca_, qr, url_txt):
+    pz = ''.join(f'<div class="paso"{f" data-f={chr(34)}{i}{chr(34)}" if i else ""}><b>{i + 1}</b><div><h4>{a}</h4><p>{b}</p></div></div>' for i, (a, b) in enumerate(pasos_))
+    return (f'<div class="zona"><div class="pantalla"><img src="img/{poster}" alt=""></div>'
+            f'<div class="pasos-r">{pz}<span class="marca">{marca_}</span>'
+            f'<div class="qr-r"><img src="recursos/{qr}" alt=""><p>Pruébala<br><b>{url_txt}</b></p></div></div></div>')
+VIDEO_BOX = {'x': 5.0, 'y': 37.037, 'w': 54.167, 'h': 54.167}
+QR_BOX = {'x': 61.458, 'y': 78.704, 'w': 7.292}
+lam('negro', cab('04 · El plan', 'Resultado de la estrategia comercial', 'La puerta del canal directo', 'ya está construida') +
+    resultado('pagina-poster.jpg', [('Conoce', 'la propuesta y casos con ahorro medido'), ('Calcula', 'su ahorro según modelo y kilometraje'),
+                                    ('Verifica', 'si su auto es compatible'), ('Agenda', 'el diagnóstico en el taller')],
+              'Ahorro referencial, no garantizado', 'qr-ventas.svg', 'diegoaam0109-ux.github.io/lumine/ventas') +
+    fuente('Fuente: Elaboración propia. Plataforma comercial de Lumine Motors, prototipo funcional.'),
+    'Diego', 25,
+    ['Esa mezcla ya tiene su herramienta. La plataforma comercial, que ya desarrollamos, es la puerta de entrada del canal directo: el conductor conoce la propuesta, calcula su ahorro con el estimador según su modelo y su kilometraje, [Clic] verifica si su auto es compatible [Clic] y agenda un diagnóstico. [Clic] El estimador entrega una referencia, no un ahorro garantizado. Pueden probarla con el código.'],
+    'La puerta del canal directo ya está construida',
+    extra={'video': {'src': '../fase3/video/pagina.mp4', 'box': VIDEO_BOX},
+           'qr': {'src': 'recursos/qr-ventas.svg', 'url': 'https://diegoaam0109-ux.github.io/lumine/ventas/', 'box': QR_BOX, 'label': '', 'alt': 'QR a la plataforma comercial de Lumine'}})
 
 col_inst = columnas([270, 505, 640, 650, 785], ['Año 1', 'Año 2', 'Año 3', 'Año 4', 'Año 5'], w=1000, h=480, vmin=0, vmax=900, dec=0)
 lam('negro', cab('04 · El plan', 'Demanda y presupuesto', 'La captación limita las ventas,', 'no el tamaño del mercado') + f'''
@@ -504,7 +522,7 @@ lam('negro', cab('04 · El plan', 'Demanda y presupuesto', 'La captación limita
  <div>{kpis([('$1.113,6 → $3.393,5 <small>M</small>', 'ingresos del año 1 al año 5', 1), ('$10.000', 'por cotización; conversión de 15% a 30%', 1),
             ('$273,1 <small>M</small>', 'presupuesto de marketing en cinco años: 2,3% de los ingresos', 2)])}</div>
 </div></div>''' + fuente(F_INF),
-    'Diego', 30,
+    'Diego', 25,
     ['Las ventas se estiman de abajo hacia arriba. Así llegamos a 270 instalaciones el primer año y 785 el quinto. El mercado no es el límite: instalaríamos entre 44% y 57% de la demanda atendible.',
      '[Clic] En pesos, los ingresos pasan de $1.113,6 a $3.393,5 millones. La pauta digital genera cotizaciones a unos $10.000 cada una, solo de modelos calibrados, y la conversión sube de 15% a 30%. [Clic] El presupuesto de marketing suma $273,1 millones, 2,3% de los ingresos.'],
     'La captación limita las ventas, no el tamaño del mercado')
@@ -518,7 +536,7 @@ lam('blanco', cab('04 · El plan', 'Operaciones', 'Un auto por jornada de dúo,'
  <div style="position:absolute;left:0;bottom:0;width:1000px">{kpis([('8,4 h', 'por auto: una jornada de dúo', 1), ('15 autos', 'al mes por dúo; uso de 70% a 73%', 1), ('Kits', 'su llegada es el cuello de botella', 2)]).replace('<dl class="kpis">', '<dl class="kpis" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px">')}</div>
 </div>''' +
     fuente('Fuente: Elaboración propia. Tiempos: estimación del equipo.'),
-    'Diego', 25,
+    'Diego', 20,
     ['Seguimos un auto desde la cotización hasta la posventa. El verificador confirma que el modelo está calibrado y el estimador entrega su ahorro. En el taller, un dúo interviene el auto en una jornada, con cuatro controles que detienen el avance: que el auto sea apto, la masa y el reparto entre ejes, la aislación de alta tensión y el frenado en el dinamómetro. El Responsable Técnico firma el certificado.',
      '[Clic] Son 8,4 horas por auto; un dúo instala 15 autos al mes y usaríamos entre 70% y 73% de la capacidad. El cuello de botella es la llegada de los kits.'],
     'Un auto por jornada de dúo, con cuatro controles')
@@ -533,10 +551,21 @@ lam('blanco', cab('04 · El plan', 'Recursos humanos · Lumine Habilita', 'Técn
  <div data-f="2"><p class="rot">Dotación</p>{columnas([13, 15, 19, 24, 25], ['A1', 'A2', 'A3', 'A4', 'A5'], w=500, h=380, vmin=0, vmax=30, dec=0)}
   <p class="leyenda" style="font-size:26px">Gestión contratada en el mercado; técnicos formados en casa.</p></div>
 </div></div>''' + fuente('Fuente: Elaboración propia con base en Observatorio Laboral Metropolitano et al. (2020). Electromovilidad en Chile: escenarios de implementación y desarrollo de capital humano.'),
-    'Diego', 30,
+    'Diego', 20,
     ['El kit trabaja a 71,3 volts, sobre el umbral de alta tensión, y el técnico que combina mecánica y alta tensión casi no existe formado. Según nuestra estimación, ninguna formación en Chile entrega hoy 24 de las 39 competencias del cargo.',
-     '[Clic] Por eso formamos a nuestros técnicos con Lumine Habilita, en cuatro niveles, de aprendiz a formador, y siempre en dúo. [Clic] La gestión se contrata en el mercado. La dotación crecería de 13 personas el primer año a 25 el quinto.'],
+     '[Clic] Por eso formamos a nuestros técnicos con Lumine Habilita, en cuatro niveles, de aprendiz a formador, y siempre en dúo. [Clic] La gestión se contrata en el mercado. La dotación crecería de 13 personas el primer año a 25 el quinto. Le paso la palabra a Lukas.'],
     'Técnicos formados en casa: los que el mercado no entrega')
+
+lam('negro', cab('04 · El plan', 'Resultado de la estrategia de personas', 'La formación propia ya tiene', 'su plataforma: Lumine Habilita') +
+    resultado('habilita-poster.jpg', [('Selecciona', 'prueba, jornada técnica y entrevista'), ('Forma', 'avanza solo al demostrar lo anterior'),
+                                      ('Valida', 'la seguridad, con un evaluador externo'), ('Escala', 'suscripción de la red por técnico')],
+              'Prototipo demostrable', 'qr-habilita.svg', 'diegoaam0109-ux.github.io/lumine/habilita') +
+    fuente('Fuente: Elaboración propia con base en Bloom (1968) y DGUV (2021). Lumine Habilita, prototipo funcional.'),
+    'Lukas', 25,
+    ['Gracias, Diego. La formación propia también ya tiene su plataforma: Lumine Habilita. Selecciona con una prueba de fundamentos, una jornada técnica y una entrevista, [Clic] y el técnico avanza solo cuando demuestra lo anterior. [Clic] La seguridad eléctrica la valida un evaluador externo, [Clic] y la red pagaría una suscripción por cada técnico. Pueden probarla con el código.'],
+    'La formación propia ya tiene su plataforma: Lumine Habilita',
+    extra={'video': {'src': '../fase3/video/habilita.mp4', 'box': VIDEO_BOX},
+           'qr': {'src': 'recursos/qr-habilita.svg', 'url': 'https://diegoaam0109-ux.github.io/lumine/habilita/', 'box': QR_BOX, 'label': '', 'alt': 'QR a la demostración de Lumine Habilita'}})
 
 # =========================================================================== 28 a 39 · Lukas
 def gantt():
@@ -723,14 +752,35 @@ def celda(v):
     cero = ' cero' if abs(v) < 1 else ''
     return f'<td class="{"p" if v >= 0 else "m"}{cero}" style="--a:{a:.2f}"{" data-f=" + chr(34) + "1" + chr(34) if cero else ""}>{"−" if v < 0 else ""}{t}</td>'
 sb_ = ''.join(f'<tr{" class=fila-k" if k == "+2,5%" else ""}><th style="text-align:right">{k}</th>{"".join(celda(v) for v in vs)}</tr>' for k, vs in sens)
-lam('negro', cab('05 · Los números', 'Sensibilidad de dos variables', 'El costo del kit pesa más', 'que la conversión del primer año') + f'''
-<div class="zona"><div class="g2" style="grid-template-columns:1080px 1fr;gap:56px">
- <div><table class="sens" style="width:100%;border-collapse:collapse"><tr><th style="text-align:right">Kit ↓ · conversión →</th><th>10%</th><th>12,5%</th><th>15%</th><th>17,5%</th><th>20%</th></tr>{sb_}</table>
-  <p class="et" style="font:400 24px Archivo;color:var(--gris);margin-top:12px">VAN puro en millones de pesos, a Ku = 8,13%</p></div>
+def tornado():
+    lo, hi, X0, X1 = -200, 480, 470, 1180
+    X = lambda v: X0 + (v - lo) / (hi - lo) * (X1 - X0)
+    f = lambda v: (('−' if v < 0 else '') + f'{abs(v):,.1f}'.replace(',', 'X').replace('.', ',').replace('X', '.'))
+    o = [f'<svg class="svg" viewBox="0 0 1180 470" width="1180" height="470">']
+    filas = [('Costo del kit', 'de −5% a +5%', 437.7, -165.1, 'kit −5%', 'kit +5%', 40), ('Conversión del primer mes', 'de 10% a 20%', 160.7, 123.1, '20%', '10%', 250)]
+    for t, sub, v1, v2, e1, e2, y in filas:
+        a_, b_ = min(v1, v2), max(v1, v2)
+        o.append(f'<text x="0" y="{y + 62}" class="etq">{t}</text><text x="0" y="{y + 100}" class="etq2">{sub}</text>')
+        if a_ < 0:
+            o.append(f'<rect x="{X(a_):.0f}" y="{y + 20}" width="{X(0) - X(a_):.0f}" height="110" class="bar g bx" style="transform-origin:right;--d:.5s"/>')
+        o.append(f'<rect x="{X(max(a_, 0)):.0f}" y="{y + 20}" width="{X(b_) - X(max(a_, 0)):.0f}" height="110" class="bar bx" style="--d:.5s"/>')
+        if b_ - a_ > 150:
+            o.append(f'<text x="{X(b_) - 14:.0f}" y="{y + 88}" text-anchor="end" class="vgr" style="fill:#031015;font-size:44px">{f(b_)}</text>')
+            o.append(f'<text x="{X(a_) + 14:.0f}" y="{y + 88}" class="vgr" style="font-size:44px">{f(a_)}</text>')
+        else:
+            o.append(f'<text x="{X(a_) - 14:.0f}" y="{y + 88}" text-anchor="end" class="vgr" style="font-size:44px">{f(a_)}</text>')
+            o.append(f'<text x="{X(b_) + 14:.0f}" y="{y + 88}" class="vgr" style="font-size:44px">{f(b_)}</text>')
+    o.append(f'<line x1="{X(0):.0f}" y1="20" x2="{X(0):.0f}" y2="410" class="zona-cero"/><text x="{X(0):.0f}" y="446" text-anchor="middle" class="et fg">VAN = 0</text>')
+    o.append(f'<line x1="{X(140.2):.0f}" y1="20" x2="{X(140.2):.0f}" y2="410" class="guia"/><text x="{X(140.2):.0f}" y="446" text-anchor="middle" class="et">central: $140,2 M</text>')
+    o.append(f'<g data-f="1"><circle cx="{X(0):.0f}" cy="115" r="16" class="punto cero-k"/><text x="{X(0) - 26:.0f}" y="20" text-anchor="end" class="vl ac">kit +2,3%: VAN en cero</text></g></svg>')
+    return ''.join(o)
+lam('negro', cab('05 · Los números', 'Sensibilidad · VAN puro en millones de pesos', 'El costo del kit pesa más', 'que la conversión del primer año') + f'''
+<div class="zona"><div class="g2" style="grid-template-columns:1180px 1fr;gap:56px">
+ <div>{tornado()}</div>
  <div>{kpis([('+2,3%', 'en el kit, o −1,96% en el precio, deja el VAN puro en cero', 1), ('$25.229', 'más por kit con cada $10 de alza del dólar', 2)])}</div>
 </div></div>''' + fuente(F_INF),
     'Lukas', 30,
-    ['Cruzamos las dos variables que más pesan, como se pidió. La conversión del primer mes mueve el VAN en unos $38 millones; el costo del kit, en más de $600 millones entre −5% y +5%.',
+    ['Medimos cuánto mueve el VAN cada variable. La conversión del primer mes, entre 10% y 20%, lo mueve en unos $38 millones; el costo del kit, entre −5% y +5%, en más de $600 millones.',
      '[Clic] Un alza de 2,3% en el kit, o una baja de 1,96% en el precio, deja el VAN puro en cero. [Clic] Y como cada $10 de alza del dólar suma $25.229 al kit, bastaría un alza de unos $30 sobre los $984,49 que usamos para llegar a ese umbral.'],
     'El costo del kit pesa más que la conversión del primer año')
 
@@ -761,9 +811,9 @@ lam('negro', cab('06 · La decisión', 'Mitigación del riesgo del kit', 'Si el 
 # =========================================================================== 40 y 41 · Conclusión y cierre
 lam('negro', cab('06 · La decisión', 'Conclusión integrada', 'Invertir por etapas:', 'probar, normar y recién vender') + '''
 <div class="zona"><div class="conc" style="height:330px">
- <div class="col" data-f="1"><h3>Entorno · Lukas</h3><p class="cifra">+1,85</p><p>Necesidad real, sin oferta que la cubra. El obstáculo es el plazo de la norma.</p></div>
- <div class="col" data-f="2"><h3>Mercado y plan · Torres</h3><p class="cifra">69,4<span class="pc">%</span></p><p>de intención en el uso laboral. 2.850 instalaciones, con Lumine Habilita.</p></div>
- <div class="col" data-f="3"><h3>Números y riesgo · Diego</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN con financiamiento mixto. El riesgo es el kit: regla de $3,31 M.</p></div></div>
+ <div class="col" data-f="1"><h3>Entorno</h3><p class="cifra">+1,85</p><p>Necesidad real, sin oferta que la cubra. El obstáculo es el plazo de la norma.</p></div>
+ <div class="col" data-f="2"><h3>Mercado y plan</h3><p class="cifra">69,4<span class="pc">%</span></p><p>de intención en el uso laboral. 2.850 instalaciones, con Lumine Habilita.</p></div>
+ <div class="col" data-f="3"><h3>Números y riesgo</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN con financiamiento mixto. El riesgo es el kit: regla de $3,31 M.</p></div></div>
  <div class="etapas-f" data-f="3"><div class="l"></div>
   <div class="p" style="left:0"><i></i><b>2027</b><span>Proyecto experimental, 3 autos</span></div>
   <div class="p" style="left:600px"><i></i><b>Enero 2028</b><span>Norma <span class="marca" style="font-size:24px">supuesto</span></span></div>
@@ -775,17 +825,17 @@ lam('negro', cab('06 · La decisión', 'Conclusión integrada', 'Invertir por et
      '<b>[Clic] Diego:</b> Los números cierran, con poco margen: un VAN de $140,2 millones, con financiamiento mixto. El mayor riesgo es el kit, que pesa 76,8% del ingreso; lo mitigamos con un contrato a precio fijo, cobertura cambiaria y la regla de $3,31 millones. Por eso recomendamos avanzar por etapas: el proyecto experimental en 2027 con tres autos, la norma que suponemos para enero de 2028 y la apertura en julio, solo con la norma publicada, el ahorro medido y el kit bajo el umbral.'],
     'Invertir por etapas: probar, normar y recién vender', turnos={'Lukas': 25, 'Torres': 25, 'Diego': 40})
 
-lam('negro', '''<img class="foto" src="img/segmento-oscuro.jpg" alt=""><div class="velo"></div>
-<div class="lineas"><div>Lumine Motors</div><div data-f="1">Tu mismo auto,</div><em data-f="2">ahora híbrido.</em></div>
-<p class="quien">Diego Alarcón · Benjamín Torres · Lukas Verdugo · Taller Integrador II · UNAB</p><p class="cred">Imagen ilustrativa</p>''',
+lam('negro', '''<img class="foto" src="img/segmento-oscuro.jpg" alt=""><div class="velo"></div><div class="brillo"></div>
+<div class="lineas"><p class="marca-c"><span data-logo="56"></span>Motors</p><div class="l2" data-f="1">Tu mismo auto,</div><em data-f="2">ahora híbrido.</em><i class="horizonte" data-f="2"></i></div>
+<p class="cred">Imagen ilustrativa</p>''',
     'Diego · Torres · Lukas', 10,
     ['<b>Diego:</b> Lumine Motors.', '<b>[Clic] Torres:</b> Tu mismo auto,', '<b>[Clic] Lukas:</b> ahora híbrido. Muchas gracias.'],
     'Cierre: Lumine Motors, tu mismo auto, ahora híbrido', turnos={'Diego': 3, 'Torres': 3, 'Lukas': 4}, clase='cierre')
 
 # =========================================================================== Anexos
 A = []
-def anexo(code, titulo, pregunta, claves, cuerpo, fuente_):
-    A.append(dict(code=code, titulo=titulo, pregunta=pregunta, claves=claves, cuerpo=cuerpo, fuente=fuente_))
+def anexo(code, titulo, pregunta, claves, cuerpo, fuente_, fondo='blanco'):
+    A.append(dict(code=code, titulo=titulo, pregunta=pregunta, claves=claves, cuerpo=cuerpo, fuente=fuente_, fondo=fondo))
 
 kit = [('Dos motores en las ruedas traseras', '1.013.119', '1.149.431'), ('Dos controladores Fardriver', '606.446', '606.446'), ('31 celdas de litio-titanato', '327.308', '327.308'),
        ('Gestión de la batería, 200 A', '146.965', '146.965'), ('Contactor principal', '138.496', '138.496'), ('Pinzas y discos traseros', '134.269', '134.269'),
@@ -891,10 +941,16 @@ anexo('A15', 'El primer año, mes a mes', '¿Qué pasa en los primeros meses?', 
       f'<table class="tabla"><tr><th>Mes</th><th class="r">Instalaciones</th><th class="r">Dúos</th><th class="r">Ingresos</th><th class="r">EBITDA</th><th class="r">Caja acumulada</th></tr>{mt}</table>',
       'Fuente: Elaboración propia con el libro de cálculo, primer año (julio de 2028 a junio de 2029), millones de pesos.')
 
+sens_anexo = sb_.replace(' data-f="1"', '')
+anexo('A16', 'Sensibilidad de dos variables', '¿Qué pasa si cambian a la vez el kit y la conversión?', ['sensibilidad', 'kit', 'conversión', 'VAN', 'dólar'],
+      '<table class="sens" style="width:1300px;border-collapse:collapse"><tr><th style="text-align:right">Kit ↓ · conversión del primer mes →</th><th>10%</th><th>12,5%</th><th>15%</th><th>17,5%</th><th>20%</th></tr>' + sens_anexo + '</table>'
+      '<p class="leyenda" style="margin-top:18px;max-width:none;color:var(--gris)">VAN puro en millones de pesos, a Ku = 8,13%. Conversión de régimen de 30% al mes 12.</p>',
+      F_INF, fondo='negro')
+
 # ---------------------------------------------------------------- índice de anexos (lámina 42)
-idx = ''.join(f'<div style="border-top:1px solid var(--ln);padding:10px 0;height:110px"><b style="font:700 30px ArchivoC;color:var(--ac);margin-right:12px">{a["code"]}</b><span style="font:400 26px Archivo">{a["titulo"]}</span></div>' for a in A)
+idx = ''.join(f'<div style="border-top:1px solid var(--ln);padding:8px 0;height:94px"><b style="font:700 30px ArchivoC;color:var(--ac);margin-right:12px">{a["code"]}</b><span style="font:400 26px Archivo">{a["titulo"]}</span></div>' for a in A)
 INDICE = (cab('Anexos', 'Para las preguntas de la comisión', 'Anexos', 'tecla P para buscar') +
-          f'<div class="zona" style="top:390px;bottom:90px"><div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:column;grid-template-rows:repeat(5,1fr);gap:0 48px;height:100%">{idx}</div></div>')
+          f'<div class="zona" style="top:390px;bottom:90px"><div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:column;grid-template-rows:repeat(6,1fr);gap:0 48px;height:100%">{idx}</div></div>')
 
 # ---------------------------------------------------------------- escribir laminas.html
 partes = []
@@ -903,7 +959,7 @@ for i, s in enumerate(L, 1):
     partes.append(f'<section class="lam {s["fondo"]} {s["clase"]}" data-n="{i}">\n{r}\n{s["cuerpo"]}\n</section>')
 partes.append(f'<section class="lam blanco" data-n="{len(L) + 1}">{INDICE}</section>')
 for k, a in enumerate(A):
-    partes.append(f'<section class="lam blanco" data-n="{len(L) + 2 + k}">' + cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], '') +
+    partes.append(f'<section class="lam {a["fondo"]}" data-n="{len(L) + 2 + k}">' + cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], '') +
                   f'<div class="zona" style="top:{330 if len(a["titulo"]) <= 30 else 384}px">{a["cuerpo"]}</div>' + fuente(a['fuente']) + '<p class="cred" style="top:146px;bottom:auto">← Esc vuelve a la lámina</p></section>')
 # Versión de los archivos para que GitHub Pages no sirva copias viejas.
 V = hashlib.md5((''.join(partes) + ''.join(open(os.path.join(DEF, 'recursos', f), encoding='utf-8').read() for f in ('defensa.css', 'laminas.js', 'marca.js'))
@@ -943,13 +999,14 @@ for i, s in enumerate(L, 1):
     e = dict(title=s['titulo'], frame=f'laminas.html?embed&v={V}#lamina-{i}', preview=f'laminas.html?embed&todo&v={V}#lamina-{i}', who=s['who'], sec=s['sec'],
              notes=notas, steps=pasos(s['cuerpo']))
     if s['turnos']: e['turnos'] = s['turnos']
+    e.update(s['extra'])
     slides.append(e)
 n_idx = len(L) + 1
-cols = 3; filas_ = 5
+cols = 3; filas_ = 6
 links = []
 for k, a in enumerate(A):
     c, r = k // filas_, k % filas_
-    links.append({'to': len(L) + 2 + k, 'box': {'x': round((96 + c * (1728 + 48) / 3) / 19.2, 2), 'y': round((390 + r * 120) / 10.8, 2), 'w': round(((1728 - 96) / 3) / 19.2, 2), 'h': round(110 / 10.8, 2)}})
+    links.append({'to': len(L) + 2 + k, 'box': {'x': round((96 + c * (1728 + 48) / 3) / 19.2, 2), 'y': round((390 + r * 100) / 10.8, 2), 'w': round(((1728 - 96) / 3) / 19.2, 2), 'h': round(94 / 10.8, 2)}})
 slides.append(dict(title='Índice de anexos', frame=f'laminas.html?embed&v={V}#lamina-{n_idx}', preview=f'laminas.html?embed&todo&v={V}#lamina-{n_idx}', notes='<p>Índice de anexos: clic en uno para abrirlo, o tecla P para buscar.</p>', links=links))
 annex = []
 for k, a in enumerate(A):
