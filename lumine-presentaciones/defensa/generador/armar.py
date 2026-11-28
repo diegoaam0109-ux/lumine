@@ -4,7 +4,7 @@ Uso: python3 lumine-presentaciones/defensa/generador/armar.py
 Escribe defensa/laminas.html y defensa/deck-data.js. Los expertos salen de defensa/expertos/expertos.json.
 Toda cifra sale del informe final (Lumine_Fase5_Informe_final.docx, 28-11-2026). Cambiar contenido aquí, no en el HTML.
 """
-import json, math, os, re, html as H
+import hashlib, json, math, os, re, html as H
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DEF = os.path.dirname(AQUI)
@@ -900,14 +900,17 @@ partes.append(f'<section class="lam blanco" data-n="{len(L) + 1}">{INDICE}</sect
 for k, a in enumerate(A):
     partes.append(f'<section class="lam blanco" data-n="{len(L) + 2 + k}">' + cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], '') +
                   f'<div class="zona" style="top:{330 if len(a["titulo"]) <= 30 else 384}px">{a["cuerpo"]}</div>' + fuente(a['fuente']) + '<p class="cred" style="top:146px;bottom:auto">← Esc vuelve a la lámina</p></section>')
+# Versión de los archivos para que GitHub Pages no sirva copias viejas.
+V = hashlib.md5((''.join(partes) + ''.join(open(os.path.join(DEF, 'recursos', f), encoding='utf-8').read() for f in ('defensa.css', 'laminas.js', 'marca.js'))
+                 + ''.join(open(os.path.join(DEF, '..', 'engine', f), encoding='utf-8').read() for f in ('deck.js', 'deck.css'))).encode()).hexdigest()[:10]
 pagina = f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumine Motors · Defensa final · láminas</title>
-<link rel="stylesheet" href="recursos/defensa.css"></head>
+<link rel="stylesheet" href="recursos/defensa.css?v={V}"></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true">{RAYADO_DEF}</svg><div id="escenario">
 {chr(10).join(partes)}
 </div>
-<script src="recursos/marca.js"></script>
+<script src="recursos/marca.js?v={V}"></script>
 <script>
 /* Logo y autos dibujados. */
 document.querySelectorAll('[data-logo]').forEach(e => e.innerHTML = LUMINE.logo(+e.dataset.logo || 40));
@@ -920,7 +923,7 @@ document.querySelectorAll('[data-auto]').forEach(g => {{
   g.querySelectorAll('path,circle,rect,line').forEach(e => e.setAttribute('pathLength', '1'));
 }});
 </script>
-<script src="recursos/laminas.js"></script>
+<script src="recursos/laminas.js?v={V}"></script>
 </body></html>'''
 open(os.path.join(DEF, 'laminas.html'), 'w').write(pagina)
 
@@ -932,7 +935,7 @@ def pasos(html_):
 slides = []
 for i, s in enumerate(L, 1):
     notas = nombres(''.join(f'<p>{p}</p>' for p in s['notas']))
-    e = dict(title=s['titulo'], frame=f'laminas.html?embed#lamina-{i}', preview=f'laminas.html?embed&todo#lamina-{i}', who=s['who'], sec=s['sec'],
+    e = dict(title=s['titulo'], frame=f'laminas.html?embed&v={V}#lamina-{i}', preview=f'laminas.html?embed&todo&v={V}#lamina-{i}', who=s['who'], sec=s['sec'],
              notes=notas, steps=pasos(s['cuerpo']))
     if s['turnos']: e['turnos'] = s['turnos']
     slides.append(e)
@@ -942,16 +945,28 @@ links = []
 for k, a in enumerate(A):
     c, r = k // filas_, k % filas_
     links.append({'to': len(L) + 2 + k, 'box': {'x': round((96 + c * (1728 + 48) / 3) / 19.2, 2), 'y': round((390 + r * 120) / 10.8, 2), 'w': round(((1728 - 96) / 3) / 19.2, 2), 'h': round(110 / 10.8, 2)}})
-slides.append(dict(title='Índice de anexos', frame=f'laminas.html?embed#lamina-{n_idx}', preview=f'laminas.html?embed&todo#lamina-{n_idx}', notes='<p>Índice de anexos: clic en uno para abrirlo, o tecla P para buscar.</p>', links=links))
+slides.append(dict(title='Índice de anexos', frame=f'laminas.html?embed&v={V}#lamina-{n_idx}', preview=f'laminas.html?embed&todo&v={V}#lamina-{n_idx}', notes='<p>Índice de anexos: clic en uno para abrirlo, o tecla P para buscar.</p>', links=links))
 annex = []
 for k, a in enumerate(A):
     n = len(L) + 2 + k
-    slides.append(dict(title=f'{a["code"]} {a["titulo"]}', frame=f'laminas.html?embed#lamina-{n}', preview=f'laminas.html?embed&todo#lamina-{n}',
+    slides.append(dict(title=f'{a["code"]} {a["titulo"]}', frame=f'laminas.html?embed&v={V}#lamina-{n}', preview=f'laminas.html?embed&todo&v={V}#lamina-{n}',
                        notes=f'<p>Anexo {a["code"]}: {a["pregunta"]}</p>'))
     annex.append(dict(code=a['code'], title=f'{a["code"]} {a["titulo"]}', question=a['pregunta'], keywords=a['claves'], slide=n))
 deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, oradores=['Diego', 'Torres', 'Lukas'], slides=slides, annex=annex)
 js = 'window.DECK = ' + json.dumps(deck, ensure_ascii=False, indent=1) + ';\n'
 open(os.path.join(DEF, 'deck-data.js'), 'w').write(js)
+
+# ---------------------------------------------------------------- index.html y descargas.html (sitio publicado)
+open(os.path.join(DEF, 'index.html'), 'w').write(f'''<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumine Motors · Defensa final</title>
+<link rel="stylesheet" href="../engine/deck.css?v={V}"></head><body>
+<script src="deck-data.js?v={V}"></script><script src="../engine/deck.js?v={V}"></script>
+</body></html>
+''')
+open(os.path.join(DEF, 'descargas.html'), 'w').write(f'''<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumine · Defensa final · Archivos</title><link rel="stylesheet" href="../engine/deck.css?v={V}"><body class="home"><main><h1>LUMINE · DEFENSA FINAL</h1><p class="sub">{len(L)} láminas + {len(A)} anexos · Ruta 213 · 19 minutos de exposición</p><a class="card" href="./"><b>ABRIR PRESENTACIÓN</b>Pasos por clic, vista del orador con O y anexos con P</a><a class="card" href="guion.html?v={V}"><b>GUION</b>Quién habla, cuánto dura cada lámina y qué se dice</a><a class="card" href="descargas/Grupo_01_LumineMotors_Defensa.pdf?v={V}"><b>PDF DE RESPALDO</b>Las {len(L)} láminas, el índice y los anexos en su estado final</a><a class="card" href="descargas/Guion_Defensa.pdf?v={V}"><b>GUION EN PDF</b>Para imprimir y ensayar</a><a class="card" href="descargas/Lumine_Defensa_sin_conexion.zip?v={V}"><b>PAQUETE SIN CONEXIÓN</b>Descomprimir y abrir defensa/index.html: funciona sin internet</a></main></body></html>
+''')
 
 # ---------------------------------------------------------------- control: titulares y palabras
 def palabras(h):
