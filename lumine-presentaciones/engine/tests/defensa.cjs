@@ -33,6 +33,7 @@ const BASE=process.env.LUMINE_BASE||'http://127.0.0.1:8765/lumine-presentaciones
  // Anexos con P y vuelta con Esc.
  await p.keyboard.press('p');await p.locator('#annex-search').fill('kit costo');await p.keyboard.press('Enter');
  await p.waitForFunction(()=>+document.querySelector('#frame').dataset.slide>DECK.mainSlides);
+ await listo(await p.evaluate(()=>+document.querySelector('#frame').dataset.slide));
  await p.keyboard.press('Escape');await listo(D.main-1);
  // Reloj visible con T.
  await p.keyboard.press('t');assert.equal(await p.locator('#reloj').isVisible(),true);await p.keyboard.press('t');

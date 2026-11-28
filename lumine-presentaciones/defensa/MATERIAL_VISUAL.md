@@ -9,15 +9,15 @@ de la defensa. La columna «Estado» dice dónde está cada cosa:
 - **Falta**: hay que conseguirlo o producirlo.
 
 Todo render o foto generada se rotula «Imagen ilustrativa» en la lámina, como en la Fase 3.
-Las fotos de personas y los documentos del curso no se suben al repositorio (es público): van en una carpeta local
-`defensa/privado/`, ignorada por git, que se copia al pendrive.
+Los documentos del curso no se suben al repositorio (es público). Las fotos, nombres y cargos de los cinco expertos sí:
+los entrevistados autorizaron su identificación y las fotos son públicas (decisión del equipo, 28-11). Van en `defensa/expertos/`.
 
 ## 1. Lo que falta conseguir (prioridad)
 
 | # | Material | Para qué | Especificación | Quién |
 |---|---|---|---|---|
-| F1 | ~~Foto de cada experto~~ | Recibidas: las cinco, uniformes. Los cinco van con foto, nombre y cargo (decisión del equipo, 25-11) | En `privado/expertos/`, fuera de git | |
-| F3 | ~~Logo de cada institución~~ | Recibidos; MTT y UNAB reemplazados por los oficiales (25-11) | En `privado/expertos/` | |
+| F1 | ~~Foto de cada experto~~ | Recibidas: las cinco, uniformes. Los cinco van con foto, nombre y cargo (decisión del equipo, 25-11) | En `expertos/` (optimizadas) | |
+| F3 | ~~Logo de cada institución~~ | Recibidos; MTT y UNAB reemplazados por los oficiales (25-11) | En `expertos/` | |
 | F4 | Confirmación escrita de que cada experto autorizó foto, nombre y logo | Respaldo; no se proyecta | Correo o audio ya existente | Equipo |
 | F5 | Archivo de cifras maestras del informe final | Todas las cifras de las láminas | Una tabla única (JSON, CSV o Excel) con dato, valor, unidad y fuente | Equipo, al cerrar el informe |
 | F6 | Resultados de la encuesta por hipótesis (H1 a H6), ya agregados | Láminas «medimos… y encontramos…» | Solo totales y porcentajes por grupo; nunca respuestas individuales | Equipo |
@@ -31,7 +31,7 @@ Las fotos de personas y los documentos del curso no se suben al repositorio (es 
 
 | Qué | Dónde quedó | Estado |
 |---|---|---|
-| Fotos de los cinco expertos y logos de sus instituciones | `privado/expertos/` (git lo ignora), con `expertos.json` (nombre, cargo, institución, sacados de los nombres de las carpetas del Drive) | Listo para la ficha |
+| Fotos de los cinco expertos y logos de sus instituciones | `expertos/`, con `expertos.json` (nombre, cargo, institución, sacados de los nombres de las carpetas del Drive) | Listo para la ficha |
 | Ocho escenarios y fondos en versión clara (zip «Escenarios claros», con su script) | `material/claros/` (`escenario-a/b/c-claro`, `fondo-portada/dato/cierre/rejilla/horizonte-claro`) | Listo para las láminas blancas |
 | Ocho renders en versión de día o fondo blanco (WhatsApp) | `material/claros/`: auto en rayos X (dos vistas), despiece del kit, tríptico, bencinera y taxi con la cordillera de día, técnico de alta tensión, dúo en el taller | Listo; ver «Revisar» |
 | Dos imágenes de WhatsApp con el logo antiguo (rayo en círculo, «Motors» con líneas) | No se copiaron | No usar: no es el logo vigente |
@@ -39,7 +39,7 @@ Las fotos de personas y los documentos del curso no se suben al repositorio (es 
 
 **Notas de uso:**
 
-- Fotos y logos de expertos: versiones vigentes en `privado/expertos/`; las reemplazadas quedan en `privado/expertos/anteriores/`. Para uno de los expertos vale la segunda foto que subieron (detalle en `privado/`).
+- Fotos y logos de expertos: versiones vigentes en `expertos/` (640 px la foto, 180 px el logo).
 - Renders de WhatsApp: llegaron comprimidos (1600 × 900). Hay dos versiones en `material/claros/`: la original y una reescalada a 2560 px (`-2560.jpg`, Lanczos con enfoque suave). El reescalado mejora los bordes pero no agrega detalle: a pantalla completa, usar la `-2560`; en tamaño mediano o menor, cualquiera de las dos.
 - Los cinco expertos van con foto, nombre y cargo (lo de «uno solo por su cargo» fue un error de transcripción).
 
@@ -189,3 +189,11 @@ simples que el plano del repositorio) y «icon_sheet_preview» (íconos genéric
 | PDF de respaldo (16:9) exportado desde las láminas | Paso 3 |
 | Carpeta completa para pendrive, probada sin internet | Paso 3 |
 | Reloj visible para la comisión (Brito pidió un tiempo visible) | Paso 3, en el motor |
+
+## Imágenes de la defensa (28-11)
+
+El socio generó 13 imágenes con el kit correcto (dos motores en las ruedas traseras, autos del segmento). Se usan seis,
+reescaladas a 2560 px en `img/`: `rayos-oscuro` (portada), `aplicacion-dia` (lámina 3), `kit-oscuro` (6), `duo-taller-claro`
+(26), `kit-claro` (31) y `segmento-oscuro` (cierre). Las otras siete (rayos claro, rueda, colectivo de día y de noche, auto de
+aplicación de noche, fila de autos de día) quedan en el Drive, carpeta «Material visual». Las imágenes anteriores de esa carpeta
+muestran un motor central y no se usan.

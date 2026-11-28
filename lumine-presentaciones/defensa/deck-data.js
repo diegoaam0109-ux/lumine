@@ -29,7 +29,7 @@ window.DECK = {
    "who": "Torres",
    "sec": 25,
    "notes": "<p>El 26 de marzo la bencina de 93 subió $370 por litro de una sola vez, la mayor alza de combustibles desde que existen registros. En la Región Metropolitana pasó de $1.168,9 a $1.538,9.</p><p>[Clic] Chile importa casi todo el petróleo que consume, y el transporte depende en más de 99% de sus derivados. [Clic] El Estado fijó 2035 para vender solo vehículos livianos cero emisiones, pero esa meta mira al auto que se va a vender, no al que ya circula.</p>",
-   "steps": 3
+   "steps": 2
   },
   {
    "title": "Quien trabaja con su auto paga cada alza sin alternativa",
@@ -145,7 +145,7 @@ window.DECK = {
    "preview": "laminas.html?embed&todo#lamina-15",
    "who": "Torres",
    "sec": 35,
-   "notes": "<p>Escuchamos a cinco especialistas, uno por área. Desde el Estado, {{estado.nombre}}, {{estado.cargo}}, validó la vía del proyecto experimental. Desde el transporte, {{transporte.nombre}}, el seguimiento del ahorro a tres meses. Desde la industria, {{industria.nombre}}, que ya hibrida camiones, la necesidad de probar antes de vender. Desde la mecánica, {{mecanica.nombre}}, la seguridad y la garantía de la batería. Y desde la innovación, {{innovacion.nombre}}, que sin comprensión no hay adopción.</p>",
+   "notes": "<p>Escuchamos a cinco especialistas, uno por área. Desde el Estado, Alfonso Cádiz Soto, Secretario técnico del Centro de Control y Certificación Vehicular (3CV), validó la vía del proyecto experimental. Desde el transporte, Julio Villalobos, el seguimiento del ahorro a tres meses. Desde la industria, Gonzalo Pacheco, que ya hibrida camiones, la necesidad de probar antes de vender. Desde la mecánica, Claudio Villavicencio Espinoza, la seguridad y la garantía de la batería. Y desde la innovación, Esteban Gómez Sotta, que sin comprensión no hay adopción.</p>",
    "steps": 0
   },
   {
@@ -832,6 +832,3 @@ window.DECK = {
   }
  ]
 };
-/* Nombres de los expertos en el guion: solo si existe la carpeta privada (fuera del repositorio). */
-if (window.EXPERTOS) window.DECK.slides.forEach(s => { if (s.notes) s.notes = s.notes.replace(/\{\{(\w+)\.(\w+)\}\}/g, (m, k, c) => (window.EXPERTOS[k] || {})[c] || m); });
-else window.DECK.slides.forEach(s => { if (s.notes) s.notes = s.notes.replace(/\{\{(\w+)\.nombre\}\}/g, 'el especialista').replace(/,? ?\{\{\w+\.cargo\}\},?/g, ''); });

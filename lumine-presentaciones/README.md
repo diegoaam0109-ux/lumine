@@ -121,9 +121,8 @@ ruta de 213 km en la parte superior) y el sistema tipográfico de la Fase 4. 41 
   `laminas.html` y `deck-data.js`. Toda cifra sale del informe final.
 - **Cifras:** `python3 defensa/generador/verificar_cifras.py informe.txt` busca cada cifra de las láminas y del guion, tal
   cual, en el texto del informe (que no se sube) y revisa los términos prohibidos.
-- **Expertos:** las fotos, nombres y logos van en `defensa/privado/` (fuera de git). Sin esa carpeta, las fichas muestran el
-  perfil y una silueta, y el guion dice «el especialista».
-- **Imágenes provisionales:** `defensa/img/` guarda las que se reemplazan cuando estén las nuevas (`PROMPTS_IMAGENES.md`).
+- **Expertos:** nombre, cargo, foto y logo en `defensa/expertos/` (`expertos.json`), públicos con su autorización.
+- **Imágenes:** `defensa/img/`, seis renders del socio con el kit correcto (dos motores en las ruedas), reescalados a 2560 px.
 - **Motor:** pasos por clic dentro de una lámina (`steps`), vista previa en estado final para el orador (`preview`),
   tiempo por orador en la vista del orador (`oradores`, con alerta al pasarse), transición configurable (`transition`, 250 ms
   en la defensa) y la tecla **T** para mostrar un reloj de la exposición. Las Fases 3 y 4 no cambian.

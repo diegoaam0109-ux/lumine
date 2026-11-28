@@ -137,7 +137,9 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   cierre de Fase 3 y Fase 4; concluyen Lukas, Torres y Diego; cierre «Lumine Motors · Tu mismo auto, ahora híbrido».
 - Fuente única: el informe final (no se sube). El kit lleva **dos motores en las ruedas traseras** y batería de
   **litio-titanato de 2,14 kWh** (prevalece sobre la identidad anterior). Los cinco expertos van con foto, nombre y cargo,
-  pero los datos personales viven en `defensa/privado/` (fuera de git).
+  también en el repositorio (`defensa/expertos/`): autorizaron su identificación y las fotos son públicas (Diego, 28-11).
+- Pulido visual (28-11): portada del concepto «Banco de pruebas» (auto en rayos X y curva de consumo que se dibuja), fondo con
+  rejilla como la Fase 4 y una cifra o un gráfico que llena cada lámina. Imágenes del socio en `defensa/img/` (seis de trece).
 
 ## Pendientes y preguntas abiertas
 
