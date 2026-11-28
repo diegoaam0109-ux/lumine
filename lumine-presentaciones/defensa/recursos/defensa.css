@@ -421,3 +421,11 @@ body{font-family:Archivo,sans-serif}
 .ficha .valido{font-size:26px}
 .tabla.g td{font-size:30px;padding:19px 14px}
 .tabla.g td.num{font-size:36px}
+/* Portada: las curvas siguen en movimiento mientras la portada está en pantalla (pedido del equipo, 28-11).
+   Es la única animación en bucle; se detiene con movimiento reducido, en el PDF y en la vista previa del orador. */
+.osc{overflow:hidden}
+.osc path{animation-duration:4.4s}
+.osc .mueve{animation:desliza 14s linear infinite}
+@keyframes desliza{to{transform:translateX(-1920px)}}
+.todo .osc .mueve{animation:none !important}
+@media (prefers-reduced-motion: reduce){.osc .mueve{animation:none !important}}

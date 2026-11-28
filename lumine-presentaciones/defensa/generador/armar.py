@@ -109,10 +109,11 @@ def nombres(t):
     return re.sub(r'\{\{(\w+)\.(\w+)\}\}', lambda m: EXPERTOS[m.group(1)][m.group(2)], t)
 
 def onda(fase, amp, base):
+    # Periódica cada 1920 px y dibujada en dos anchos: al desplazarla 1920 px a la izquierda el corte no se nota.
     pts = []
-    for i in range(97):
+    for i in range(193):
         t = i * 20 / 1920
-        y = base + amp * (.62 * math.sin(2 * math.pi * (t * 4.2 + fase)) + .25 * math.sin(2 * math.pi * (t * 9.1 + fase * 1.7)) + .13 * math.sin(2 * math.pi * t * 1.3))
+        y = base + amp * (.62 * math.sin(2 * math.pi * (t * 4 + fase)) + .25 * math.sin(2 * math.pi * (t * 9 + fase * 1.7)) + .13 * math.sin(2 * math.pi * t))
         pts.append(f'{i * 20},{y:.1f}')
     return 'M' + ' L'.join(pts)
 
@@ -126,8 +127,8 @@ lam('negro', f'''<img class="foto" src="img/rayos-oscuro.jpg" alt="">
 <div class="p-tit"><p class="rot">Informe final · Taller Integrador II</p>
 <h1 class="tit">Tu mismo auto, <em>ahora híbrido.</em></h1>
 <p class="sub">Plan de negocios de un taller que hibridaría autos a combustión en uso</p></div>
-<svg class="osc" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true"><path class="t1" d="{onda(0, 58, 96)}" pathLength="1"/><path class="t2" d="{onda(.02, 50, 158)}" pathLength="1"/></svg>
-<div class="osc-et"><span><i class="c1"></i>Consumo · auto original</span><span><i class="c2"></i>Consumo · con el kit</span><span class="dim">Trazo ilustrativo · sin escala</span></div>
+<svg class="osc" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true"><g class="mueve m1"><path class="t1" d="{onda(0, 58, 96)}" pathLength="1"/></g><g class="mueve m2"><path class="t2" d="{onda(.02, 50, 158)}" pathLength="1"/></g></svg>
+<div class="osc-et"><span><i class="c1"></i>Consumo · auto original</span><span><i class="c2"></i>Consumo · con el kit</span></div>
 <footer class="pie">Diego Alarcón · Benjamín Torres · Lukas Verdugo<span>Profesor guía Roberto Brito · UNAB · diciembre de 2026</span></footer>
 <p class="cred">Imagen ilustrativa</p>''',
     'Diego · Lukas · Torres', 20,
