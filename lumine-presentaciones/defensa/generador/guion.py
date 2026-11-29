@@ -1,0 +1,180 @@
+"""Guion oral de la defensa, con la skill «guion-defensa-grupal» como referencia (no como regla fija).
+
+Una entrada por lámina, con el titular exacto de la lámina como clave. armar.py reemplaza las notas con esto y calcula el
+tiempo de cada lámina desde las palabras: 130 por minuto, más 1 s por clic y 1,5 s por pausa.
+
+Marcas:  /  pausa breve · [PAUSA 1.5s] dejar procesar un dato fuerte · [Clic: …] lo que aparece en ese momento ·
+<u>…</u> énfasis tonal (verbos de acción y cifras clave; el equipo no usa negritas de énfasis) · [indicación escénica].
+Las cifras exactas están en pantalla; al hablar se dicen como magnitud («casi siete de cada diez»). Toda cifra sale del
+informe final; las aproximaciones van con «unos», «casi», «más de» o «cerca de».
+"""
+
+G = {
+# ------------------------------------------------------------------ apertura (Diego y Lukas)
+'Portada: Tu mismo auto, ahora híbrido': [
+ '[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] Un colectivo que recorre 213 kilómetros al día gasta <u>más de 850 mil pesos</u> al mes en bencina. / Desde marzo, cada litro le cuesta <u>$370</u> más. [PAUSA 1.5s] Buenos días, profesor. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.',
+ 'Venimos a demostrar que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.'],
+'La bencina subió $370 por litro en un solo día': [
+ 'Todo partió el 26 de marzo: / la mayor alza de combustibles desde que existen registros, de una sola vez.',
+ '[Clic: dependencia del petróleo] Y el transporte depende casi por completo del petróleo. [Clic: meta 2035] El Estado fijó 2035 para vender solo livianos cero emisiones, / pero esa meta <u>mira al auto nuevo</u>. [PAUSA 1.5s] ¿Y el que ya circula?'],
+
+# ------------------------------------------------------------------ Lukas: lámina 3
+'Quien trabaja con su auto paga cada alza sin alternativa': [
+ 'Ese auto lo usa, sobre todo, quien trabaja con él: taxis, colectivos y autos de aplicación, <u>más de 160 mil</u> en la Región Metropolitana.',
+ '[Clic: costo por jornada] Con 200 kilómetros al día, el alza significó unos $7.400 más por jornada. [Clic: eléctrico más barato] Y cambiar de auto no es opción: el eléctrico más barato equivale a unos <u>20 meses</u> de ingreso. / Para dimensionarlo, sigamos a un solo conductor.'],
+
+# ------------------------------------------------------------------ Torres: láminas 4 a 17 (Fases 1 y 2 e inicio de la Fase 3)
+'Un colectivo de 213 km diarios gasta $851.587 al mes': [
+ 'El colectivo del comienzo: 213 kilómetros, seis días a la semana, 10 kilómetros por litro.',
+ '[Clic: roles] Él conduce, es dueño, decide y paga. Por eso <u>priorizamos</u> al colectivero y al conductor de aplicación dueños de su auto.'],
+'Las salidas actuales excluyen al auto con años o exigen cambiarlo': [
+ '¿Qué puede hacer hoy? El eléctrico con subsidio exige entregar su auto; el gas solo admite autos con hasta siete años; lo informal no se certifica. / Y la mayoría paga cada alza.',
+ '[Clic: la brecha] En un país que transfiere 3,4 usados por cada auto nuevo, <u>el auto con años queda sin salida formal</u>.'],
+'Dos motores eléctricos atrás y el motor original, intacto': [
+ 'Esa es la brecha que tomamos. Lumine sería un taller que <u>hibrida el auto que el cliente ya tiene</u>: dos motores eléctricos en las ruedas traseras, una batería que se carga al frenar y una unidad de control calibrada para cada modelo.',
+ '[Clic: ahorro] Con Plus, el colectivo gastaría <u>unos 153 mil pesos menos</u> al mes; en estricto rigor, es una simulación que falta medir. [Clic: sin enchufe] Sin enchufe, / y sin tocar el motor ni los frenos.'],
+'Entorno favorable moderado: +1,85, con la norma pendiente': [
+ '¿El entorno lo permite? El PESTEL da <u>+1,85</u> en una escala de −5 a +5: favorable moderado.',
+ '[Clic: oportunidades] A favor, la tecnología ya se fabrica a escala y el conductor chileno conserva su auto. [Clic: amenazas] En contra, <u>sin una norma para sistemas aditivos no se vende</u>, / y el dólar y el litio encarecen el kit.'],
+'Industria de atractivo medio: los sustitutos son la fuerza principal': [
+ 'La industria son las alternativas para gastar menos combustible, y su atractivo es medio. La fuerza más intensa son los nuevos entrantes: la vía legal que usaríamos queda abierta a otros.',
+ '[Clic: sustitutos] Pero la que más pesa son <u>los sustitutos</u>: el conductor tiene opciones sin riesgo regulatorio, / o simplemente no hacer nada.'],
+'Nadie más conserva el auto con más de siete años': [
+ 'El gas es la alternativa más barata, pero solo hasta siete años, y el híbrido y el eléctrico nuevos exigen cambiar de auto. A Lumine le falta la certificación, que llega con la norma.',
+ '[Clic: se destaca la fila] Fijémonos en la fila que decide: <u>el auto con más de siete años no tiene hoy ninguna alternativa formal</u>. Ahí nos diferenciamos: el mismo auto, sin enchufe ni límite de antigüedad.'],
+'Las amenazas son la norma y el costo del kit': [
+ 'El FODA lo resume: fortalezas propias, debilidades que se pueden corregir y dos amenazas que pesan más que todo: <u>la norma y el costo del kit</u>.',
+ '[Clic: tres temas] Del cruce salen once estrategias en tres temas: habilitación formal, acceso comercial, y conocimiento y escala.'],
+'Entrada: 73.908 autos laborales y meta de 2.850 en cinco años': [
+ '¿Cuánto mercado hay? Más de cuatro millones de autos a combustión en el país, [Clic: disponible] casi 1,7 millones en la Región Metropolitana.',
+ '[Clic: segmento de entrada] Entramos por unos 74 mil autos de trabajo con alto kilometraje. [Clic: techo] Con la intención que medimos, el techo sería de unos 22 mil. [Clic: meta] Y la meta son <u>2.850 instalaciones</u> en cinco años: / poco más de una de cada ocho de ese techo.'],
+'La biblioteca de calibraciones une los nueve bloques del modelo': [
+ 'En el modelo de negocio, paga el dueño del auto, en cuotas a través de terceros, y llegamos por la plataforma y el taller propio.',
+ 'La pieza que une todo es la <u>biblioteca de calibraciones</u>: permite prometer un ahorro por modelo antes de instalar, y nadie la puede comprar. / Es nuestra ventaja competitiva sostenible.'],
+'Cinco preguntas abiertas antes de invertir': [
+ 'Hasta aquí, la necesidad y el entorno tenían respaldo en fuentes secundarias. Pero estas cinco preguntas <u>solo podía responderlas el mercado</u>. [PAUSA 1.5s] Sin esas respuestas, no había plan comercial.'],
+'Investigamos en cuatro etapas, de escuchar a medir': [
+ 'Para responderlas investigamos en cuatro etapas. Cuatro entrevistas exploratorias nos dieron el lenguaje del cliente.',
+ '[Clic: expertos] Cinco expertos fijaron las condiciones técnicas y legales. [Clic: encuesta] Una encuesta midió intención, precio y forma de pago, con 196 respuestas válidas. [Clic: profundidad] Y cuatro entrevistas en profundidad nos ayudaron a interpretarla.'],
+'Cinco expertos, cinco miradas: Estado, academia, industria y técnica': [
+ 'Alfonso Cádiz Soto, desde el Estado, validó la vía del proyecto experimental. Julio Villalobos, desde el transporte, el seguimiento del ahorro. Gonzalo Pacheco, que ya hibrida camiones, la prueba antes de vender. Claudio Villavicencio, la seguridad y la garantía de la batería. Y Esteban Gómez Sotta, que sin comprensión no hay adopción. [PAUSA 1.5s] Cinco miradas distintas, / y una sola condición en común.'],
+
+'Los cinco coincidieron: probar en autos reales antes de vender': [
+ 'Esa condición es <u>probar en autos reales antes de vender</u>, con la medición de un tercero.',
+ '[Clic: tres coincidencias] También, en que la autorización es por taller y por modelo, que la barrera es la confianza en el ahorro y que la batería necesita garantía. [Clic: cuestionamiento] Y nos cuestionaron: los motores en rueda suelen ser de baja potencia. Lo respondemos con garantía y con la prueba del proyecto experimental.'],
+'De lo que escuchamos salieron seis hipótesis medibles': [
+ 'Con eso formulamos seis hipótesis, <u>antes de ver los datos</u>, cada una medible con una pregunta de la encuesta. [PAUSA 1.5s] Faltaba saber si los datos las sostenían.'],
+
+# ------------------------------------------------------------------ Diego: láminas 18 a 28 (núcleo de la Fase 3)
+'196 conductores encuestados, con cuotas por tipo de uso': [
+ 'Para saberlo, aplicamos una encuesta en línea, por cuotas de uso laboral y particular: de 201 respuestas, quedaron 196 válidas.',
+ '[Clic: limitación] En estricto rigor, la muestra no es probabilística: una aleatoria habría exigido 385 casos, y no existe un listado de conductores. Por eso <u>leemos los resultados como indicativos</u>.'],
+'El uso laboral quiere más: 69,4% frente a 41,2%': [
+ 'El hallazgo más claro: <u>el uso laboral quiere más</u>. Casi siete de cada diez lo instalarían, frente a cuatro de cada diez particulares, y la diferencia es significativa.',
+ '[Clic: H1 a H3] La edad y el género no la explican, y el ahorro fue el motivo mejor valorado. [Clic: H4 a H6] Dos no se cumplieron: el precio pesa igual que el temor a dañar el auto, y la garantía escrita convence más que un respaldo externo.'],
+'Pagarían si pueden financiarlo y si ven el ahorro medido': [
+ 'Al cruzar expertos y encuesta, la conclusión es una: <u>pagarían si pueden financiarlo y si ven el ahorro medido</u>. Coinciden en probar antes de vender, [Clic: garantía] en la garantía [Clic: financiamiento] y en el financiamiento: entre un cuarto y la mitad aceptaría el precio de Plus.',
+ 'Difieren en algo: los expertos ponían la confianza como barrera principal, / y la encuesta mostró que el precio pesa igual.'],
+'La evidencia cambió cinco decisiones del plan': [
+ 'Eso cambió el plan. / Mantuvimos la prioridad del uso laboral.',
+ '[Clic: cinco cambios] Cambiamos cinco decisiones; la principal, <u>vender después de medir</u>. [Clic: descartes] Y descartamos segmentar por edad o género.'],
+'Meta del primer año: 270 autos y la promesa cumplida en 80%': [
+ 'Con eso fijamos las metas. El primer año, <u>270 instalaciones</u>, con una conversión que sube de 15% a 30%.',
+ '[Clic: metas] Que Plus llegue al 60% de las ventas, que ocho de cada diez clientes cumplan el ahorro informado a los tres meses, / y que ocho de cada diez nos califiquen con 4 o 5 en confianza.'],
+'Entrada con producto nuevo, crecimiento por profundidad': [
+ 'Entramos con un producto nuevo, porque en Chile no existe hibridación aditiva para autos livianos. Después crecemos con <u>más autos sobre cada modelo ya calibrado</u>, y desde el tercer año, con la red.',
+ '[Clic: mapa] En el mapa quedamos solos: autos sin límite de antigüedad, con una inversión de entre un cuarto y un tercio de un híbrido nuevo.'],
+'Cada variable del mix responde a una duda que medimos': [
+ 'Cada variable del mix responde a lo que medimos. Producto: Esencial o Plus, con tres años de garantía para la batería. Precio por valor: <u>con Plus, el colectivo recupera la inversión en menos de tres años</u>.',
+ '[Clic: plaza y promoción] Plaza: el taller propio y, desde el tercer año, la red. Promoción educativa, con casos medidos. [Clic: personas, procesos y evidencia] Personas formadas por nosotros, un procedimiento por modelo y el informe a los tres meses como evidencia.'],
+'La puerta del canal directo ya está construida': [
+ 'Esa mezcla ya tiene su herramienta. La plataforma comercial es <u>la puerta de entrada del canal directo</u>: el conductor conoce la propuesta, calcula su ahorro, [Clic: verifica] verifica si su auto es compatible [Clic: agenda] y agenda un diagnóstico. [Clic: aviso] Ojo: el estimador entrega una referencia, no un ahorro garantizado. / Pueden probarla con el código.'],
+'La captación limita las ventas, no el tamaño del mercado': [
+ '¿Cuánto venderíamos? <u>270 instalaciones el primer año y 785 el quinto</u>, estimadas de abajo hacia arriba. El mercado no es el límite: atenderíamos cerca de la mitad de la demanda alcanzable.',
+ '[Clic: ingresos y cotización] Los ingresos suben de unos 1.100 a casi 3.400 millones, con cotizaciones a unos $10.000 cada una. [Clic: presupuesto] Y el marketing cuesta apenas 2,3% de los ingresos.'],
+'Un auto por jornada de dúo, con cuatro controles': [
+ 'Así se cumple la promesa: un dúo instala el kit en una jornada, con cuatro controles que detienen el avance, y el Responsable Técnico firma el certificado.',
+ '[Clic: capacidad] Cada dúo instala 15 autos al mes. [Clic: cuello de botella] <u>El cuello de botella es la llegada de los kits</u>, no el taller.'],
+'Técnicos formados en casa: los que el mercado no entrega': [
+ 'Para eso necesitamos técnicos que hoy no existen armados: según nuestra estimación, ninguna formación en Chile entrega 24 de las 39 competencias del cargo.',
+ '[Clic: niveles] Por eso <u>los formamos en casa</u>, en cuatro niveles, de aprendiz a formador, siempre en dúo. [Clic: dotación] La gestión, en cambio, se contrata en el mercado. [PAUSA 1.5s] Formar así exige una herramienta que el mercado tampoco tiene.'],
+
+# ------------------------------------------------------------------ Lukas: cierre de la Fase 3 y Fase 4
+'La formación propia ya tiene su plataforma: Lumine Habilita': [
+ 'Esa herramienta ya existe: <u>Lumine Habilita</u>. Selecciona con una prueba, una jornada técnica y una entrevista; [Clic: forma] el técnico avanza solo cuando demuestra lo anterior; [Clic: valida] la seguridad la valida un evaluador externo, [Clic: escala] y la red pagaría una suscripción por técnico. / La demo está en el código.'],
+'Primero probar, luego normar y recién después abrir': [
+ 'El orden de ejecución es uno solo: <u>probar, normar y recién después abrir</u>. En 2027, el proyecto experimental prueba el kit en tres autos, sin cobrar. Suponemos la norma en enero de 2028.',
+ '[Clic: preapertura y apertura] Con ella parte una preapertura de seis meses, y el taller abre en julio con un dúo. [Clic: red] Desde el tercer año, la red suma 3, 8 y 16 talleres.'],
+'Abrir el taller exige $402,1 millones en el año 0': [
+ '¿Cuánto cuesta abrir? <u>Más de 400 millones</u> en el año cero. Algo más de un quinto son equipos, con el dinamómetro que alimenta la biblioteca; casi otro quinto, la puesta en marcha; / y más de la mitad, capital de trabajo.'],
+'La caja toca fondo en el décimo mes de operación': [
+ '¿Por qué tanto capital de trabajo? Porque la caja <u>toca fondo en el décimo mes</u>.',
+ '[Clic: déficit] El mayor déficit operativo llega a casi 181 millones. [Clic: causa] La causa es el ciclo del kit: lo pagamos al pedirlo y al embarcarlo, viaja cerca de dos meses, y el cliente paga al instalar.'],
+'De cada $100 de ingreso, el kit se lleva $76,8': [
+ 'De cada 100 pesos de ingreso, <u>el kit se lleva casi 77</u>. Ningún otro número pesa tanto. Lo costeamos pieza por pieza, al precio publicado más bajo y sin descuentos por volumen.',
+ '[Clic: margen] Después de garantía, medios de pago y comisiones, queda un margen de cerca de 0,8 millones por instalación desde el tercer año.'],
+'Consume caja el primer año y la genera desde el segundo': [
+ 'Con eso, el flujo puro <u>consume caja solo el primer año</u> y la genera desde el segundo.',
+ '[Clic: recuperaciones] El quinto suma las recuperaciones: el capital de trabajo, el valor de desecho y la garantía de arriendo.'],
+'Ku de 8,13%: dos industrias, según su peso': [
+ '¿Contra qué tasa lo medimos? No hay una industria igual a la nuestra, así que combinamos dos según su peso: autopartes, porque el kit es una pieza, y servicio automotriz, porque lo instalamos.',
+ '[Clic: CAPM] Con el CAPM, la tasa exigida sin deuda llega a <u>8,13%</u>. [Clic: idea] Dicho simple: si vendemos una pieza y un servicio, nuestro riesgo es la mezcla de ambos.'],
+'Como sus comparables: 70% socios y 30% crédito': [
+ '¿Cómo se financia? Como sus comparables: <u>70% socios y 30% crédito</u>.',
+ '[Clic: montos] Los socios ponen casi 280 millones y el banco, unos 123. [Clic: condiciones] El crédito es a cinco años, con un costo real de 7,86%, y una empresa sin historia accedería a él con garantías estatales.'],
+'Con el crédito, el socio aporta menos y gana más': [
+ 'Con el crédito, <u>el socio aporta menos y gana más</u>: su flujo es negativo el primer año y positivo desde el segundo.',
+ '[Clic: tasas] Lo que exige sube apenas a 8,22%, / y como la deuda cuesta menos de lo que rinde el proyecto, su rentabilidad sube.'],
+'Crea valor: TIR de 16,13% contra un Ku de 8,13%': [
+ 'El resultado: el proyecto <u>crea valor</u>. Su TIR es casi el doble de lo que exige. [Clic: VAN] Su VAN supera los 140 millones.',
+ '[Clic: socio y equilibrio] Para el socio, la TIR sube a 18,41%, / y desde el segundo año operamos sobre el punto de equilibrio.'],
+'Según la demanda, el VAN va de −$522,7 a +$470,5 millones': [
+ 'Pero ese resultado depende de lo que la investigación no pudo medir: <u>el costo por cotización y la conversión</u>. En el central, el socio recupera su aporte en menos de cinco años.',
+ '[Clic: pesimista] En el pesimista, el VAN cae a −$522,7 millones. [Clic: optimista] En el optimista, sube a $470,5 millones.'],
+'El costo del kit pesa más que la conversión del primer año': [
+ '¿Qué variable pesa más? <u>El costo del kit</u>. La conversión mueve el VAN en unos 38 millones; el kit, en más de 600.',
+ '[Clic: punto cero] Con un alza de 2,3% en el kit, el VAN queda en cero. [Clic: dólar] Y cada 10 pesos de alza del dólar suman $25.229 al kit: / bastarían unos 30 pesos más para llegar a ese umbral.'],
+'Si el kit cotiza sobre $3,31 M, no se invierte': [
+ 'Justamente por eso fijamos una regla: <u>si el kit cotiza sobre $3,31 millones, no se invierte</u>.',
+ '[Clic: mitigación] El suministro se licita con precio fijo por doce meses, y cada embarque se cubre con un forward de dólares. [Clic: otro riesgo] Y un riesgo más, a la vista: sin las recuperaciones del quinto año, el VAN puro sería levemente negativo.'],
+
+# ------------------------------------------------------------------ conclusión y cierre
+'Invertir por etapas: probar, normar y recién vender': [
+ '<b>Lukas:</b> [Clic: entorno] En síntesis. La necesidad es real y ninguna oferta la cubre. El entorno es favorable moderado, y el obstáculo es el plazo de la norma, no la legalidad del servicio.',
+ '<b>Torres:</b> [Clic: mercado y plan] El cliente existe y se mide por su kilometraje: casi siete de cada diez conductores laborales lo instalarían. La operación cabe en un taller, y Habilita resuelve la falta de técnicos.',
+ '<b>Diego:</b> [Clic: números y etapas] Los números cierran, con poco margen, y el mayor riesgo es el kit. [PAUSA 1.5s] Por eso recomendamos <u>invertir por etapas</u>: probar en 2027 y abrir solo con la norma publicada, el ahorro medido y el kit bajo el umbral.'],
+'Cierre: Lumine Motors, tu mismo auto, ahora híbrido': [
+ '<b>Diego:</b> Lumine Motors.', '<b>Torres:</b> [Clic] Tu mismo auto,', '<b>Lukas:</b> [Clic] ahora híbrido. [PAUSA 1.5s] Muchas gracias.'],
+}
+
+# Quién dice cada lámina cuando cambia respecto de armar.py (orden acordado por el equipo, 28-11).
+QUIEN = {'Portada: Tu mismo auto, ahora híbrido': 'Diego', 'La bencina subió $370 por litro en un solo día': 'Diego',
+         'Quien trabaja con su auto paga cada alza sin alternativa': 'Lukas',
+         'Los cinco coincidieron: probar en autos reales antes de vender': 'Torres', 'De lo que escuchamos salieron seis hipótesis medibles': 'Torres'}
+
+# Qué cortar primero si la comisión reduce el tiempo (las láminas pasan al anexo; el guion de las siguientes no cambia).
+RECORTE = [
+ ('De lo que escuchamos salieron seis hipótesis medibles', 'las hipótesis se nombran al dar los resultados'),
+ ('Consume caja el primer año y la genera desde el segundo', 'el resultado se dice en la lámina de la TIR'),
+ ('Con el crédito, el socio aporta menos y gana más', 'la TIR del socio va en la lámina de la TIR'),
+ ('La biblioteca de calibraciones une los nueve bloques del modelo', 'la ventaja sostenible se nombra en la conclusión'),
+ ('Industria de atractivo medio: los sustitutos son la fuerza principal', 'los sustitutos aparecen en la lámina de competidores'),
+ ('Entrada con producto nuevo, crecimiento por profundidad', 'el crecimiento por profundidad se dice en el mix'),
+ ('Según la demanda, el VAN va de −$522,7 a +$470,5 millones', 'los escenarios quedan en el anexo A6'),
+]
+
+# Blindaje: preguntas difíciles probables, con una respuesta de 20 a 30 segundos y quién la toma.
+PREGUNTAS = [
+ ('Diego', 'El ahorro de 18,0% es una simulación. ¿Por qué deberíamos creerlo?',
+  'Tiene razón: es una simulación de ingeniería, no una medición en autos chilenos. Por eso la venta parte después del proyecto experimental, con tres autos y la verificación de un tercero, y el ahorro se informa con un intervalo. Si el ahorro urbano queda bajo 12%, se rediseña antes de vender.', 'A2 y A3'),
+ ('Diego', 'La muestra no es probabilística. ¿Cómo proyectan demanda con ella?',
+  'No proyectamos demanda con la encuesta. La encuesta compara grupos y orienta decisiones; la demanda sale de la captación: costo por cotización y conversión. Lo que no pudimos medir está en los escenarios, y por eso la inversión va por etapas.', 'A5, A6 y A12'),
+ ('Lukas', '¿Qué pasa si la norma no llega en enero de 2028?',
+  'La fecha es un supuesto, y lo declaramos. El taller no abre sin norma: el proyecto experimental sigue bajo el D.S. 67 y lo que se posterga es la preapertura, que es donde empieza el gasto grande.', 'A2'),
+ ('Lukas', 'El kit pesa 76,8% del ingreso y depende del dólar. ¿No es demasiado frágil?',
+  'Es el mayor riesgo, y por eso es una regla: con 2,3% de alza en el kit, el VAN queda en cero. Licitamos con contrato a precio fijo por doce meses, cubrimos cada embarque con un forward respaldado por COBEX y no comprometemos la inversión comercial si el kit cotiza sobre $3,31 millones.', 'A1 y A16'),
+ ('Torres', 'Un experto dijo que los motores en rueda son de baja potencia y quedan expuestos.',
+  'Es el cuestionamiento que recibimos, y lo tomamos. El kit no reemplaza al motor: asiste en ciudad, y el freno, el ABS y el control de estabilidad originales mandan. La batería tiene tres años de garantía, y el proyecto experimental mide frenado y batería antes de vender.', 'A2'),
+ ('Lukas', '¿Por qué el VAN depende tanto del quinto año?',
+  'Porque el quinto año recupera el capital de trabajo, el valor de desecho y la garantía de arriendo; sin eso, el VAN puro sería levemente negativo. Lo mostramos a propósito: el plan exige operar el horizonte completo, y cada año se mide contra la meta de instalaciones.', 'A9'),
+]

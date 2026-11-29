@@ -22,8 +22,12 @@ if len(sys.argv) > 2:
     informe += norm(open(sys.argv[2], encoding='utf-8').read())
 lam = plano(open(os.path.join(DEF, 'laminas.html'), encoding='utf-8').read())
 deck_js = open(os.path.join(DEF, 'deck-data.js'), encoding='utf-8').read()
-datos = json.loads(deck_js[deck_js.index('{'):deck_js.index('};') + 1])
-deck = plano(' '.join(s.get('notes', '') for s in datos['slides']))
+datos = json.loads(deck_js[deck_js.index('{'):deck_js.rindex('}') + 1])
+deck = plano(' '.join(s.get('notes', '') for s in datos['slides']) + ' ' + ' '.join(q['pregunta'] + ' ' + q['respuesta'] for q in datos.get('preguntas', [])))
+# Las aproximaciones del guion («unos 74 mil», «casi 77») no están tal cual en el informe: se listan aparte para revisarlas a mano.
+APROX = re.compile(r'(?:unos|unas|casi|cerca de|más de|menos de|alrededor de|supera los|poco más de)\s+\$?\d[\d.,]*(?:\s+(?:mil|millones))?')
+aprox = sorted(set(APROX.findall(deck)))
+deck = APROX.sub(' ', deck)
 fuentes = {'láminas': lam, 'guion': deck}
 
 # Cifra: número con miles en punto y decimales en coma (con o sin $ y %).
@@ -48,6 +52,7 @@ print(f'Cifras revisadas en láminas y guion. No aparecen tal cual en el informe
 for c, (n, ctx) in sorted(faltan.items(), key=lambda x: x[0]):
     print(f'  {c:>12}  [{n}]  …{ctx}…')
 print('Términos prohibidos encontrados:', hall or 'ninguno')
+print('Aproximaciones del guion (revisar contra el informe):', '; '.join(aprox) or 'ninguna')
 # ICCT y SEG nunca juntos en la misma frase
 for n, t in fuentes.items():
     for frase in re.split(r'[.!?]', t):
