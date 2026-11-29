@@ -158,8 +158,12 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
   de la 29 a la 41, conclusión de los tres y cierre: 18:39 en total, Diego 6:23, Torres 6:10 y Lukas 6:06. Pasada con `revisar-tics-ia`.
-  El PDF del guion es un documento de ensayo: miniatura de cada lámina (`defensa/capturas/miniaturas/`) junto a su texto, secciones
-  por orador, marcas como etiquetas, versión recortable y preguntas difíciles.
+  El guion (`guion.html` y su PDF) es para ensayar, no para lucir (Diego, 29-11): una columna en blanco y negro, letra grande, un
+  bloque por lámina con quién habla, «▶ CLIC» y «(pausa)» a la vista, sin subrayados ni colores; al final, qué saltar si piden
+  acortar, las preguntas difíciles y qué anexo abrir para cada pregunta tipo.
+- Anexos de apoyo (29-11): 25 nuevos (A17 a A41) para el «Cuestionario de preguntas tipo» de Integrador II, en
+  `defensa/generador/anexos_extra.py`, solo con tablas del informe; índice por área (Estrategia e investigación, Plan comercial,
+  Operación y personas, Números) y `PREGUNTAS_TIPO` dice qué anexo responde cada pregunta.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 

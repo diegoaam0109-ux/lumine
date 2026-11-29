@@ -921,10 +921,12 @@ anexo('A7', 'Tasas de descuento', '¿Por qué ese beta y esa tasa?', ['beta', 't
       '<table class="tabla"><tr><th>Parámetro</th><th class="r">Valor</th><th>Origen</th></tr>'
       '<tr><td>Tasa libre de riesgo real</td><td class="r">2,63%</td><td>Bonos de la Tesorería en UF a 10 años, 28-10-2026</td></tr>'
       '<tr><td>Premio de mercado + riesgo país</td><td class="r">4,23% + 1,10%</td><td>Damodaran</td></tr>'
+      '<tr><td>Beta sin deuda</td><td class="r">1,03</td><td>76,8% × 1,13 (autopartes) + 23,2% × 0,71 (servicio automotriz)</td></tr>'
       '<tr><td>Deuda / patrimonio</td><td class="r">42,37%</td><td>76,8% × 41,46% + 23,2% × 45,36%</td></tr>'
       '<tr><td>Beta apalancado</td><td class="r">1,05</td><td>Con el beta de la deuda (0,98)</td></tr>'
       '<tr><td>Ku · Ke · Kd</td><td class="r">8,13% · 8,22% · 7,86%</td><td>Kd: tasa comercial 8,1% + 3 puntos, real</td></tr>'
-      '<tr><td>WACC (referencia)</td><td class="r">7,58%</td><td>70,24% × Ke + 29,76% × Kd × (1 − t)</td></tr></table>',
+      '<tr><td>WACC (referencia)</td><td class="r">7,58%</td><td>70,24% × Ke + 29,76% × Kd × (1 − t)</td></tr></table>'
+      '<p class="leyenda" style="margin-top:14px;max-width:none;font-size:26px">Beta de arriba hacia abajo (Damodaran): desapalancado por industria y luego apalancado con el beta de la deuda (Hamada ajustado).</p>',
       'Fuente: Elaboración propia con base en Damodaran (2026a y 2026b) y Banco Central de Chile (2026). Recargo de 3 puntos: supuesto del equipo.')
 anexo('A8', 'El crédito', '¿Cuánto cuesta el crédito y qué aporta?', ['crédito', 'deuda', 'cuota', 'intereses', 'banco', 'Fogape'],
       kpis([('$122,6 M', 'a cinco años, cuota francesa de $30,6 M, sin año de gracia'), ('$30,4 M', 'de intereses en cinco años'),
@@ -979,10 +981,24 @@ anexo('A16', 'Sensibilidad de dos variables', '¿Qué pasa si cambian a la vez e
       '<p class="leyenda" style="margin-top:18px;max-width:none;color:var(--gris)">VAN puro en millones de pesos, a Ku = 8,13%. Conversión de régimen de 30% al mes 12.</p>',
       F_INF, fondo='negro')
 
+from anexos_extra import ANEXOS as _EXTRA, GRUPOS, PREGUNTAS_TIPO, CORTO
+A.extend(_EXTRA)
+_por = {a['code']: a for a in A}
+assert sorted(c for _, cs in GRUPOS for c in cs) == sorted(_por), 'índice incompleto'
+
 # ---------------------------------------------------------------- índice de anexos (lámina 42)
-idx = ''.join(f'<div style="border-top:1px solid var(--ln);padding:8px 0;height:94px"><b style="font:700 30px ArchivoC;color:var(--ac);margin-right:12px">{a["code"]}</b><span style="font:400 26px Archivo">{a["titulo"]}</span></div>' for a in A)
-INDICE = (cab('Anexos', 'Para las preguntas de la comisión', 'Anexos', 'tecla P para buscar') +
-          f'<div class="zona" style="top:390px;bottom:90px"><div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:column;grid-template-rows:repeat(6,1fr);gap:0 48px;height:100%">{idx}</div></div>')
+IDX_TOP, IDX_X0, IDX_W, IDX_GAP, IDX_H, IDX_FILA = 300, 96, 402, 40, 46, 40
+idx = ''
+cajas = {}
+for c, (grupo, codes) in enumerate(GRUPOS):
+    x = IDX_X0 + c * (IDX_W + IDX_GAP)
+    idx += f'<p class="idx-g" style="left:{x - 96}px;top:0;width:{IDX_W}px">{grupo}</p>'
+    for r, code in enumerate(codes):
+        y = IDX_H + r * IDX_FILA
+        idx += f'<p class="idx-e" style="left:{x - 96}px;top:{y}px;width:{IDX_W}px"><b>{code}</b>{CORTO.get(code, _por[code]["titulo"])}</p>'
+        cajas[code] = (x, IDX_TOP + y, IDX_W, IDX_FILA)
+INDICE = (cab('Anexos', 'Para las preguntas de la comisión · tecla P para buscar', 'Anexos por área', '') +
+          f'<div class="zona" style="top:{IDX_TOP}px;bottom:40px">{idx}</div>')
 
 # ---------------------------------------------------------------- escribir laminas.html
 partes = []
@@ -992,7 +1008,7 @@ for i, s in enumerate(L, 1):
 partes.append(f'<section class="lam blanco" data-n="{len(L) + 1}">{INDICE}</section>')
 for k, a in enumerate(A):
     partes.append(f'<section class="lam {a["fondo"]}" data-n="{len(L) + 2 + k}">' + cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], '') +
-                  f'<div class="zona" style="top:{330 if len(a["titulo"]) <= 30 else 384}px">{a["cuerpo"]}</div>' + fuente(a['fuente']) + '<p class="cred" style="top:146px;bottom:auto">← Esc vuelve a la lámina</p></section>')
+                  f'<div class="zona" style="top:{330 if len(a["titulo"]) <= 30 else 384}px">{a["cuerpo"]}</div>' + fuente(a['fuente']) + '<p class="cred" style="top:92px;bottom:auto">← Esc vuelve a la lámina</p></section>')
 # Versión de los archivos para que GitHub Pages no sirva copias viejas.
 V = hashlib.md5((''.join(partes) + ''.join(open(os.path.join(DEF, 'recursos', f), encoding='utf-8').read() for f in ('defensa.css', 'laminas.js', 'marca.js'))
                  + ''.join(open(os.path.join(DEF, '..', 'engine', f), encoding='utf-8').read() for f in ('deck.js', 'deck.css'))).encode()).hexdigest()[:10]
@@ -1035,11 +1051,10 @@ for i, s in enumerate(L, 1):
     e.update(s['extra'])
     slides.append(e)
 n_idx = len(L) + 1
-cols = 3; filas_ = 6
 links = []
 for k, a in enumerate(A):
-    c, r = k // filas_, k % filas_
-    links.append({'to': len(L) + 2 + k, 'box': {'x': round((96 + c * (1728 + 48) / 3) / 19.2, 2), 'y': round((390 + r * 100) / 10.8, 2), 'w': round(((1728 - 96) / 3) / 19.2, 2), 'h': round(94 / 10.8, 2)}})
+    x, y, w, h = cajas[a['code']]
+    links.append({'to': len(L) + 2 + k, 'box': {'x': round(x / 19.2, 2), 'y': round(y / 10.8, 2), 'w': round(w / 19.2, 2), 'h': round(h / 10.8, 2)}})
 slides.append(dict(title='Índice de anexos', frame=f'laminas.html?embed&v={V}#lamina-{n_idx}', preview=f'laminas.html?embed&todo&v={V}#lamina-{n_idx}', notes='<p>Índice de anexos: clic en uno para abrirlo, o tecla P para buscar.</p>', links=links))
 annex = []
 for k, a in enumerate(A):
@@ -1050,7 +1065,8 @@ for k, a in enumerate(A):
 pos = {s_['titulo']: i for i, s_ in enumerate(L, 1)}
 recorte = [dict(n=pos[t], title=t, sec=L[pos[t] - 1]['sec'], motivo=m) for t, m in RECORTE]
 preguntas = [dict(quien=q, pregunta=pr, respuesta=r, anexo=a) for q, pr, r, a in PREGUNTAS]
-deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, oradores=['Diego', 'Torres', 'Lukas'], ppm=PPM, slides=slides, annex=annex, recorte=recorte, preguntas=preguntas)
+tipo = [dict(area=a, n=n, tema=t, anexo=x) for a, n, t, x in PREGUNTAS_TIPO]
+deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, oradores=['Diego', 'Torres', 'Lukas'], ppm=PPM, slides=slides, annex=annex, recorte=recorte, preguntas=preguntas, tipo=tipo)
 js = 'window.DECK = ' + json.dumps(deck, ensure_ascii=False, indent=1) + ';\n'
 open(os.path.join(DEF, 'deck-data.js'), 'w').write(js)
 

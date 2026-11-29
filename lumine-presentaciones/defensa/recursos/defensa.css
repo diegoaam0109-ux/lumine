@@ -493,3 +493,17 @@ body{font-family:Archivo,sans-serif}
 .pasos-r .paso{padding-bottom:14px}
 .pasos-r .marca{position:absolute;top:384px;left:0}
 .qr-r{position:absolute;top:450px;left:0;margin:0}
+/* Anexos de apoyo: tablas compactas de 24 px e índice por área */
+.tabla.t24 th{font-size:24px;padding:0 12px 10px}
+.tabla.t24 td{font-size:24px;line-height:1.25;padding:9px 12px}
+.tabla.t24 tr.grupo td{font:500 24px ArchivoSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);padding-top:14px;border-bottom:1px solid var(--ln)}
+.tabla.t24 tr.total td{font-weight:700;border-top:2px solid var(--fg)}
+.tabla.t24 td b{color:var(--ac)}
+.organi .o1{font:700 30px Archivo,sans-serif;border:2px solid var(--fg);padding:14px 20px;display:inline-block}
+.organi .o2{margin:22px 0 0 30px;border-left:2px solid var(--ln);padding-left:24px}
+.organi .o2 p{font:400 28px/1.25 Archivo,sans-serif;border:1.5px solid var(--ln);padding:10px 16px;margin-bottom:12px;background:#fff}
+.organi .o2 small{display:block;font-size:24px;color:var(--mu)}
+.idx-g{position:absolute;font:500 24px ArchivoSC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);border-bottom:2px solid var(--fg);padding-bottom:6px}
+.idx-e{position:absolute;height:40px;font:400 24px/40px Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--ln)}
+.idx-e b{font:700 24px ArchivoC,sans-serif;color:var(--ac);display:inline-block;width:56px}
+.tabla.t28 td{font-size:28px;padding:11px 12px}
