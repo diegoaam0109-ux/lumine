@@ -1029,7 +1029,7 @@ for k, a in enumerate(A):
 V = hashlib.md5((''.join(partes) + ''.join(open(os.path.join(DEF, 'recursos', f), encoding='utf-8').read() for f in ('defensa.css', 'laminas.js', 'marca.js'))
                  + ''.join(open(os.path.join(DEF, '..', 'engine', f), encoding='utf-8').read() for f in ('deck.js', 'deck.css'))).encode()).hexdigest()[:10]
 pagina = f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumine Motors · Defensa final · láminas</title>
 <link rel="stylesheet" href="recursos/defensa.css?v={V}"></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true">{RAYADO_DEF}</svg><div id="escenario">
@@ -1088,14 +1088,14 @@ open(os.path.join(DEF, 'deck-data.js'), 'w').write(js)
 
 # ---------------------------------------------------------------- index.html y descargas.html (sitio publicado)
 open(os.path.join(DEF, 'index.html'), 'w').write(f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumine Motors · Defensa final</title>
 <link rel="stylesheet" href="../engine/deck.css?v={V}"></head><body>
 <script src="deck-data.js?v={V}"></script><script src="../engine/deck.js?v={V}"></script>
 </body></html>
 ''')
-open(os.path.join(DEF, 'descargas.html'), 'w').write(f'''<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumine · Defensa final · Archivos</title><link rel="stylesheet" href="../engine/deck.css?v={V}"><body class="home"><main><h1>LUMINE · DEFENSA FINAL</h1><p class="sub">{len(L)} láminas + {len(A)} anexos · Ruta 213 · 19 minutos de exposición</p><a class="card" href="./"><b>ABRIR PRESENTACIÓN</b>Pasos por clic, vista del orador con O y anexos con P</a><a class="card" href="guion.html?v={V}"><b>GUION</b>Quién habla, cuánto dura cada lámina y qué se dice</a><a class="card" href="descargas/Grupo_01_LumineMotors_Defensa.pdf?v={V}"><b>PDF DE RESPALDO</b>Las {len(L)} láminas, el índice y los anexos en su estado final</a><a class="card" href="descargas/Guion_Defensa.pdf?v={V}"><b>GUION EN PDF</b>Para imprimir y ensayar</a><a class="card" href="descargas/Lumine_Defensa_sin_conexion.zip?v={V}"><b>PAQUETE SIN CONEXIÓN</b>Descomprimir y abrir defensa/index.html: funciona sin internet</a></main></body></html>
+open(os.path.join(DEF, 'descargas.html'), 'w').write(f'''<!doctype html><html lang="es"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumine · Defensa final · Archivos</title><link rel="stylesheet" href="../engine/deck.css?v={V}"><body class="home"><main><h1>LUMINE · DEFENSA FINAL</h1><p class="sub">{len(L)} láminas + {len(A)} anexos · Ruta 213 · 19 minutos de exposición</p><a class="card" href="./"><b>ABRIR PRESENTACIÓN</b>Pasos por clic, vista del orador con O y anexos con P</a><a class="card" href="guion.html?v={V}"><b>GUION</b>Quién habla, cuánto dura cada lámina y qué se dice</a><a class="card" href="descargas/Grupo_01_LumineMotors_Defensa.pdf?v={V}"><b>PDF DE RESPALDO</b>Las {len(L)} láminas, el índice y los anexos en su estado final</a><a class="card" href="descargas/Guion_Defensa.pdf?v={V}"><b>GUION EN PDF</b>Para imprimir y ensayar</a><a class="card" href="descargas/Lumine_Defensa_sin_conexion.zip?v={V}"><b>PAQUETE SIN CONEXIÓN</b>Descomprimir y abrir defensa/index.html: funciona sin internet</a></main></body></html>
 ''')
 
 # ---------------------------------------------------------------- control: titulares y palabras

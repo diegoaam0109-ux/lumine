@@ -263,7 +263,17 @@
     }
   }
   $('fs').onclick = toggleFs;
-  frame.addEventListener('dblclick', e => { if (!zoom && !laser && cur >= 0) { e.preventDefault(); toggleFs(); } });
+  /* Clics rápidos seguros: el doble clic no hace nada (la pantalla completa es solo con F o el botón),
+     y ni el clic repetido, ni el arrastre, ni Ctrl+A seleccionan la lámina. */
+  /* Un segundo clic a menos de 300 ms del anterior no navega: un doble clic involuntario avanza un solo paso
+     y nunca se salta una lámina que todavía está cargando. El teclado no tiene esta espera. */
+  let ultimoClic = -1e9;
+  const clicDoble = () => { const t = performance.now(); if (t - ultimoClic < 300) return true; ultimoClic = t; return false; };
+  const enCampo = t => !!t?.closest?.('input, textarea, select, [contenteditable="true"], dialog');
+  frame.addEventListener('dblclick', e => e.preventDefault());
+  document.addEventListener('mousedown', e => { if (!enCampo(e.target) && (e.detail > 1 || frame.contains(e.target))) e.preventDefault(); }, true);
+  document.addEventListener('selectstart', e => { if (!enCampo(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (!enCampo(e.target)) e.preventDefault(); });
   document.addEventListener('fullscreenchange', () => document.body.classList.toggle('is-fs', !!document.fullscreenElement));
   function openSpeaker() { speakerWin = window.open(location.pathname + '?orador#' + (cur + 1), 'lumine-orador', 'width=1280,height=800'); }
   window.addEventListener('message', e => {
@@ -290,6 +300,7 @@
       content.style.transformOrigin = `${x}% ${y}%`; content.style.transform = 'scale(2.5)';
     } else if (laser) { e.preventDefault(); e.stopPropagation(); }
     else if (e.target.matches('img.slide, .embedded-slide')) {
+      if (clicDoble()) return;
       const r = frame.getBoundingClientRect(); step(e.clientX - r.left > r.width * 0.3 ? 1 : -1);
     }
   }, true);
@@ -299,6 +310,7 @@
     if (cur < 0 || e.target.closest('a, video, button')) return;
     e.preventDefault(); finishTransition();
     if (zoom || laser) { setZoom(false); setLaser(false); return; }
+    if (clicDoble()) return;
     step(-1);
   }, true);
 
@@ -384,6 +396,7 @@
   $('questions-close').onclick = returnFromQuestions;
 
   document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && !enCampo(e.target)) { e.preventDefault(); return; }
     finishTransition();
     if (dialog.open || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key, lower = k.toLowerCase();

@@ -4,6 +4,9 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
 
 /* ---------- Vista de presentación ---------- */
 #stage { position: fixed; inset: 0; display: grid; place-items: center; }
+/* Nada de la vista de presentación se selecciona ni se pinta al tocar (clics rápidos el día de la defensa). */
+#stage, #frame, #frame *, #hud, #help, #bar, #jump, #reloj, #fs { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+#frame ::selection { background: transparent; }
 #frame { position: relative; width: min(100vw, 177.778vh); height: min(56.25vw, 100vh); background: #000; }
 #frame img.slide { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
 #frame video { position: absolute; object-fit: cover; background: #000; cursor: pointer; }
