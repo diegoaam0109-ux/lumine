@@ -198,6 +198,9 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   ya no hace nada, un segundo clic a menos de 300 ms no navega y nada se selecciona; `engine/tests/estres.cjs` lo prueba en las cuatro.
   Reloj de la exposición: T lo muestra u oculta y R lo reinicia a 00:00 (la vista del orador tiene su propio botón).
   En la defensa (`videoNavega`), el clic sobre los videos de las láminas 25 y 29 también avanza, en vez de pausarlos.
+- Portada (Diego, 29-11): título LUMINE MOTORS y «Tu mismo auto, ahora híbrido.» de subtítulo, sin la frase descriptiva. Se le
+  advirtió que la guía (slide 1) pide una frase de 15 a 20 palabras con el tipo de solución y el problema; el equipo prefirió la
+  portada limpia y la idea se dice en la apertura oral.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 

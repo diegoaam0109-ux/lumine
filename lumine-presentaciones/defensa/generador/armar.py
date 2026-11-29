@@ -125,8 +125,8 @@ lam('negro', f'''<img class="foto" src="img/rayos-oscuro.jpg" alt="">
 <div class="velo"></div>
 <header class="barra"><span class="lg" data-logo="40"></span><span>Defensa final</span><span>ICMA 1001 · Grupo 1</span><span class="der">Ruta 213 · <b>0</b> km</span></header>
 <div class="p-tit"><p class="rot">Informe final · Taller Integrador II</p>
-<h1 class="tit">Tu mismo auto, <em>ahora híbrido.</em></h1>
-<p class="sub">Un taller que hibridaría autos a combustión en uso para que gasten menos bencina sin cambiarlos</p></div>
+<h1 class="tit">Lumine Motors</h1>
+<p class="lema">Tu mismo auto, ahora híbrido.</p></div>
 <svg class="osc" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true"><g class="mueve m1"><path class="t1" d="{onda(0, 58, 96)}" pathLength="1"/></g><g class="mueve m2"><path class="t2" d="{onda(.02, 50, 158)}" pathLength="1"/></g></svg>
 <div class="osc-et"><span><i class="c1"></i>Consumo · auto original</span><span><i class="c2"></i>Consumo · con el kit</span></div>
 <footer class="pie">Diego Alarcón · Benjamín Torres · Lukas Verdugo<span>Profesor guía Roberto Brito · UNAB · diciembre de 2026</span></footer>
