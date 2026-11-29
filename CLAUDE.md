@@ -160,7 +160,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:30 en total, Diego 6:47, Torres 6:22 y Lukas 6:21. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:33 en total, Diego 6:47, Torres 6:22 y Lukas 6:24. Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
@@ -185,8 +185,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   conductor, decide y paga el dueño aunque no maneje (11,4% de los conductores de aplicación arrienda; Fielbaum y Tirachini, 2021).
   Sin datos de la encuesta antes de presentarla: el «114 de 196» pasó a la lámina 19 como el hallazgo de la regresión (el uso
   laboral deja de ser significativo al controlar por kilometraje; razón de probabilidades 2,59; anexo A26).
-- Revisión técnica (29-11, cotejada con el informe): $140,2 M es el VAN del proyecto (puro); con financiamiento mixto se dice la
-  TIR de 18,41% del socio (VAN de $144,6 M). La mitigación del kit se nombra completa: precio fijo, forward y la regla de $3,31 M.
+- Revisión técnica (29-11, cotejada con el informe): cada VAN va con la TIR de su mismo flujo, **nunca mezclados**: proyecto (puro)
+  $140,2 M y 16,13%; socio con financiamiento mixto $144,6 M y 18,41%.
+  Orden de los números según Brito (19-11), **primero el puro y después el inversionista**: 31 inversión, 32 capital de trabajo,
+  33 ingresos y costos, 34 flujo puro, 35 Ku, 36 resultado del puro (TIR 16,13%, VAN $140,2 M, equilibrio), 37 financiamiento como
+  los comparables, 38 flujo del inversionista con su resultado (Ke 8,22%, TIR 18,41%, VAN $144,6 M); luego escenarios y sensibilidad. La mitigación del kit se nombra completa: precio fijo, forward y la regla de $3,31 M.
   «El VAN puro sería −$14,4 M»; «según nuestra estimación» antes de las 24 de 39 competencias; en la operación diaria el límite
   lo ponen las horas de los dúos y la llegada de los kits (no solo los kits); las ventas las limita la captación.
 - Navegación (29-11, pedido del equipo para ensayar de pie): clic izquierdo avanza y clic derecho retrocede (paso o lámina), en el
