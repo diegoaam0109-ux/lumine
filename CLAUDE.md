@@ -201,6 +201,9 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - Portada (Diego, 29-11): título LUMINE MOTORS y «Tu mismo auto, ahora híbrido.» de subtítulo, sin la frase descriptiva. Se le
   advirtió que la guía (slide 1) pide una frase de 15 a 20 palabras con el tipo de solución y el problema; el equipo prefirió la
   portada limpia y la idea se dice en la apertura oral.
+  Pulido (29-11): auto 10% más chico y más abajo, sin tocar el texto; barra superior solo con el logo y «Ruta 213 · 0 km»;
+  «Defensa final · Taller Integrador II · Grupo 1» en la línea sobre el título e ICMA 1001 en el pie; leyenda en tipo oración;
+  «Imagen ilustrativa» chica y discreta abajo a la derecha (se mantiene: es una decisión del equipo rotular las imágenes).
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 

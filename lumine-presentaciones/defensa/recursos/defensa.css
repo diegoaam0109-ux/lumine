@@ -528,3 +528,9 @@ body{font-family:Archivo,sans-serif}
 .km-nota{font-size:26px !important;line-height:1.3;margin-top:22px;border-left:4px solid var(--ac);padding-left:16px;color:var(--fg)}
 /* Portada con el nombre del proyecto como título (guía de Brito, slide 1: nombre, integrantes y frase descriptiva). */
 .p-tit .lema{font:italic 400 72px/1.1 ArchivoXL,serif;color:var(--celeste);margin-top:22px;animation:sube .7s .35s both}
+/* Portada, pulido (29-11): auto 10% más chico y más a la derecha, para dejar libre el bloque de texto;
+   leyenda en tipo oración con trazo largo; crédito de imagen discreto, abajo a la derecha. */
+.portada .foto{width:1400px;right:-30px;top:210px}
+.portada .osc-et{font:400 26px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;gap:56px}
+.portada .osc-et i{width:64px;height:4px;border-radius:2px;margin-right:16px}
+.portada .cred{top:auto;bottom:126px;right:96px;font-size:18px;letter-spacing:.12em;opacity:.55}

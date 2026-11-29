@@ -123,13 +123,13 @@ def foto(src, estilo='', pie='Imagen ilustrativa'):
 # =========================================================================== 1 · Apertura
 lam('negro', f'''<img class="foto" src="img/rayos-oscuro.jpg" alt="">
 <div class="velo"></div>
-<header class="barra"><span class="lg" data-logo="40"></span><span>Defensa final</span><span>ICMA 1001 · Grupo 1</span><span class="der">Ruta 213 · <b>0</b> km</span></header>
-<div class="p-tit"><p class="rot">Informe final · Taller Integrador II</p>
+<header class="barra"><span class="lg" data-logo="40"></span><span class="der">Ruta 213 · <b>0</b> km</span></header>
+<div class="p-tit"><p class="rot">Defensa final · Taller Integrador II · Grupo 1</p>
 <h1 class="tit">Lumine Motors</h1>
 <p class="lema">Tu mismo auto, ahora híbrido.</p></div>
 <svg class="osc" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true"><g class="mueve m1"><path class="t1" d="{onda(0, 58, 96)}" pathLength="1"/></g><g class="mueve m2"><path class="t2" d="{onda(.02, 50, 158)}" pathLength="1"/></g></svg>
-<div class="osc-et"><span><i class="c1"></i>Consumo · auto original</span><span><i class="c2"></i>Consumo · con el kit</span></div>
-<footer class="pie">Diego Alarcón · Benjamín Torres · Lukas Verdugo<span>Profesor guía Roberto Brito · UNAB · diciembre de 2026</span></footer>
+<div class="osc-et"><span><i class="c1"></i>Consumo del auto original</span><span><i class="c2"></i>Consumo con el kit</span></div>
+<footer class="pie">Diego Alarcón · Benjamín Torres · Lukas Verdugo<span>Profesor guía Roberto Brito · ICMA 1001 · UNAB · diciembre de 2026</span></footer>
 <p class="cred">Imagen ilustrativa</p>''',
     'Diego · Lukas · Torres', 20,
     ['<b>Diego:</b> Buenos días, profesor y comisión. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, y presentamos Lumine Motors.',
