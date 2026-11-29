@@ -195,9 +195,11 @@ lam('blanco', cab('01 · El problema', 'Intensidad de uso', 'Cuanto más se mane
 <div class="zona"><div class="g2" style="grid-template-columns:1120px 1fr;gap:64px">
  <div><p class="rot">Gasto en bencina al mes, según kilómetros diarios</p><div style="margin-top:10px">{gasto_km()}</div>
   <div class="leyenda-g"><span><i class="lg-b"></i>Antes del alza</span><span><i class="lg-h"></i>Lo que sumó el alza de marzo</span></div></div>
- <div>{kpis([('114 <small>de 196</small>', 'encuestados recorren 4.000 km o más al mes: el kilometraje es lo que más explica el interés', 1)])}
-  <ul class="chips" style="margin-top:26px" data-f="2"><li>Conduce</li><li>Es dueño</li><li>Decide</li><li>Paga</li><li class="ac">Prioridad: dueños de su auto</li></ul></div>
-</div></div>''' + fuente('Fuentes: Garretón (2026b). Emol; Encuesta del equipo, n = 196, 2026. Seis días a la semana y 10 km por litro: supuesto del equipo.'),
+ <div><p class="rot">Quién usa, quién decide</p>
+  <dl class="roles"><div data-f="1"><dt>Usa</dt><dd>El conductor: maneja y nota el gasto</dd></div>
+   <div data-f="1"><dt>Decide y paga</dt><dd>El dueño del auto, aunque no maneje: el 11,4% de los conductores de aplicación arrienda</dd></div></dl>
+  <p class="prio" data-f="2"><span>Prioridad</span>Colectiveros y conductores de aplicación dueños de su auto: pagan la bencina y se quedan con el ahorro</p></div>
+</div></div>''' + fuente('Fuentes: Garretón (2026b). Emol; Fielbaum y Tirachini (2021). The sharing economy and the job market. Seis días a la semana y 10 km por litro: supuesto del equipo.'),
     'Torres', 25,
     ['(guion en guion.py)'],
     'Cuanto más se maneja, más pesa cada alza')
@@ -419,10 +421,11 @@ lam('blanco', cab('03 · La evidencia', 'Etapa cuantitativa', '196 conductores e
 ver = [('H1', 'Respaldada', '69,4% frente a 41,2% (p < 0,001)', 1), ('H2', 'Sin diferencia', 'edad y género no la explican', 1), ('H3', 'Respaldada', 'ahorro: 4,40 de 5', 1),
        ('H4', 'No se cumplió', 'precio y daño empatan: 60 y 60', 2), ('H5', 'No se cumplió', 'garantía escrita 4,13 frente a 3,96', 2), ('H6', 'Respaldada', '89,3% de los interesados', 2)]
 vb = ''.join(f'<tr data-f="{f}"><td class="num" style="color:var(--ac)">{a}</td><td style="font-weight:700;color:{"var(--ac)" if b == "Respaldada" else "var(--fg)"}">{b}</td><td style="color:var(--mu)">{c}</td></tr>' for a, b, c, f in ver)
-barras = columnas([69.4, 41.2], ['Uso laboral', 'Particular'], w=600, h=500, vmin=0, vmax=80, sufijo='%', clases=['bar', 'bar g'])
+barras = columnas([69.4, 41.2], ['Uso laboral', 'Particular'], w=600, h=380, vmin=0, vmax=80, sufijo='%', clases=['bar', 'bar g'])
 lam('blanco', cab('03 · La evidencia', 'Medimos y encontramos', 'El uso laboral quiere más:', '69,4% frente a 41,2%') + f'''
 <div class="zona"><div class="g2" style="grid-template-columns:600px 1fr;gap:80px">
- <div><p class="rot">Instalaría el kit</p>{barras}</div>
+ <div><p class="rot">Instalaría el kit</p>{barras}
+  <p class="nota km-nota" data-f="1">Lo explica el kilometraje: con 4.000 km o más al mes, razón de probabilidades de 2,59, y el tipo de uso deja de ser significativo</p></div>
  <table class="tabla g"><tr><th></th><th>Resultado</th><th>Dato</th></tr>{vb}</table>
 </div></div>''' + fuente(F_ENC),
     'Diego', 40,

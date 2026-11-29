@@ -135,6 +135,7 @@ ax('A25', 'Muestra y trabajo de campo', '¿Cómo se hizo la encuesta y cuánto v
 ax('A26', 'Hipótesis y pruebas', '¿Qué hipótesis plantearon y cuáles se cumplieron?', ['hipótesis', 'pruebas', 'chi-cuadrado', 'significancia', 'encuesta', 'resultados'],
    T(['Hipótesis', 'Prueba', 'Resultado'], [
        ('H1. Más intención en el uso laboral', 'z de dos proporciones', 'Se confirmó: 69,4% frente a 41,2% (p < 0,001)'),
+       ('H1 con kilometraje', 'Regresión logística', 'El uso laboral deja de ser significativo; 4.000 km o más al mes: razón de probabilidades 2,59'),
        ('H2. Edad y género no cambian la intención', 'Chi-cuadrado', 'Sin diferencia (p = 0,278 y 0,709)'),
        ('H3. Predomina el ahorro, con otro motivo', 'Binomial exacta', 'Se confirmó: ahorro 4,40 de 5'),
        ('H4. Pesa más la confianza que el precio', 'Binomial exacta', 'No se cumplió: 60 y 60'),
