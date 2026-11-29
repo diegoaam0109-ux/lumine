@@ -157,8 +157,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:04 en total, Diego 6:19, Torres 6:38 y Lukas 6:07. Pasada con `revisar-tics-ia`.
-  Gasto en bencina como rango (Diego, 29-11): la apertura habla de kilómetros y del alza, no del total mensual; la lámina 4
+  de la 29 a la 41, conclusión de los tres y cierre: 19:09 en total, Diego 6:24, Torres 6:38 y Lukas 6:07. Pasada con `revisar-tics-ia`.
+  Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
+  pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
+  Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
   («Cuanto más se maneja, más pesa cada alza») muestra el gasto según km diarios (Tabla A8.1) con la parte que sumó el alza, y el
   ahorro de la lámina 6 va como rango (120 a 213 km). La tabla completa está en el anexo A42.
   El guion (`guion.html` y su PDF) es para ensayar, no para lucir (Diego, 29-11): una columna en blanco y negro, letra grande, un

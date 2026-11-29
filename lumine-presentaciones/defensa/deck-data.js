@@ -14,12 +14,12 @@ window.DECK = {
    "frame": "laminas.html?embed&v=7c6ce544c6#lamina-1",
    "preview": "laminas.html?embed&todo&v=7c6ce544c6#lamina-1",
    "who": "Diego",
-   "sec": 36,
-   "notes": "<p><span style=\"color:#7fc8e6;font-style:italic\">[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión]</span> Un colectivero recorre 213 kilómetros al día. <span style=\"color:#7fc8e6\">/</span> Desde el 26 de marzo, cada litro le cuesta <u>370 pesos más</u>, de un día para otro. <span style=\"color:#ffd38a\">[PAUSA 1.5s]</span> Buenos días, profesor. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.</p><p>Venimos a demostrar que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, <span style=\"color:#7fc8e6\">/</span> y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.</p>",
+   "sec": 40,
+   "notes": "<p><span style=\"color:#7fc8e6;font-style:italic\">[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión]</span> ¿Qué puede hacer quien trabaja con su auto cuando la bencina sube <u>370 pesos</u> por litro de un día para otro? <span style=\"color:#ffd38a\">[PAUSA 1.5s]</span> Hoy, solo pagar. <span style=\"color:#ffd38a\">[PAUSA 1.5s]</span> Buenos días, estimada comisión. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.</p><p>Venimos a demostrar que hay otra respuesta: que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, <span style=\"color:#7fc8e6\">/</span> y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.</p>",
    "steps": 0,
    "guion": [
-    "[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] Un colectivero recorre 213 kilómetros al día. / Desde el 26 de marzo, cada litro le cuesta <u>370 pesos más</u>, de un día para otro. [PAUSA 1.5s] Buenos días, profesor. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.",
-    "Venimos a demostrar que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números."
+    "[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] ¿Qué puede hacer quien trabaja con su auto cuando la bencina sube <u>370 pesos</u> por litro de un día para otro? [PAUSA 1.5s] Hoy, solo pagar. [PAUSA 1.5s] Buenos días, estimada comisión. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.",
+    "Venimos a demostrar que hay otra respuesta: que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números."
    ]
   },
   {
@@ -27,11 +27,11 @@ window.DECK = {
    "frame": "laminas.html?embed&v=7c6ce544c6#lamina-2",
    "preview": "laminas.html?embed&todo&v=7c6ce544c6#lamina-2",
    "who": "Diego",
-   "sec": 24,
-   "notes": "<p>Fue la mayor alza de combustibles desde que existen registros, <span style=\"color:#7fc8e6\">/</span> de una sola vez.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: dependencia del petróleo]</span> Y el transporte depende casi por completo del petróleo. <span style=\"color:#7fc8e6;font-style:italic\">[Clic: meta 2035]</span> El Estado fijó 2035 para vender solo livianos cero emisiones, <span style=\"color:#7fc8e6\">/</span> pero esa meta <u>mira al auto nuevo</u>. <span style=\"color:#ffd38a\">[PAUSA 1.5s]</span> ¿Y el que ya circula?</p>",
+   "sec": 25,
+   "notes": "<p>Esa alza ocurrió el 26 de marzo: <span style=\"color:#7fc8e6\">/</span> la mayor de los combustibles desde que existen registros.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: dependencia del petróleo]</span> Y el transporte depende casi por completo del petróleo. <span style=\"color:#7fc8e6;font-style:italic\">[Clic: meta 2035]</span> El Estado fijó 2035 para vender solo livianos cero emisiones, <span style=\"color:#7fc8e6\">/</span> pero esa meta <u>mira al auto nuevo</u>. <span style=\"color:#ffd38a\">[PAUSA 1.5s]</span> ¿Y el que ya circula?</p>",
    "steps": 2,
    "guion": [
-    "Fue la mayor alza de combustibles desde que existen registros, / de una sola vez.",
+    "Esa alza ocurrió el 26 de marzo: / la mayor de los combustibles desde que existen registros.",
     "[Clic: dependencia del petróleo] Y el transporte depende casi por completo del petróleo. [Clic: meta 2035] El Estado fijó 2035 para vender solo livianos cero emisiones, / pero esa meta <u>mira al auto nuevo</u>. [PAUSA 1.5s] ¿Y el que ya circula?"
    ]
   },
