@@ -191,6 +191,9 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   lo ponen las horas de los dúos y la llegada de los kits (no solo los kits); las ventas las limita la captación.
 - Navegación (29-11, pedido del equipo para ensayar de pie): clic izquierdo avanza y clic derecho retrocede (paso o lámina), en el
   motor común, así que vale también para la Fase 3, la Fase 4 e IA aplicada.
+- Clics rápidos (29-11, falla vista en un ensayo: el doble clic ponía pantalla completa y pintaba la lámina de azul): el doble clic
+  ya no hace nada, un segundo clic a menos de 300 ms no navega y nada se selecciona; `engine/tests/estres.cjs` lo prueba en las cuatro.
+  En la defensa (`videoNavega`), el clic sobre los videos de las láminas 25 y 29 también avanza, en vez de pausarlos.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 
