@@ -25,15 +25,15 @@ G = {
 
 # ------------------------------------------------------------------ Torres: láminas 4 a 17 (Fases 1 y 2 e inicio de la Fase 3)
 'Cuanto más se maneja, más pesa cada alza': [
- 'Con 120 kilómetros al día, la bencina ronda los <u>480 mil pesos</u> al mes; con 213, como el colectivo que usamos de referencia, <u>supera los 850 mil</u>. La parte rayada de cada barra es lo que sumó el alza de marzo.',
- '[Clic: kilometraje] Y ese es nuestro cliente: más de la mitad de los encuestados recorre 4.000 kilómetros o más al mes, y el kilometraje es lo que más explica el interés.',
- '[Clic: roles] Él conduce, es dueño, decide y paga. Por eso <u>priorizamos</u> al colectivero y al conductor de aplicación dueños de su auto.'],
+ 'Con 120 kilómetros al día, la bencina ronda los <u>480 mil pesos</u> al mes; con 213, nuestro colectivo de referencia, <u>supera los 850 mil</u>. Lo rayado es lo que sumó el alza.',
+ '[Clic: kilometraje] Y ese es nuestro cliente: más de la mitad de los encuestados recorre 4.000 kilómetros o más al mes.',
+ '[Clic: roles] Conduce, es dueño, decide y paga: <u>priorizamos</u> a quien es dueño de su auto.'],
 'Las salidas actuales excluyen al auto con años o exigen cambiarlo': [
  '¿Qué puede hacer hoy? El eléctrico con subsidio exige entregar su auto; el gas solo admite autos con hasta siete años; lo informal no se certifica. / Y la mayoría paga cada alza.',
  '[Clic: la brecha] En un país que transfiere 3,4 usados por cada auto nuevo, <u>el auto con años queda sin salida formal</u>.'],
 'Dos motores eléctricos atrás y el motor original, intacto': [
- 'Esa es la brecha que tomamos. Lumine sería un taller que <u>hibrida el auto que el cliente ya tiene</u>: dos motores eléctricos en las ruedas traseras, una batería que se carga al frenar y una unidad de control calibrada para cada modelo.',
- '[Clic: ahorro] Con Plus, gastaría <u>entre unos 86 mil y 153 mil pesos menos</u> al mes, según cuánto maneje; en estricto rigor, es una simulación que falta medir. [Clic: sin enchufe] Sin enchufe, / y sin tocar el motor ni los frenos.'],
+ 'Esa es la brecha que tomamos. Lumine sería un taller que <u>hibrida el auto que el cliente ya tiene</u>: dos motores en las ruedas traseras, una batería que se carga al frenar y una unidad de control por modelo.',
+ '[Clic: ahorro] Con Plus, gastaría <u>entre unos 86 mil y 153 mil pesos menos</u> al mes, según cuánto maneje; es una simulación que falta medir. [Clic: sin enchufe] Sin enchufe y sin tocar el motor ni los frenos.'],
 'Entorno favorable moderado: +1,85, con la norma pendiente': [
  '¿El entorno lo permite? El PESTEL da <u>+1,85</u> en una escala de −5 a +5: favorable moderado.',
  '[Clic: oportunidades] A favor, la tecnología ya se fabrica a escala y el conductor chileno conserva su auto. [Clic: amenazas] En contra, <u>sin una norma para sistemas aditivos no se vende</u>, / y el dólar y el litio encarecen el kit.'],
@@ -53,7 +53,7 @@ G = {
  'En el modelo de negocio, paga el dueño del auto, en cuotas a través de terceros, y llegamos por la plataforma y el taller propio.',
  'La pieza que une todo es la <u>biblioteca de calibraciones</u>: permite prometer un ahorro por modelo antes de instalar, y nadie la puede comprar. / Es nuestra ventaja competitiva sostenible.'],
 'Cinco preguntas abiertas antes de invertir': [
- 'Hasta aquí, la necesidad y el entorno tenían respaldo en fuentes secundarias. Pero estas cinco preguntas <u>solo podía responderlas el mercado</u>. [PAUSA 1.5s] Sin esas respuestas, no había plan comercial.'],
+ 'Hasta aquí concluimos tres cosas: el problema existe, nadie atiende al auto con años y la biblioteca sostiene el modelo. Pero estas cinco preguntas <u>solo podía responderlas el mercado</u>. [PAUSA 1.5s] Sin esas respuestas, no había plan comercial.'],
 'Investigamos en cuatro etapas, de escuchar a medir': [
  'Para responderlas investigamos en cuatro etapas. Cuatro entrevistas exploratorias nos dieron el lenguaje del cliente.',
  '[Clic: expertos] Cinco expertos fijaron las condiciones técnicas y legales. [Clic: encuesta] Una encuesta midió intención, precio y forma de pago, con 196 respuestas válidas. [Clic: profundidad] Y cuatro entrevistas en profundidad nos ayudaron a interpretarla.'],
@@ -62,7 +62,7 @@ G = {
 
 'Los cinco coincidieron: probar en autos reales antes de vender': [
  'Esa condición es <u>probar en autos reales antes de vender</u>, con la medición de un tercero.',
- '[Clic: tres coincidencias] También, en que la autorización es por taller y por modelo, que la barrera es la confianza en el ahorro y que la batería necesita garantía. [Clic: cuestionamiento] Y nos cuestionaron: los motores en rueda suelen ser de baja potencia. Lo respondemos con garantía y con la prueba del proyecto experimental.'],
+ '[Clic: tres coincidencias] También, en que la autorización es por taller y modelo, que la barrera es la confianza y que la batería necesita garantía. [Clic: cuestionamiento] Y nos cuestionaron: los motores en rueda suelen ser de baja potencia; lo responden la garantía y el proyecto experimental.'],
 'De lo que escuchamos salieron seis hipótesis medibles': [
  'Con eso formulamos seis hipótesis, <u>antes de ver los datos</u>, cada una medible con una pregunta de la encuesta. [PAUSA 1.5s] Faltaba saber si los datos las sostenían.'],
 
@@ -80,8 +80,8 @@ G = {
  'Eso cambió el plan. / Mantuvimos la prioridad del uso laboral.',
  '[Clic: cinco cambios] Cambiamos cinco decisiones; la principal, <u>vender después de medir</u>. [Clic: descartes] Y descartamos segmentar por edad o género.'],
 'Meta del primer año: 270 autos y la promesa cumplida en 80%': [
- 'Con eso fijamos las metas. El primer año, <u>270 instalaciones</u>, con una conversión que sube de 15% a 30%.',
- '[Clic: metas] Que Plus llegue al 60% de las ventas, que ocho de cada diez clientes cumplan el ahorro informado a los tres meses, / y que ocho de cada diez nos califiquen con 4 o 5 en confianza.'],
+ 'Con eso fijamos las metas para el dueño de un auto de alto kilometraje en la Región Metropolitana: el primer año, <u>270 instalaciones</u>, con una conversión que sube de 15% a 30%.',
+ '[Clic: metas] Que Plus llegue al 60% de las ventas, y que ocho de cada diez clientes cumplan el ahorro informado / y nos califiquen con 4 o 5 en confianza.'],
 'Entrada con producto nuevo, crecimiento por profundidad': [
  'Entramos con un producto nuevo, porque en Chile no existe hibridación aditiva para autos livianos. Después crecemos con <u>más autos sobre cada modelo ya calibrado</u>, y desde el tercer año, con la red.',
  '[Clic: mapa] En el mapa quedamos solos: autos sin límite de antigüedad, con una inversión de entre un cuarto y un tercio de un híbrido nuevo.'],
@@ -105,8 +105,8 @@ G = {
 'La formación propia ya tiene su plataforma: Lumine Habilita': [
  'Esa herramienta ya existe: <u>Lumine Habilita</u>. Selecciona con una prueba, una jornada técnica y una entrevista; [Clic: forma] el técnico avanza solo cuando demuestra lo anterior; [Clic: valida] la seguridad la valida un evaluador externo, [Clic: escala] y la red pagaría una suscripción por técnico. / La demo está en el código.'],
 'Primero probar, luego normar y recién después abrir': [
- 'El orden de ejecución es uno solo: <u>probar, normar y recién después abrir</u>. En 2027, el proyecto experimental prueba el kit en tres autos, sin cobrar. Suponemos la norma en enero de 2028.',
- '[Clic: preapertura y apertura] Con ella parte una preapertura de seis meses, y el taller abre en julio con un dúo. [Clic: red] Desde el tercer año, la red suma 3, 8 y 16 talleres.'],
+ 'El orden es uno solo: <u>probar, normar y recién después abrir</u>. En 2027, el proyecto experimental prueba el kit en tres autos, sin cobrar; suponemos la norma en enero de 2028.',
+ '[Clic: preapertura y apertura] Con ella parte la preapertura, y el taller abre en julio con un dúo. [Clic: red y presupuesto] Desde el tercer año, la red suma 3, 8 y 16 talleres. El primer año cuesta unos 161 millones en personas y 66 en operación. [PAUSA 1.5s] Sabemos qué vender y qué cuesta ejecutarlo; falta saber si conviene invertir.'],
 'Abrir el taller exige $402,1 millones en el año 0': [
  '¿Cuánto cuesta abrir? <u>Más de 400 millones</u> en el año cero. Algo más de un quinto son equipos, con el dinamómetro que alimenta la biblioteca; casi otro quinto, la puesta en marcha; / y más de la mitad, capital de trabajo.'],
 'La caja toca fondo en el décimo mes de operación': [
@@ -135,16 +135,16 @@ G = {
  '[Clic: pesimista] En el pesimista, el VAN cae a −$522,7 millones. [Clic: optimista] En el optimista, sube a $470,5 millones.'],
 'El costo del kit pesa más que la conversión del primer año': [
  '¿Qué variable pesa más? <u>El costo del kit</u>. La conversión mueve el VAN en unos 38 millones; el kit, en más de 600.',
- '[Clic: punto cero] Con un alza de 2,3% en el kit, el VAN queda en cero. [Clic: dólar] Y cada 10 pesos de alza del dólar suman $25.229 al kit: / bastarían unos 30 pesos más para llegar a ese umbral.'],
+ '[Clic: punto cero] Con un alza de 2,3% en el kit, el VAN queda en cero; y si las cruzamos, con el kit 5% más caro ninguna conversión lo salva. [Clic: dólar] Y cada 10 pesos de alza del dólar suman $25.229 al kit: / bastarían unos 30 pesos más para llegar a ese umbral.'],
 'Si el kit cotiza sobre $3,31 M, no se invierte': [
  'Justamente por eso fijamos una regla: <u>si el kit cotiza sobre $3,31 millones, no se invierte</u>.',
  '[Clic: mitigación] El suministro se licita con precio fijo por doce meses, y cada embarque se cubre con un forward de dólares. [Clic: otro riesgo] Y un riesgo más, a la vista: sin las recuperaciones del quinto año, el VAN puro sería levemente negativo.'],
 
 # ------------------------------------------------------------------ conclusión y cierre
 'Invertir por etapas: probar, normar y recién vender': [
- '<b>Lukas:</b> [Clic: entorno] En síntesis. La necesidad es real y ninguna oferta la cubre. El entorno es favorable moderado, y el obstáculo es el plazo de la norma, no la legalidad del servicio.',
- '<b>Torres:</b> [Clic: mercado y plan] El cliente existe y se mide por su kilometraje: casi siete de cada diez conductores laborales lo instalarían. La operación cabe en un taller, y Habilita resuelve la falta de técnicos.',
- '<b>Diego:</b> [Clic: números y etapas] Los números cierran, con poco margen, y el mayor riesgo es el kit. [PAUSA 1.5s] Por eso recomendamos <u>invertir por etapas</u>: probar en 2027 y abrir solo con la norma publicada, el ahorro medido y el kit bajo el umbral.'],
+ '<b>Lukas:</b> [Clic: entorno] En síntesis: la necesidad es real y ninguna oferta la cubre. El entorno es favorable moderado; el factor crítico es el plazo de la norma.',
+ '<b>Torres:</b> [Clic: mercado y plan] El cliente existe y se mide por su kilometraje. La operación cabe en un taller, y Habilita resuelve la falta de técnicos.',
+ '<b>Diego:</b> [Clic: números y etapas] Con financiamiento mixto, los números cierran, con poco margen. El mayor riesgo es el kit, y lo acotan el precio fijo y el forward. [PAUSA 1.5s] Por eso recomendamos <u>invertir por etapas</u>: probar en 2027 y abrir solo con la norma, el ahorro medido y el kit bajo el umbral.'],
 'Cierre: Lumine Motors, tu mismo auto, ahora híbrido': [
  '<b>Diego:</b> Lumine Motors.', '<b>Torres:</b> [Clic] Tu mismo auto,', '<b>Lukas:</b> [Clic] ahora híbrido. [PAUSA 1.5s] Muchas gracias.'],
 }
