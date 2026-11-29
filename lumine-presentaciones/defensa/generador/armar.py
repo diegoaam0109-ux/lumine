@@ -551,12 +551,12 @@ fb = ''.join(f'<div class="tarjeta{" ac" if i == 1 else ""}"><h3>{i + 1} · {a}<
 lam('blanco', cab('04 · El plan', 'Operaciones', 'Un auto por jornada de dúo,', 'con cuatro controles') + f'''
 {foto('duo-taller-claro', 'position:absolute;right:96px;top:596px;width:660px;height:354px;z-index:1')}
 <div class="zona"><div class="tarjetas" style="grid-template-columns:repeat(4,1fr)">{fb}</div>
- <div style="position:absolute;left:0;bottom:0;width:1000px">{kpis([('8,4 h', 'por auto: una jornada de dúo', 1), ('15 autos', 'al mes por dúo; uso de 70% a 73%', 1), ('Kits', 'su llegada es el cuello de botella', 2)]).replace('<dl class="kpis">', '<dl class="kpis" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px">')}</div>
+ <div style="position:absolute;left:0;bottom:0;width:1000px">{kpis([('8,4 h', 'por auto: una jornada de dúo', 1), ('15 autos', 'al mes por dúo; uso de 70% a 73%', 1), ('Dúos y kits', 'ponen el límite diario', 2)]).replace('<dl class="kpis">', '<dl class="kpis" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px">')}</div>
 </div>''' +
     fuente('Fuente: Elaboración propia. Tiempos: estimación del equipo.'),
     'Diego', 20,
     ['Seguimos un auto desde la cotización hasta la posventa. El verificador confirma que el modelo está calibrado y el estimador entrega su ahorro. En el taller, un dúo interviene el auto en una jornada, con cuatro controles que detienen el avance: que el auto sea apto, la masa y el reparto entre ejes, la aislación de alta tensión y el frenado en el dinamómetro. El Responsable Técnico firma el certificado.',
-     '[Clic] Son 8,4 horas por auto; un dúo instala 15 autos al mes y usaríamos entre 70% y 73% de la capacidad. El cuello de botella es la llegada de los kits.'],
+     '[Clic] Son 8,4 horas por auto; un dúo instala 15 autos al mes y usaríamos entre 70% y 73% de la capacidad. En la operación diaria, el límite lo ponen las horas de los dúos y la llegada de los kits.'],
     'Un auto por jornada de dúo, con cuatro controles')
 
 lam('blanco', cab('04 · El plan', 'Recursos humanos · Organigrama y dotación', 'Estructura simple,', 'con técnicos formados en casa') + f'''
@@ -815,7 +815,7 @@ lam('negro', cab('06 · La decisión', 'Mitigación del riesgo del kit', 'Si el 
  <div class="tarjeta ac" data-f="1"><h3>Contrato marco</h3><p style="color:var(--tinta)">Licitación entre proveedores y precio fijo por doce meses</p></div>
  <div class="tarjeta ac" data-f="1"><h3>Cobertura cambiaria</h3><p style="color:var(--tinta)">Forward de dólares por embarque, con la garantía COBEX de Corfo</p></div>
  <div class="tarjeta ac" data-f="1"><h3>Precio</h3><p style="color:var(--tinta)">Palanca adicional, dentro de la disposición a pagar medida</p></div></div>
- <p class="nota" data-f="2" style="position:absolute;left:0;right:0;bottom:0">Y otro riesgo, a la vista: sin las recuperaciones del año 5, el VAN puro es −$14,4 millones.</p></div>''' +
+ <p class="nota" data-f="2" style="position:absolute;left:0;right:0;bottom:0">Y otro riesgo, a la vista: sin las recuperaciones del año 5, el VAN puro sería −$14,4 millones.</p></div>''' +
     fuente('Fuente: Elaboración propia con base en ChileAtiende (2026). Garantía Corfo: programa de Cobertura al Fomento del Comercio Exterior (COBEX).'),
     'Lukas', 25,
     ['Por eso fijamos una regla: la inversión comercial se compromete solo con una cotización formal del kit ponderado bajo $3,31 millones.',
@@ -827,7 +827,7 @@ lam('negro', cab('06 · La decisión', 'Conclusión integrada', 'Invertir por et
 <div class="zona"><div class="conc" style="height:330px">
  <div class="col" data-f="1"><h3>Entorno</h3><p class="cifra">+1,85</p><p>Necesidad real, sin oferta que la cubra. El obstáculo es el plazo de la norma.</p></div>
  <div class="col" data-f="2"><h3>Mercado y plan</h3><p class="cifra">69,4<span class="pc">%</span></p><p>de intención en el uso laboral. 2.850 instalaciones, con Lumine Habilita.</p></div>
- <div class="col" data-f="3"><h3>Números y riesgo</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN con financiamiento mixto. El riesgo es el kit: regla de $3,31 M.</p></div></div>
+ <div class="col" data-f="3"><h3>Números y riesgo</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN del proyecto; con financiamiento mixto, TIR de 18,41% para el socio. El riesgo es el kit: regla de $3,31 M.</p></div></div>
  <div class="etapas-f" data-f="3"><div class="l"></div>
   <div class="p" style="left:0"><i></i><b>2027</b><span>Proyecto experimental, 3 autos</span></div>
   <div class="p" style="left:600px"><i></i><b>Enero 2028</b><span>Norma <span class="marca" style="font-size:24px">supuesto</span></span></div>
@@ -836,7 +836,7 @@ lam('negro', cab('06 · La decisión', 'Conclusión integrada', 'Invertir por et
     'Lukas · Torres · Diego', 90,
     ['<b>[Clic] Lukas:</b> En conclusión. La necesidad es real y ninguna oferta actual la cubre. El entorno es favorable moderado, +1,85, y el obstáculo legal es el plazo de la norma, no la legalidad del servicio. Competimos por diferenciación enfocada, con la biblioteca de calibraciones y el método Lumine como ventajas sostenibles.',
      '<b>[Clic] Torres:</b> El cliente existe y se mide por su kilometraje: el uso laboral mostró 69,4% de intención. La operación cabe en un taller, con 2.850 instalaciones en cinco años, y Lumine Habilita resuelve la falta de técnicos.',
-     '<b>[Clic] Diego:</b> Los números cierran, con poco margen: un VAN de $140,2 millones, con financiamiento mixto. El mayor riesgo es el kit, que pesa 76,8% del ingreso; lo mitigamos con un contrato a precio fijo, cobertura cambiaria y la regla de $3,31 millones. Por eso recomendamos avanzar por etapas: el proyecto experimental en 2027 con tres autos, la norma que suponemos para enero de 2028 y la apertura en julio, solo con la norma publicada, el ahorro medido y el kit bajo el umbral.'],
+     '<b>[Clic] Diego:</b> Los números cierran, con poco margen: un VAN de $140,2 millones del proyecto y, con financiamiento mixto, una TIR de 18,41% para el socio. El mayor riesgo es el kit, que pesa 76,8% del ingreso; lo mitigamos con un contrato a precio fijo, cobertura cambiaria y la regla de $3,31 millones. Por eso recomendamos avanzar por etapas: el proyecto experimental en 2027 con tres autos, la norma que suponemos para enero de 2028 y la apertura en julio, solo con la norma publicada, el ahorro medido y el kit bajo el umbral.'],
     'Invertir por etapas: probar, normar y recién vender', turnos={'Lukas': 25, 'Torres': 25, 'Diego': 40})
 
 lam('negro', '''<img class="foto" src="img/segmento-oscuro.jpg" alt=""><div class="velo"></div><div class="brillo"></div>

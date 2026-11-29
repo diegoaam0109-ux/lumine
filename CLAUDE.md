@@ -160,7 +160,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:24 en total, Diego 6:41, Torres 6:22 y Lukas 6:21. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:30 en total, Diego 6:47, Torres 6:22 y Lukas 6:21. Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
@@ -185,6 +185,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   conductor, decide y paga el dueño aunque no maneje (11,4% de los conductores de aplicación arrienda; Fielbaum y Tirachini, 2021).
   Sin datos de la encuesta antes de presentarla: el «114 de 196» pasó a la lámina 19 como el hallazgo de la regresión (el uso
   laboral deja de ser significativo al controlar por kilometraje; razón de probabilidades 2,59; anexo A26).
+- Revisión técnica (29-11, cotejada con el informe): $140,2 M es el VAN del proyecto (puro); con financiamiento mixto se dice la
+  TIR de 18,41% del socio (VAN de $144,6 M). La mitigación del kit se nombra completa: precio fijo, forward y la regla de $3,31 M.
+  «El VAN puro sería −$14,4 M»; «según nuestra estimación» antes de las 24 de 39 competencias; en la operación diaria el límite
+  lo ponen las horas de los dúos y la llegada de los kits (no solo los kits); las ventas las limita la captación.
 - Navegación (29-11, pedido del equipo para ensayar de pie): clic izquierdo avanza y clic derecho retrocede (paso o lámina), en el
   motor común, así que vale también para la Fase 3, la Fase 4 e IA aplicada.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
