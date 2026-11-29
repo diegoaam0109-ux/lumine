@@ -704,6 +704,16 @@ lam('blanco', cab('05 · Los números', 'Ku: tasa exigida al proyecto sin deuda'
      '[Clic] Con una tasa libre de riesgo de 2,63%, un premio de mercado de 4,23% y 1,10% de riesgo país, Ku llega a 8,13%. [Clic] Dicho simple: si vendemos una pieza y un servicio, nuestro riesgo es la mezcla de ambos.'],
     'Ku de 8,13%: dos industrias, según su peso')
 
+lam('negro', cab('05 · Los números', 'Indicadores', 'Crea valor: TIR de 16,13%', 'contra un Ku de 8,13%') + f'''
+<div class="zona" style="top:400px"><svg class="svg" viewBox="0 0 1000 560" width="900" height="504" style="position:absolute;left:0;top:0">{gauge(500, 520, 440, 20, 8.13, 16.13, "KU 8,13%")}</svg>
+ <div class="lect" style="position:absolute;left:0;width:900px;top:300px"><b>{cuenta(16.13, 2, esp=.5, dur=1.5)}</b><em>%</em><i>TIR del proyecto puro</i></div>
+ <div style="position:absolute;right:0;width:600px;top:0">{kpis([('$140,2 <small>M</small>', 'VAN del proyecto puro', 1), ('Año 2', 'sobre el equilibrio: 505 frente a 435', 2)])}</div></div>''' +
+    fuente(F_INF),
+    'Lukas', 35,
+    ['El proyecto puro crea valor: su TIR es de 16,13%, frente a un Ku de 8,13%. [Clic] Su VAN es de $140,2 millones.',
+     '[Clic] Y desde el segundo año opera sobre el equilibrio: 505 instalaciones frente a las 435 necesarias.'],
+    'Crea valor: TIR de 16,13% contra un Ku de 8,13%')
+
 lam('negro', cab('05 · Los números', 'Cómo se financia', 'Como sus comparables:', '70% socios y 30% crédito') + '''
 <div class="zona"><p class="leyenda" style="margin:0 0 26px;max-width:none"><span class="rot" style="margin-right:16px">Industrias comparables</span>deuda equivalente a 42,37% del patrimonio.</p>
  <div data-f="1" style="display:flex;height:220px;gap:6px"><div style="flex:70.24;background:var(--celeste);padding:24px 28px;color:#031015"><b style="font:700 72px/1 ArchivoC">$279,5 M</b><p style="font:500 26px ArchivoSC;letter-spacing:.1em;text-transform:uppercase;margin-top:10px">Socios · 70,24%</p></div>
@@ -718,22 +728,13 @@ lam('negro', cab('05 · Los números', 'Cómo se financia', 'Como sus comparable
 fi_ = columnas([-279.5, -111.2, 129.7, 121.9, 78.5, 389.8], ['Año 0', 'Año 1', 'Año 2', 'Año 3', 'Año 4', 'Año 5'], w=1150, h=480, vmin=-450, vmax=450)
 lam('negro', cab('05 · Los números', 'Flujo del inversionista', 'Con el crédito, el socio', 'aporta menos y gana más') + f'''
 <div class="zona"><div class="g2" style="grid-template-columns:1150px 1fr;gap:56px"><div>{fi_}</div>
- <div data-f="1">{kpis([('8,22%', 'Ke: lo que exige el socio, con el riesgo del crédito'), ('7,86%', 'Kd: lo que cuesta la deuda, menos de lo que rinde el proyecto')])}</div></div></div>''' +
+ <div>{kpis([('8,22%', 'Ke: lo que exige el socio, con el riesgo del crédito', 1), ('18,41%', 'TIR del socio, con un VAN de $144,6 M', 2)])}</div></div></div>''' +
     fuente(F_INF),
     'Lukas', 20,
     ['Con el crédito, el socio aporta $279,5 millones en vez de $402,1. Su flujo es negativo el primer año, porque además paga la primera cuota, y positivo desde el segundo.',
-     '[Clic] Lo que exige el socio, Ke, sube apenas a 8,22%, porque el banco cobra como si asumiera casi todo el riesgo del crédito. Y como la deuda cuesta 7,86%, menos de lo que rinde el proyecto, la rentabilidad del socio sube.'],
+     '[Clic] Lo que exige el socio, Ke, sube apenas a 8,22%, porque el banco cobra como si asumiera casi todo el riesgo del crédito. [Clic] Y como la deuda cuesta 7,86%, menos de lo que rinde el proyecto, la TIR del socio sube a 18,41%, con un VAN de $144,6 millones.'],
     'Con el crédito, el socio aporta menos y gana más')
 
-lam('negro', cab('05 · Los números', 'Indicadores', 'Crea valor: TIR de 16,13%', 'contra un Ku de 8,13%') + f'''
-<div class="zona" style="top:400px"><svg class="svg" viewBox="0 0 1000 560" width="900" height="504" style="position:absolute;left:0;top:0">{gauge(500, 520, 440, 20, 8.13, 16.13, "KU 8,13%")}</svg>
- <div class="lect" style="position:absolute;left:0;width:900px;top:300px"><b>{cuenta(16.13, 2, esp=.5, dur=1.5)}</b><em>%</em><i>TIR del proyecto puro</i></div>
- <div style="position:absolute;right:0;width:600px;top:0">{kpis([('$140,2 <small>M</small>', 'VAN del proyecto puro', 1), ('18,41%', 'TIR de los socios; VAN de $144,6 M', 2), ('Año 2', 'sobre el equilibrio: 505 frente a 435', 2)])}</div></div>''' +
-    fuente(F_INF),
-    'Lukas', 35,
-    ['Los dos flujos cumplen los criterios. El proyecto puro tiene una TIR de 16,13%, frente a un Ku de 8,13%. [Clic] Su VAN es de $140,2 millones.',
-     '[Clic] Para el socio, la TIR es 18,41% y el VAN, $144,6 millones. Y desde el segundo año operamos sobre el equilibrio: 505 instalaciones frente a las 435 necesarias.'],
-    'Crea valor: TIR de 16,13% contra un Ku de 8,13%')
 
 def escenarios():
     k = .9; c0 = 560 + 522.7 * k + 40
@@ -827,7 +828,7 @@ lam('negro', cab('06 · La decisión', 'Conclusión integrada', 'Invertir por et
 <div class="zona"><div class="conc" style="height:330px">
  <div class="col" data-f="1"><h3>Entorno</h3><p class="cifra">+1,85</p><p>Necesidad real, sin oferta que la cubra. El obstáculo es el plazo de la norma.</p></div>
  <div class="col" data-f="2"><h3>Mercado y plan</h3><p class="cifra">69,4<span class="pc">%</span></p><p>de intención en el uso laboral. 2.850 instalaciones, con Lumine Habilita.</p></div>
- <div class="col" data-f="3"><h3>Números y riesgo</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN del proyecto; con financiamiento mixto, TIR de 18,41% para el socio. El riesgo es el kit: regla de $3,31 M.</p></div></div>
+ <div class="col" data-f="3"><h3>Números y riesgo</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN del proyecto, con TIR de 16,13%. Con financiamiento mixto, el socio obtiene $144,6 M y 18,41%. El riesgo es el kit: regla de $3,31 M.</p></div></div>
  <div class="etapas-f" data-f="3"><div class="l"></div>
   <div class="p" style="left:0"><i></i><b>2027</b><span>Proyecto experimental, 3 autos</span></div>
   <div class="p" style="left:600px"><i></i><b>Enero 2028</b><span>Norma <span class="marca" style="font-size:24px">supuesto</span></span></div>
@@ -836,7 +837,7 @@ lam('negro', cab('06 · La decisión', 'Conclusión integrada', 'Invertir por et
     'Lukas · Torres · Diego', 90,
     ['<b>[Clic] Lukas:</b> En conclusión. La necesidad es real y ninguna oferta actual la cubre. El entorno es favorable moderado, +1,85, y el obstáculo legal es el plazo de la norma, no la legalidad del servicio. Competimos por diferenciación enfocada, con la biblioteca de calibraciones y el método Lumine como ventajas sostenibles.',
      '<b>[Clic] Torres:</b> El cliente existe y se mide por su kilometraje: el uso laboral mostró 69,4% de intención. La operación cabe en un taller, con 2.850 instalaciones en cinco años, y Lumine Habilita resuelve la falta de técnicos.',
-     '<b>[Clic] Diego:</b> Los números cierran, con poco margen: un VAN de $140,2 millones del proyecto y, con financiamiento mixto, una TIR de 18,41% para el socio. El mayor riesgo es el kit, que pesa 76,8% del ingreso; lo mitigamos con un contrato a precio fijo, cobertura cambiaria y la regla de $3,31 millones. Por eso recomendamos avanzar por etapas: el proyecto experimental en 2027 con tres autos, la norma que suponemos para enero de 2028 y la apertura en julio, solo con la norma publicada, el ahorro medido y el kit bajo el umbral.'],
+     '<b>[Clic] Diego:</b> Los números cierran, con poco margen: un VAN de $140,2 millones y una TIR de 16,13% para el proyecto; con financiamiento mixto, el socio obtiene $144,6 millones y 18,41%. El mayor riesgo es el kit, que pesa 76,8% del ingreso; lo mitigamos con un contrato a precio fijo, cobertura cambiaria y la regla de $3,31 millones. Por eso recomendamos avanzar por etapas: el proyecto experimental en 2027 con tres autos, la norma que suponemos para enero de 2028 y la apertura en julio, solo con la norma publicada, el ahorro medido y el kit bajo el umbral.'],
     'Invertir por etapas: probar, normar y recién vender', turnos={'Lukas': 25, 'Torres': 25, 'Diego': 40})
 
 lam('negro', '''<img class="foto" src="img/segmento-oscuro.jpg" alt=""><div class="velo"></div><div class="brillo"></div>

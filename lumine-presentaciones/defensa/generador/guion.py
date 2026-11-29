@@ -122,14 +122,14 @@ G = {
  '¿Contra qué tasa lo medimos? No hay una industria igual a la nuestra, así que combinamos dos según su peso: autopartes, porque el kit es una pieza, y servicio automotriz, porque lo instalamos.',
  '[Clic: CAPM] Con el CAPM, la tasa exigida sin deuda llega a <u>8,13%</u>. [Clic: idea] Dicho simple: si vendemos una pieza y un servicio, nuestro riesgo es la mezcla de ambos.'],
 'Como sus comparables: 70% socios y 30% crédito': [
- '¿Cómo se financia? Como sus comparables: <u>70% socios y 30% crédito</u>.',
+ 'Como lo hacen sus comparables: <u>70% socios y 30% crédito</u>.',
  '[Clic: montos] Los socios ponen casi 280 millones y el banco, unos 123. [Clic: condiciones] El crédito es a cinco años, con un costo real de 7,86%, y una empresa sin historia accedería a él con garantías estatales.'],
 'Con el crédito, el socio aporta menos y gana más': [
  'Con el crédito, <u>el socio aporta menos y gana más</u>: su flujo es negativo el primer año y positivo desde el segundo.',
- '[Clic: tasas] Lo que exige sube apenas a 8,22%, / y como la deuda cuesta menos de lo que rinde el proyecto, su rentabilidad sube.'],
+ '[Clic: exigencia] Lo que exige sube apenas a 8,22%, / [Clic: resultado] y como la deuda cuesta menos de lo que rinde el proyecto, su TIR sube a <u>18,41%</u>, con un VAN de casi 145 millones.'],
 'Crea valor: TIR de 16,13% contra un Ku de 8,13%': [
- 'El resultado: el proyecto <u>crea valor</u>. Su TIR es casi el doble de lo que exige. [Clic: VAN] Su VAN supera los 140 millones.',
- '[Clic: socio y equilibrio] Para el socio, la TIR sube a 18,41%, / y desde el segundo año operamos sobre el punto de equilibrio.'],
+ 'El resultado del proyecto puro: <u>crea valor</u>. Su TIR es casi el doble de lo que exige. [Clic: VAN] Su VAN supera los 140 millones.',
+ '[Clic: equilibrio] Y desde el segundo año opera sobre el punto de equilibrio. / Ahora, ¿cómo lo financiamos?'],
 'Según la demanda, el VAN va de −$522,7 a +$470,5 millones': [
  'Pero ese resultado depende de lo que la investigación no pudo medir: <u>el costo por cotización y la conversión</u>. En el central, el socio recupera su aporte en menos de cinco años.',
  '[Clic: pesimista] En el pesimista, el VAN cae a −$522,7 millones. [Clic: optimista] En el optimista, sube a $470,5 millones.'],
@@ -158,7 +158,7 @@ QUIEN = {'Portada: Tu mismo auto, ahora híbrido': 'Diego', 'La bencina subió $
 RECORTE = [
  ('De lo que escuchamos salieron seis hipótesis medibles', 'las hipótesis se nombran al dar los resultados'),
  ('Consume caja el primer año y la genera desde el segundo', 'el resultado se dice en la lámina de la TIR'),
- ('Con el crédito, el socio aporta menos y gana más', 'la TIR del socio va en la lámina de la TIR'),
+ ('Con el crédito, el socio aporta menos y gana más', 'la TIR del socio, 18,41%, se dice al cerrar la lámina del financiamiento'),
  ('La biblioteca de calibraciones une los nueve bloques del modelo', 'la ventaja sostenible se nombra en la conclusión'),
  ('Industria de atractivo medio: los sustitutos son la fuerza principal', 'los sustitutos aparecen en la lámina de competidores'),
  ('Entrada con producto nuevo, crecimiento por profundidad', 'el crecimiento por profundidad se dice en el mix'),
