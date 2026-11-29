@@ -25,7 +25,7 @@ deck_js = open(os.path.join(DEF, 'deck-data.js'), encoding='utf-8').read()
 datos = json.loads(deck_js[deck_js.index('{'):deck_js.rindex('}') + 1])
 deck = plano(' '.join(s.get('notes', '') for s in datos['slides']) + ' ' + ' '.join(q['pregunta'] + ' ' + q['respuesta'] for q in datos.get('preguntas', [])))
 # Las aproximaciones del guion («unos 74 mil», «casi 77») no están tal cual en el informe: se listan aparte para revisarlas a mano.
-APROX = re.compile(r'(?:unos|unas|casi|cerca de|más de|menos de|alrededor de|supera los|poco más de)\s+\$?\d[\d.,]*(?:\s+(?:mil|millones))?')
+APROX = re.compile(r'(?:unos|unas|casi|cerca de|más de|menos de|alrededor de|supera los|poco más de|ronda los|entre unos)\s+\$?\d[\d.,]*(?:\s+(?:mil|millones))?')
 aprox = sorted(set(APROX.findall(deck)))
 deck = APROX.sub(' ', deck)
 fuentes = {'láminas': lam, 'guion': deck}

@@ -157,7 +157,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 18:39 en total, Diego 6:23, Torres 6:10 y Lukas 6:06. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:04 en total, Diego 6:19, Torres 6:38 y Lukas 6:07. Pasada con `revisar-tics-ia`.
+  Gasto en bencina como rango (Diego, 29-11): la apertura habla de kilómetros y del alza, no del total mensual; la lámina 4
+  («Cuanto más se maneja, más pesa cada alza») muestra el gasto según km diarios (Tabla A8.1) con la parte que sumó el alza, y el
+  ahorro de la lámina 6 va como rango (120 a 213 km). La tabla completa está en el anexo A42.
   El guion (`guion.html` y su PDF) es para ensayar, no para lucir (Diego, 29-11): una columna en blanco y negro, letra grande, un
   bloque por lámina con quién habla, «▶ CLIC» y «(pausa)» a la vista, sin subrayados ni colores; al final, qué saltar si piden
   acortar, las preguntas difíciles y qué anexo abrir para cada pregunta tipo.
