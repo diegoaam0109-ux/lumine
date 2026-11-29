@@ -185,6 +185,8 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   conductor, decide y paga el dueño aunque no maneje (11,4% de los conductores de aplicación arrienda; Fielbaum y Tirachini, 2021).
   Sin datos de la encuesta antes de presentarla: el «114 de 196» pasó a la lámina 19 como el hallazgo de la regresión (el uso
   laboral deja de ser significativo al controlar por kilometraje; razón de probabilidades 2,59; anexo A26).
+- Navegación (29-11, pedido del equipo para ensayar de pie): clic izquierdo avanza y clic derecho retrocede (paso o lámina), en el
+  motor común, así que vale también para la Fase 3, la Fase 4 e IA aplicada.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 
