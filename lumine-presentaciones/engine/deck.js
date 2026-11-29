@@ -101,7 +101,7 @@
   document.body.innerHTML = `<div id="stage"><div id="frame" tabindex="-1" aria-label="Presentación"></div></div>
     <button id="fs" title="Pantalla completa (F)">⛶ Pantalla completa · F</button><div id="fs-status" role="alert" hidden></div><div id="black"></div>
     <div id="bar"><i></i></div><div id="hud" aria-live="polite"></div><div id="jump"></div><div id="reloj" hidden></div>
-    <div id="help" role="note"><b>→ / Espacio / AvPág</b> siguiente · saltar apertura<br><b>← / RePág</b> anterior<br>
+    <div id="help" role="note"><b>→ / Espacio / AvPág / clic</b> siguiente · saltar apertura<br><b>← / RePág / clic derecho</b> anterior<br>
     <b>O</b> vista del orador (guion y reloj)<br><b>F</b> pantalla completa<br><b>N</b> pantalla negra<br>
     <b>Número + Enter</b> ir a esa lámina (0: apertura)<br><b>Inicio / Fin</b> apertura / cierre<br>
     <b>Z</b> lupa: clic para ampliar o mover el foco; Z / Esc para salir<br>
@@ -292,6 +292,14 @@
     else if (e.target.matches('img.slide, .embedded-slide')) {
       const r = frame.getBoundingClientRect(); step(e.clientX - r.left > r.width * 0.3 ? 1 : -1);
     }
+  }, true);
+
+  /* Clic derecho: lámina o paso anterior (para ensayar de pie sin teclado). Con lupa o láser, sale del modo. */
+  frame.addEventListener('contextmenu', e => {
+    if (cur < 0 || e.target.closest('a, video, button')) return;
+    e.preventDefault(); finishTransition();
+    if (zoom || laser) { setZoom(false); setLaser(false); return; }
+    step(-1);
   }, true);
 
   /* Láser: canvas local, sin interceptar enlaces ni eventos del marco. */
