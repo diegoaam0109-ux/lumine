@@ -337,7 +337,7 @@ lam('blanco', cab('03 · La evidencia', 'Supuestos abiertos', 'Cinco preguntas a
 <div class="zona"><div class="preguntas">
  <div><b>1</b><p>¿Quién hibridaría primero?</p></div><div><b>2</b><p>¿Qué pesa más: precio o confianza?</p></div>
  <div><b>3</b><p>¿Qué respaldos necesita para confiar?</p></div><div><b>4</b><p>¿Cuánto pagaría?</p></div><div><b>5</b><p>¿Cómo lo financiaría?</p></div></div>
- <div class="estado-p"><div><span class="rot" style="color:var(--mu)">Ya respaldado</span>La necesidad y el entorno, con fuentes secundarias</div>
+ <div class="estado-p"><div><span class="rot" style="color:var(--mu)">Ya concluimos</span>El problema existe · nadie atiende al auto con años · la biblioteca sostiene el modelo</div>
   <div class="ac"><span class="rot">Todavía supuesto</span>Que el segmento pagaría, cuánto y cómo</div></div>
 </div>''' + fuente('Fuente: Elaboración propia.'),
     'Torres', 20,
@@ -605,8 +605,9 @@ def gantt():
                f'<text x="{X(18) + 12:.0f}" y="506" class="et" style="fill:var(--ac)">Se abre solo con la norma publicada</text></g></svg>')
     return ''.join(out)
 lam('blanco', cab('04 · El plan', 'Implementación · Carta Gantt', 'Primero probar, luego normar', 'y recién después abrir') +
-    f'<div class="zona" style="top:384px;bottom:120px">{gantt()}</div>' +
-    fuente('Fuente: Elaboración propia con base en el Decreto Supremo N° 67 de 2020, Ministerio de Transportes y Telecomunicaciones. Fecha de la norma: supuesto del equipo.'),
+    f'<div class="zona" style="top:384px;bottom:120px">{gantt()}<p class="leyenda" data-f="2" style="position:absolute;left:0;right:0;bottom:6px;max-width:none;font-size:28px">'
+    f'<span class="rot" style="margin-right:14px">Presupuesto</span>Preapertura $218,6 M · Año 1: personas $160,6 M y gasto de operación del taller $66,1 M</p></div>' +
+    fuente('Fuente: Elaboración propia con base en el Decreto Supremo N° 67 de 2020. Fecha de la norma: supuesto del equipo.'),
     'Lukas', 35,
     ['La implementación sigue una secuencia: probar, normar y recién después abrir. En 2027, el proyecto experimental bajo el Decreto 67 prueba el kit en tres autos, sin cobrar, y postularía a un fondo público de investigación y desarrollo, el Startup CTCI de la ANID. Suponemos la norma en enero de 2028.',
      '[Clic] Con ella parte una preapertura de seis meses que desembolsa $218,6 millones, y el taller abriría en julio de 2028 con un dúo, hasta llegar a cuatro en el décimo mes. El primer año, las personas cuestan $160,6 millones y el local, $66,1. [Clic] Desde el tercer año, la Red Lumine suma 3, 8 y 16 talleres.'],

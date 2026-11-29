@@ -157,7 +157,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:16 en total, Diego 6:31, Torres 6:38 y Lukas 6:07. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:20 en total, Diego 6:39, Torres 6:20 y Lukas 6:21. Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
@@ -173,6 +173,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   estratégico, puesta en marcha, flujo operacional (dividido en dos mitades), Ansoff, posicionamiento y Canvas, en
   `defensa/img/anexos/`, como anexos A43 a A51 a pantalla completa. El organigrama también va en la lámina 28 de recursos
   humanos, porque la guía del profesor lo pide en esa lámina.
+- Control contra la guía (29-11): la lámina 13 dice las tres conclusiones de las Fases 1 y 2 («ya concluimos») antes de las
+  preguntas abiertas; la Carta Gantt (30) muestra el presupuesto de operación y personas y cierra con el puente a la Fase 4; el
+  guion de la meta nombra el segmento; la sensibilidad cruza las dos variables al hablar (con el kit 5% más caro, ninguna
+  conversión salva el VAN); la conclusión sigue el modelo de Brito del 19-11 (entorno, factor crítico, financiamiento mixto,
+  riesgo del kit y su mitigación).
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 
