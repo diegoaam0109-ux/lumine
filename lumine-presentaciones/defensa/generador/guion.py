@@ -95,10 +95,10 @@ G = {
  '[Clic: ingresos y cotización] Los ingresos suben de unos 1.100 a casi 3.400 millones, con cotizaciones a unos $10.000 cada una. [Clic: presupuesto] Y el marketing cuesta apenas 2,3% de los ingresos.'],
 'Un auto por jornada de dúo, con cuatro controles': [
  'Así se cumple la promesa: un dúo instala el kit en una jornada, con cuatro controles que detienen el avance, y el Responsable Técnico firma el certificado.',
- '[Clic: capacidad] Cada dúo instala 15 autos al mes. [Clic: cuello de botella] <u>El cuello de botella es la llegada de los kits</u>, no el taller.'],
+ '[Clic: capacidad] Cada dúo instala 15 autos al mes. [Clic: límite diario] En la operación diaria, <u>el límite lo ponen las horas de los dúos y la llegada de los kits</u>.'],
 'Estructura simple, con técnicos formados en casa': [
  'Para ejecutarlo, una estructura simple: <u>un solo nivel de jefaturas</u>. El Responsable Técnico dirige el taller y firma cada auto, e Ingeniería de Calibración protege la biblioteca.',
- '[Clic: competencias] El cargo crítico es el técnico, y no existe armado: ninguna formación en Chile entrega 24 de sus 39 competencias. Por eso <u>lo formamos en casa</u>.',
+ '[Clic: competencias] El cargo crítico es el técnico, y no existe armado: según nuestra estimación, ninguna formación en Chile entrega 24 de sus 39 competencias. Por eso <u>lo formamos en casa</u>.',
  '[Clic: dotación] De 13 personas el primer año pasamos a 25 el quinto. [PAUSA 1.5s] Formar así exige una herramienta que el mercado tampoco tiene.'],
 
 # ------------------------------------------------------------------ Lukas: cierre de la Fase 3 y Fase 4
@@ -144,7 +144,7 @@ G = {
 'Invertir por etapas: probar, normar y recién vender': [
  '<b>Lukas:</b> [Clic: entorno] En síntesis: la necesidad es real y ninguna oferta la cubre. El entorno es favorable moderado; el factor crítico es el plazo de la norma.',
  '<b>Torres:</b> [Clic: mercado y plan] El cliente existe y se mide por su kilometraje. La operación cabe en un taller, y Habilita resuelve la falta de técnicos.',
- '<b>Diego:</b> [Clic: números y etapas] Con financiamiento mixto, los números cierran, con poco margen. El mayor riesgo es el kit, y lo acotan el precio fijo y el forward. [PAUSA 1.5s] Por eso recomendamos <u>invertir por etapas</u>: probar en 2027 y abrir solo con la norma, el ahorro medido y el kit bajo el umbral.'],
+ '<b>Diego:</b> [Clic: números y etapas] Con financiamiento mixto, los números cierran, con poco margen. El mayor riesgo es el kit, y lo acotan el precio fijo, el forward y una regla: si el kit cotiza sobre 3,31 millones, no se invierte. [PAUSA 1.5s] Por eso recomendamos <u>invertir por etapas</u>: probar en 2027 y abrir solo con la norma y el ahorro medido.'],
 'Cierre: Lumine Motors, tu mismo auto, ahora híbrido': [
  '<b>Diego:</b> Lumine Motors.', '<b>Torres:</b> [Clic] Tu mismo auto,', '<b>Lukas:</b> [Clic] ahora híbrido. [PAUSA 1.5s] Muchas gracias.'],
 }
