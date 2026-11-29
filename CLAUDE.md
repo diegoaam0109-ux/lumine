@@ -157,7 +157,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:09 en total, Diego 6:24, Torres 6:38 y Lukas 6:07. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:16 en total, Diego 6:31, Torres 6:38 y Lukas 6:07. Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
@@ -169,6 +169,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - Anexos de apoyo (29-11): 25 nuevos (A17 a A41) para el «Cuestionario de preguntas tipo» de Integrador II, en
   `defensa/generador/anexos_extra.py`, solo con tablas del informe; índice por área (Estrategia e investigación, Plan comercial,
   Operación y personas, Números) y `PREGUNTAS_TIPO` dice qué anexo responde cada pregunta.
+- Figuras del informe (29-11, zip del equipo en Full HD): organigrama, operación año a año, kit en vista superior, mapa
+  estratégico, puesta en marcha, flujo operacional (dividido en dos mitades), Ansoff, posicionamiento y Canvas, en
+  `defensa/img/anexos/`, como anexos A43 a A51 a pantalla completa. El organigrama también va en la lámina 28 de recursos
+  humanos, porque la guía del profesor lo pide en esa lámina.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 
