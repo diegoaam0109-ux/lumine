@@ -130,7 +130,7 @@ ruta de 213 km en la parte superior) y el sistema tipográfico de la Fase 4. 41 
 - **Imágenes:** `defensa/img/`, seis renders del socio con el kit correcto (dos motores en las ruedas), reescalados a 2560 px.
 - **Motor:** pasos por clic dentro de una lámina (`steps`), vista previa en estado final para el orador (`preview`),
   tiempo por orador en la vista del orador (`oradores`, con alerta al pasarse), transición configurable (`transition`, 250 ms
-  en la defensa) y la tecla **T** para mostrar un reloj de la exposición. Las Fases 3 y 4 no cambian.
+  en la defensa) y la tecla **T** para mostrar u ocultar un reloj de la exposición (**R** lo reinicia a 00:00). Las Fases 3 y 4 no cambian.
 - **Sitio:** tarjeta en el índice, `defensa/descargas.html` (guion, PDF de respaldo y paquete sin conexión en `defensa/descargas/`) y
   `defensa/guion.html`, que arma el guion desde `deck-data.js`. `armar.py` escribe también `index.html` y `descargas.html` con
   `?v=` para que GitHub Pages no sirva copias viejas. Se publica al fusionar en `main`.

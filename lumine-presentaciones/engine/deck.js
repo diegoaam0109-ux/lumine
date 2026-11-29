@@ -105,7 +105,7 @@
     <b>O</b> vista del orador (guion y reloj)<br><b>F</b> pantalla completa<br><b>N</b> pantalla negra<br>
     <b>Número + Enter</b> ir a esa lámina (0: apertura)<br><b>Inicio / Fin</b> apertura / cierre<br>
     <b>Z</b> lupa: clic para ampliar o mover el foco; Z / Esc para salir<br>
-    <b>L</b> activar / apagar puntero láser<br><b>T</b> mostrar u ocultar el reloj de la exposición<br><b>P</b> buscar anexos; ↑↓ elegir, Enter abrir<br>
+    <b>L</b> activar / apagar puntero láser<br><b>T</b> mostrar u ocultar el reloj de la exposición · <b>R</b> reiniciarlo<br><b>P</b> buscar anexos; ↑↓ elegir, Enter abrir<br>
     <b>Esc</b> salir de lupa o volver desde preguntas a la lámina de origen<br><b>?</b> mostrar u ocultar esta ayuda</div>
     <dialog id="questions" aria-labelledby="questions-title"><div class="questions-head"><div>
       <span class="eyebrow">DEFENSA · ${D.annex.length} ANEXOS</span><h2 id="questions-title">Preguntas y respaldo</h2></div>
@@ -421,6 +421,7 @@
     else if (lower === 'z') { setLaser(false); setZoom(!zoom); }
     else if (lower === 'l') { setZoom(false); setLaser(!laser); }
     else if (lower === 't') toggleReloj();
+    else if (lower === 'r') reiniciarReloj();
     else if (lower === 'p') { e.preventDefault(); openQuestions(); }
     else if (lower === 'f') toggleFs();
     else if (['n', 'b', '.'].includes(lower)) document.body.classList.toggle('blackout');
@@ -428,15 +429,18 @@
     else if (['?', 'h'].includes(lower)) document.body.classList.toggle('show-help');
   });
   let relojT0 = 0, relojInt = 0;
+  const pintaReloj = () => { const r = $('reloj'), t = (Date.now() - relojT0) / 1000; r.textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
   function toggleReloj() {
     const r = $('reloj');
     if (!relojT0) relojT0 = Date.now();
     r.hidden = !r.hidden;
     clearInterval(relojInt);
-    if (!r.hidden) {
-      const pinta = () => { const t = (Date.now() - relojT0) / 1000; r.textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
-      pinta(); relojInt = setInterval(pinta, 500);
-    }
+    if (!r.hidden) { pintaReloj(); relojInt = setInterval(pintaReloj, 500); }
+  }
+  /* R: el reloj vuelve a 00:00 (para empezar un ensayo nuevo sin recargar). Si está oculto, lo muestra. */
+  function reiniciarReloj() {
+    relojT0 = Date.now();
+    if ($('reloj').hidden) toggleReloj(); else pintaReloj();
   }
   let idle, hudTimer;
   document.addEventListener('mousemove', () => {
