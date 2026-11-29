@@ -8,70 +8,166 @@
 @font-face{font-family:'Archivo';font-weight:700;src:url(fuentes/Archivo-Bold.ttf) format('truetype')}
 @font-face{font-family:'ArchivoSC';font-weight:500;src:url(fuentes/ArchivoSemiCondensed-Medium.ttf) format('truetype')}
 @font-face{font-family:'ArchivoC';font-weight:700;src:url(fuentes/ArchivoCondensed-Bold.ttf) format('truetype')}
-:root{--papel:#f5f5f7;--tinta:#1d1d1f;--gris:#5f6368;--linea:#dcdde1;--ac:#0a6f9e}
+@font-face{font-family:'Plex';font-weight:400;src:url(fuentes/IBMPlexMono-Regular.ttf) format('truetype')}
+:root{--papel:#f5f5f7;--blanco:#fff;--tinta:#1d1d1f;--gris:#5f6368;--suave:#8b9598;--linea:#dcdde1;--ac:#0a6f9e;--celeste:#22b8f0;
+  --diego:#0a6f9e;--torres:#1d1d1f;--lukas:#6b7a83;--tres:#22b8f0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--papel) !important;color:var(--tinta)}
-body{font:400 17px/1.55 Archivo,sans-serif;padding:48px 20px 80px}
-main{max-width:860px;margin:0 auto}
-.ceja{font:500 14px ArchivoSC,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ac)}
-h1{font:400 34px/1.15 Michroma,sans-serif;text-transform:uppercase;margin-top:12px}
-h1 em{display:block;font:italic 400 34px/1.2 ArchivoXL,serif;text-transform:none;color:var(--ac)}
-.resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 8px}
-.resumen div{border-top:2px solid var(--tinta);padding-top:8px}
-.resumen b{display:block;font:700 30px ArchivoC,sans-serif}
-.resumen span{font:500 13px ArchivoSC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
-.nota{color:var(--gris);font-size:15px;margin-top:10px}
-section{border-top:1px solid var(--linea);padding:18px 0;break-inside:avoid}
-section header{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-section .n{font:700 22px ArchivoC,sans-serif;color:var(--ac);min-width:34px}
-section h2{font:700 18px/1.3 Archivo,sans-serif;flex:1;min-width:240px}
-section .quien{font:500 13px ArchivoSC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);white-space:nowrap}
-section .txt{margin:8px 0 0 48px}
-section .txt p+p{margin-top:8px}
-.anexos{margin-top:28px}
-.anexos li{list-style:none;border-top:1px solid var(--linea);padding:8px 0}
-.anexos b{color:var(--ac);font:700 16px ArchivoC,sans-serif;margin-right:8px}
-section .txt u{text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:3px}
-section .txt b{color:var(--ac)}
-.bloque{margin-top:34px}
-.bloque h3{font:400 22px/1.2 Michroma,sans-serif;text-transform:uppercase;margin-bottom:10px}
-.bloque li{list-style:none;border-top:1px solid var(--linea);padding:10px 0}
-.bloque li b{font:700 16px ArchivoC,sans-serif;color:var(--ac);margin-right:8px}
-.bloque .q{font-weight:700}
-.bloque .r{margin-top:4px}
-.bloque .meta{font:500 13px ArchivoSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
-@media print{.bloque{break-inside:auto}.bloque li{break-inside:avoid}}
-@media (max-width:600px){.resumen{grid-template-columns:1fr 1fr}section .txt{margin-left:0}}
-@media print{body{padding:0;font-size:12.5px}h1,h1 em{font-size:26px}section{padding:10px 0}.resumen b{font-size:24px}@page{size:A4;margin:16mm 14mm}}
+body{font:400 17px/1.6 Archivo,sans-serif;padding:40px 20px 80px}
+main{max-width:1040px;margin:0 auto}
+
+/* Portada del documento */
+.cubierta{background:var(--blanco);border:1px solid var(--linea);padding:40px 44px 34px}
+.cubierta .ceja{font:500 13px ArchivoSC,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--ac)}
+.cubierta h1{font:400 40px/1.1 Michroma,sans-serif;text-transform:uppercase;margin-top:14px}
+.cubierta h1 em{display:block;font:italic 400 40px/1.15 ArchivoXL,serif;text-transform:none;color:var(--ac)}
+.cubierta .sub{color:var(--gris);margin-top:10px}
+.totales{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:16px;margin-top:30px}
+.totales div{border-top:3px solid var(--tinta);padding-top:10px}
+.totales b{display:block;font:700 40px/1 ArchivoC,sans-serif}
+.totales span{display:block;font:500 13px ArchivoSC,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:6px}
+.totales small{display:block;font:400 13px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:4px}
+.totales .diego{border-color:var(--diego)}.totales .torres{border-color:var(--torres)}.totales .lukas{border-color:var(--lukas)}
+.franja{display:flex;height:16px;margin-top:26px;gap:2px}
+.franja i{display:block;height:100%}
+.turnos-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font:500 12px ArchivoSC,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.turnos-l span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.turnos-l i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.turnos-l b{color:var(--suave);font-weight:400}
+.leyenda{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;padding-top:16px;border-top:1px solid var(--linea);font-size:14px;color:var(--gris)}
+.leyenda>span{display:inline-flex;align-items:center;gap:8px}
+
+/* Marcas del guion */
+.clic{display:inline-block;font:500 12px/1 ArchivoSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);border:1.5px solid var(--celeste);border-radius:999px;padding:4px 9px 3px;margin:0 3px;vertical-align:2px;white-space:nowrap}
+.pausa{display:inline-block;font:500 12px/1 ArchivoSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a5a12;background:#fbe7b8;border-radius:999px;padding:4px 9px 3px;margin:0 3px;vertical-align:2px}
+.barra{display:inline-block;width:2px;height:1em;background:var(--suave);margin:0 6px;vertical-align:-2px}
+.escena{display:block;font:italic 400 15px/1.45 Archivo,sans-serif;color:var(--gris);background:#eef0f3;border-left:3px solid var(--suave);padding:8px 12px;margin-bottom:10px}
+u{text-decoration-color:var(--celeste);text-decoration-thickness:2.5px;text-underline-offset:4px}
+.voz{display:inline-block;font:500 12px/1 ArchivoSC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;border-radius:3px;padding:4px 7px 3px;margin-right:8px;vertical-align:2px}
+.voz.diego{background:var(--diego)}.voz.torres{background:var(--torres)}.voz.lukas{background:var(--lukas)}
+
+/* Turnos y láminas */
+.turno{margin-top:34px}
+.turno-h{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--tinta);padding-bottom:10px;margin-bottom:6px}
+.turno-h .quien{font:400 24px/1 Michroma,sans-serif;text-transform:uppercase}
+.turno-h .rango{font:500 14px ArchivoSC,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.turno-h .dur{margin-left:auto;font:700 24px ArchivoC,sans-serif}
+.turno.diego .turno-h{border-color:var(--diego)}.turno.diego .quien{color:var(--diego)}
+.turno.lukas .turno-h{border-color:var(--lukas)}.turno.lukas .quien{color:var(--lukas)}
+.turno.tres .turno-h{border-color:var(--celeste)}
+.fila{display:grid;grid-template-columns:250px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--linea)}
+.fila img{width:250px;height:141px;object-fit:cover;display:block;border:1px solid var(--linea);background:#0a0d0f}
+.fila .cab{display:flex;align-items:baseline;gap:12px}
+.fila .n{font:700 20px ArchivoC,sans-serif;color:var(--ac);min-width:28px}
+.fila h3{font:700 17px/1.3 Archivo,sans-serif;flex:1}
+.fila .t{font:700 15px ArchivoC,sans-serif;color:var(--gris);white-space:nowrap}
+.fila .txt{margin-top:8px}
+.fila .txt p+p{margin-top:9px}
+
+/* Recorte y preguntas */
+.extra{margin-top:46px}
+.extra h2{font:400 22px/1.2 Michroma,sans-serif;text-transform:uppercase;border-bottom:3px solid var(--tinta);padding-bottom:10px}
+.extra .nota{color:var(--gris);font-size:15px;margin:10px 0 6px}
+.recorte{width:100%;border-collapse:collapse;font-size:15px}
+.recorte th{font:500 12px ArchivoSC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);text-align:left;padding:8px 6px;border-bottom:2px solid var(--tinta)}
+.recorte td{padding:9px 6px;border-bottom:1px solid var(--linea);vertical-align:top}
+.recorte td.num{font:700 16px ArchivoC,sans-serif;color:var(--ac);white-space:nowrap}
+.recorte .r{text-align:right;white-space:nowrap}
+.recorte small{display:block;font-size:13px;color:var(--gris);margin-top:2px}
+.pregs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.preg{background:var(--blanco);border:1px solid var(--linea);border-top:3px solid var(--tinta);padding:14px 16px}
+.preg .meta{display:flex;gap:10px;align-items:center;font:500 12px ArchivoSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.preg .q{font:700 16px/1.35 Archivo,sans-serif;margin-top:8px}
+.preg .r{font-size:15px;margin-top:6px}
+.anexos{columns:2;column-gap:28px;margin-top:12px;font-size:14px}
+.anexos li{list-style:none;break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--linea)}
+.anexos b{font:700 14px ArchivoC,sans-serif;color:var(--ac);margin-right:6px}
+
+@media screen and (max-width:720px){
+  .clic{white-space:normal}.franja{gap:1px}
+  body{font-size:16px;padding:20px 16px 60px}
+  .cubierta{padding:26px 20px}.cubierta h1,.cubierta h1 em{font-size:28px}
+  .totales{grid-template-columns:1fr 1fr}.fila{grid-template-columns:1fr;gap:12px}.fila img{width:100%;height:auto;aspect-ratio:16/9}
+  .pregs{grid-template-columns:1fr}.anexos{columns:1}}
+@media print{
+  @page{size:A4;margin:13mm 13mm 16mm}
+  html,body{background:#fff !important}
+  body{padding:0;font-size:10.6pt;line-height:1.5}
+  main{max-width:none}
+  .cubierta{border:0;padding:0 0 6mm}
+  .cubierta h1,.cubierta h1 em{font-size:24pt}
+  .totales b{font-size:24pt}
+  .turno{margin-top:7mm}
+  .turno-h{break-after:avoid}
+  .turno-h .quien{font-size:15pt}.turno-h .dur{font-size:15pt}
+  .fila{grid-template-columns:58mm 1fr;gap:5mm;padding:3.5mm 0;break-inside:avoid}
+  .fila img{width:58mm;height:32.6mm}
+  .fila h3{font-size:11pt}.fila .n{font-size:13pt}.fila .t{font-size:10pt}
+  .escena{font-size:9.6pt}
+  .clic,.pausa,.voz{font-size:7.4pt}
+  .extra{break-before:page;margin-top:0}
+  .pregs{grid-template-columns:1fr 1fr}.preg{break-inside:avoid}
+  .recorte tr{break-inside:avoid}
+}
 </style></head>
-<body><main id="guion"><p class="ceja">Lumine Motors · Defensa final · Taller Integrador II</p>
-<h1>Guion de la defensa <em>Ruta 213</em></h1></main>
+<body><main id="guion"></main>
 <script src="deck-data.js"></script>
+<script src="recursos/marca.js"></script>
 <script>
-/* Guion legible y para imprimir, armado desde deck-data.js (la fuente única es generador/armar.py). */
+/* Guion de ensayo, armado desde deck-data.js (la fuente es generador/guion.py): una fila por lámina, con su miniatura. */
 (function () {
   const D = window.DECK, m = document.getElementById('guion');
   const main = D.slides.slice(0, D.mainSlides);
+  const mmss = x => Math.floor(x / 60) + ':' + String(Math.round(x % 60)).padStart(2, '0');
+  const clave = w => /Diego/.test(w) && /Torres/.test(w) ? 'tres' : (w || '').toLowerCase();
   const t = {}; let total = 0;
   main.forEach(s => { const tu = s.turnos || {[s.who]: s.sec || 0}; for (const k in tu) t[k] = (t[k] || 0) + tu[k]; total += s.sec || 0; });
-  const mmss = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
-  let h = '<div class="resumen"><div><b>' + mmss(total) + '</b><span>Total</span></div>' +
-    D.oradores.map(o => '<div><b>' + mmss(t[o] || 0) + '</b><span>' + o + '</span></div>').join('') + '</div>' +
-    '<p class="nota">' + main.length + ' láminas y ' + D.annex.length + ' anexos. Tiempo calculado a ' + (D.ppm || 130) + ' palabras por minuto, más los clics y las pausas. Marcas: «/» pausa breve, [PAUSA 1.5s] dejar procesar un dato, [Clic: …] lo que aparece, subrayado para el énfasis. Las cifras exactas están en pantalla; al hablar se dicen como magnitud.</p>';
-  main.forEach((s, i) => {
-    h += '<section><header><span class="n">' + (i + 1) + '</span><h2>' + s.title + '</h2><span class="quien">' + s.who + ' · ' + s.sec + ' s</span></header>' +
-      '<div class="txt">' + s.notes + '</div></section>';
+  // turnos consecutivos del mismo orador
+  const runs = [];
+  main.forEach((s, i) => { const k = clave(s.who); const r = runs[runs.length - 1];
+    if (r && r.k === k) { r.b = i + 1; r.sec += s.sec; } else runs.push({k, who: s.who, a: i + 1, b: i + 1, sec: s.sec}); });
+  const rango = r => r.a === r.b ? 'Lámina ' + r.a : 'Láminas ' + r.a + ' a ' + r.b;
+  const laminasDe = n => runs.filter(r => r.k === n).map(r => r.a === r.b ? r.a : r.a + '–' + r.b).join(' y ');
+  const marcas = p => p
+    .replace(/<b>(\w+):<\/b>\s*/g, (x, n) => '<span class="voz ' + n.toLowerCase() + '">' + n + '</span>')
+    .replace(/\[PAUSA[^\]]*\]/g, '<span class="pausa">pausa</span>')
+    .replace(/\[Clic:\s*([^\]]+)\]/g, '<span class="clic">clic · $1</span>').replace(/\[Clic\]/g, '<span class="clic">clic</span>')
+    .replace(/\[([^\]]+)\]\s*/g, '<span class="escena">$1</span>')
+    .replace(/ \/ /g, ' <span class="barra" aria-hidden="true"></span> ');
+  const color = {diego: 'var(--diego)', torres: 'var(--torres)', lukas: 'var(--lukas)', tres: 'var(--tres)'};
+
+  let h = '<header class="cubierta"><span data-logo="30"></span><p class="ceja" style="margin-top:16px">Defensa final · Taller Integrador II · UNAB</p>' +
+    '<h1>Guion de la defensa <em>Ruta 213</em></h1><p class="sub">' + main.length + ' láminas y ' + D.annex.length + ' anexos. Tiempo calculado a ' + (D.ppm || 130) + ' palabras por minuto, más los clics y las pausas.</p>' +
+    '<div class="totales"><div><b>' + mmss(total) + '</b><span>Exposición</span><small>de 20 minutos</small></div>' +
+    ['Diego', 'Torres', 'Lukas'].map(o => '<div class="' + o.toLowerCase() + '"><b>' + mmss(t[o] || 0) + '</b><span>' + o + '</span><small>Láminas ' + laminasDe(o.toLowerCase()) + '</small></div>').join('') + '</div>' +
+    '<div class="franja">' + main.map(s => '<i style="flex:' + s.sec + ';background:' + color[clave(s.who)] + '"></i>').join('') + '</div><div class="turnos-l">' +
+    runs.map(r => '<span><i style="background:' + color[r.k] + '"></i>' + (r.k === 'tres' ? 'Los tres' : r.who) + ' ' + (r.a === r.b ? r.a : r.a + '–' + r.b) + '</span>').join('<b>→</b>') + '</div>';
+  h += '<div class="leyenda"><span><span class="clic">clic · lo que aparece</span></span><span><span class="pausa">pausa</span> dejar procesar el dato</span>' +
+    '<span><span class="barra"></span> pausa breve</span><span><u>subrayado</u> énfasis</span><span>Las cifras exactas están en pantalla; al hablar se dicen como magnitud.</span></div></header>';
+
+  runs.forEach(r => {
+    h += '<section class="turno ' + r.k + '"><div class="turno-h"><span class="quien">' + (r.k === 'tres' ? 'Los tres' : r.who) + '</span><span class="rango">' + rango(r) + '</span><span class="dur">' + mmss(r.sec) + '</span></div>';
+    for (let i = r.a; i <= r.b; i++) {
+      const s = main[i - 1], g = s.guion && s.guion.length ? s.guion : [s.notes];
+      h += '<article class="fila"><img src="capturas/miniaturas/' + String(i).padStart(2, '0') + '.jpg" alt="Lámina ' + i + '">' +
+        '<div><div class="cab"><span class="n">' + i + '</span><h3>' + s.title.replace(/^(Portada|Cierre): /, '') + '</h3><span class="t">' + mmss(s.sec) + '</span></div>' +
+        '<div class="txt">' + g.map(p => '<p>' + marcas(p) + '</p>').join('') + '</div></div></article>';
+    }
+    h += '</section>';
   });
+
   if (D.recorte) {
-    let acum = 0;
-    h += '<div class="bloque"><h3>Versión recortable</h3><p class="nota">Si la comisión reduce el tiempo, estas láminas pasan al anexo, en este orden.</p><ul>' +
-      D.recorte.map(r => { acum += r.sec; return '<li><b>' + r.n + '</b>' + r.title + ' <span class="meta">· ' + r.sec + ' s · acumulado ' + mmss(acum) + '</span><br><span class="nota">' + r.motivo + '</span></li>'; }).join('') + '</ul></div>';
+    let ac = 0;
+    h += '<section class="extra"><h2>Versión recortable</h2><p class="nota">Si la comisión reduce el tiempo, estas láminas pasan al anexo, en este orden. El guion de las demás no cambia.</p>' +
+      '<table class="recorte"><tr><th></th><th>Lámina y por qué se puede cortar</th><th class="r">Ahorra</th><th class="r">Total</th></tr>' +
+      D.recorte.map(x => { ac += x.sec; return '<tr><td class="num">' + x.n + '</td><td>' + x.title + '<small>' + x.motivo + '</small></td><td class="r">' + x.sec + ' s</td><td class="r">' + mmss(ac) + '</td></tr>'; }).join('') + '</table></section>';
   }
-  if (D.preguntas) h += '<div class="bloque"><h3>Preguntas difíciles</h3><p class="nota">Respuesta de 20 a 30 segundos; entre paréntesis, el anexo que la respalda.</p><ul>' +
-    D.preguntas.map(q => '<li><span class="meta">Responde ' + q.quien + ' · ' + q.anexo + '</span><p class="q">' + q.pregunta + '</p><p class="r">' + q.respuesta + '</p></li>').join('') + '</ul></div>';
-  h += '<ul class="anexos"><li><p class="ceja">Anexos para las preguntas</p></li>' +
-    D.annex.map(a => '<li><b>' + a.code + '</b>' + a.title.replace(a.code + ' ', '') + ' · ' + a.question + '</li>').join('') + '</ul>';
-  m.insertAdjacentHTML('beforeend', h);
+  if (D.preguntas) h += '<section class="extra" style="break-before:auto;margin-top:34px"><h2>Preguntas difíciles</h2><p class="nota">Respuesta de 20 a 30 segundos. Si piden detalle, se abre el anexo con la tecla P.</p><div class="pregs">' +
+    D.preguntas.map(q => '<div class="preg"><div class="meta"><span class="voz ' + q.quien.toLowerCase() + '">' + q.quien + '</span>Anexo ' + q.anexo + '</div><p class="q">' + q.pregunta + '</p><p class="r">' + q.respuesta + '</p></div>').join('') + '</div></section>';
+  h += '<section class="extra" style="break-before:auto;margin-top:34px"><h2>Anexos</h2><ul class="anexos">' +
+    D.annex.map(a => '<li><b>' + a.code + '</b>' + a.title.replace(a.code + ' ', '') + '</li>').join('') + '</ul></section>';
+  m.innerHTML = h;
+  document.querySelectorAll('[data-logo]').forEach(e => e.innerHTML = LUMINE.logo(+e.dataset.logo || 30));
 })();
 </script>
 </body></html>

@@ -155,8 +155,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - Guion oral en `defensa/generador/guion.py` (fuente única de las notas), con la skill `guion-defensa-grupal` como referencia:
   apertura con gancho (dato del colectivo) antes del saludo, relevos sin «te paso la palabra», cifras habladas como magnitud
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
-  preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa):
-  18:33 en total, Diego 6:23, Torres 6:18 y Lukas 5:52. Pasada con `revisar-tics-ia`.
+  preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
+  Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
+  de la 29 a la 41, conclusión de los tres y cierre: 18:39 en total, Diego 6:23, Torres 6:10 y Lukas 6:06. Pasada con `revisar-tics-ia`.
+  El PDF del guion es un documento de ensayo: miniatura de cada lámina (`defensa/capturas/miniaturas/`) junto a su texto, secciones
+  por orador, marcas como etiquetas, versión recortable y preguntas difíciles.
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 

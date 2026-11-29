@@ -12,18 +12,20 @@ informe final; las aproximaciones van con «unos», «casi», «más de» o «ce
 G = {
 # ------------------------------------------------------------------ apertura (Diego y Lukas)
 'Portada: Tu mismo auto, ahora híbrido': [
- '<b>Diego:</b> [Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] Un colectivo que recorre 213 kilómetros al día gasta <u>más de 850 mil pesos</u> al mes en bencina. / Desde marzo, cada litro le cuesta <u>$370</u> más. [PAUSA 1.5s] Buenos días, profesor. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.',
- '<b>Lukas:</b> Venimos a demostrar que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números que deciden la inversión.'],
-
-# ------------------------------------------------------------------ Torres: Fases 1 y 2 e inicio de la Fase 3
+ '[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] Un colectivo que recorre 213 kilómetros al día gasta <u>más de 850 mil pesos</u> al mes en bencina. / Desde marzo, cada litro le cuesta <u>$370</u> más. [PAUSA 1.5s] Buenos días, profesor. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.',
+ 'Venimos a demostrar que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.'],
 'La bencina subió $370 por litro en un solo día': [
- 'El problema partió el 26 de marzo: / la mayor alza de combustibles desde que existen registros, de una sola vez.',
- '[Clic: dependencia del petróleo] Y el transporte depende casi por completo del petróleo. [Clic: meta 2035] El Estado fijó 2035 para vender solo livianos cero emisiones, / pero esa meta <u>mira al auto nuevo</u>, no al que ya circula.'],
+ 'Todo partió el 26 de marzo: / la mayor alza de combustibles desde que existen registros, de una sola vez.',
+ '[Clic: dependencia del petróleo] Y el transporte depende casi por completo del petróleo. [Clic: meta 2035] El Estado fijó 2035 para vender solo livianos cero emisiones, / pero esa meta <u>mira al auto nuevo</u>. [PAUSA 1.5s] ¿Y el que ya circula?'],
+
+# ------------------------------------------------------------------ Lukas: lámina 3
 'Quien trabaja con su auto paga cada alza sin alternativa': [
- 'El golpe cae con más fuerza sobre quien trabaja con su auto: taxis, colectivos y autos de aplicación, <u>más de 160 mil</u> en la Región Metropolitana.',
- '[Clic: costo por jornada] Con 200 kilómetros al día, el alza significó unos $7.400 más por jornada. [Clic: eléctrico más barato] Y cambiar de auto no es opción: el eléctrico más barato equivale a unos <u>20 meses</u> de ingreso.'],
+ 'Ese auto lo usa, sobre todo, quien trabaja con él: taxis, colectivos y autos de aplicación, <u>más de 160 mil</u> en la Región Metropolitana.',
+ '[Clic: costo por jornada] Con 200 kilómetros al día, el alza significó unos $7.400 más por jornada. [Clic: eléctrico más barato] Y cambiar de auto no es opción: el eléctrico más barato equivale a unos <u>20 meses</u> de ingreso. / Para dimensionarlo, sigamos a un solo conductor.'],
+
+# ------------------------------------------------------------------ Torres: láminas 4 a 17 (Fases 1 y 2 e inicio de la Fase 3)
 'Un colectivo de 213 km diarios gasta $851.587 al mes': [
- 'Volvamos al colectivo del comienzo: 213 kilómetros, seis días a la semana, 10 kilómetros por litro.',
+ 'El colectivo del comienzo: 213 kilómetros, seis días a la semana, 10 kilómetros por litro.',
  '[Clic: roles] Él conduce, es dueño, decide y paga. Por eso <u>priorizamos</u> al colectivero y al conductor de aplicación dueños de su auto.'],
 'Las salidas actuales excluyen al auto con años o exigen cambiarlo': [
  '¿Qué puede hacer hoy? El eléctrico con subsidio exige entregar su auto; el gas solo admite autos con hasta siete años; lo informal no se certifica. / Y la mayoría paga cada alza.',
@@ -55,16 +57,17 @@ G = {
  'Para responderlas investigamos en cuatro etapas. Cuatro entrevistas exploratorias nos dieron el lenguaje del cliente.',
  '[Clic: expertos] Cinco expertos fijaron las condiciones técnicas y legales. [Clic: encuesta] Una encuesta midió intención, precio y forma de pago, con 196 respuestas válidas. [Clic: profundidad] Y cuatro entrevistas en profundidad nos ayudaron a interpretarla.'],
 'Cinco expertos, cinco miradas: Estado, academia, industria y técnica': [
- 'Alfonso Cádiz Soto, desde el Estado, validó la vía del proyecto experimental. Julio Villalobos, desde el transporte, el seguimiento del ahorro. Gonzalo Pacheco, que ya hibrida camiones, la prueba antes de vender. Claudio Villavicencio, la seguridad y la garantía de la batería. Y Esteban Gómez Sotta, que sin comprensión no hay adopción. [PAUSA 1.5s] Cinco miradas distintas. / La pregunta era si coincidían en algo.'],
+ 'Alfonso Cádiz Soto, desde el Estado, validó la vía del proyecto experimental. Julio Villalobos, desde el transporte, el seguimiento del ahorro. Gonzalo Pacheco, que ya hibrida camiones, la prueba antes de vender. Claudio Villavicencio, la seguridad y la garantía de la batería. Y Esteban Gómez Sotta, que sin comprensión no hay adopción. [PAUSA 1.5s] Cinco miradas distintas, / y una sola condición en común.'],
 
-# ------------------------------------------------------------------ Diego: núcleo de la Fase 3
 'Los cinco coincidieron: probar en autos reales antes de vender': [
- 'Coincidieron en una sola condición: <u>probar en autos reales antes de vender</u>, con la medición de un tercero.',
+ 'Esa condición es <u>probar en autos reales antes de vender</u>, con la medición de un tercero.',
  '[Clic: tres coincidencias] También, en que la autorización es por taller y por modelo, que la barrera es la confianza en el ahorro y que la batería necesita garantía. [Clic: cuestionamiento] Y nos cuestionaron: los motores en rueda suelen ser de baja potencia. Lo respondemos con garantía y con la prueba del proyecto experimental.'],
 'De lo que escuchamos salieron seis hipótesis medibles': [
- 'Con eso formulamos seis hipótesis, <u>antes de ver los datos</u>, cada una medible con una pregunta de la encuesta.'],
+ 'Con eso formulamos seis hipótesis, <u>antes de ver los datos</u>, cada una medible con una pregunta de la encuesta. [PAUSA 1.5s] Faltaba saber si los datos las sostenían.'],
+
+# ------------------------------------------------------------------ Diego: láminas 18 a 28 (núcleo de la Fase 3)
 '196 conductores encuestados, con cuotas por tipo de uso': [
- 'La encuesta se aplicó en línea, por cuotas de uso laboral y particular. De 201 respuestas, quedaron 196 válidas.',
+ 'Para saberlo, aplicamos una encuesta en línea, por cuotas de uso laboral y particular: de 201 respuestas, quedaron 196 válidas.',
  '[Clic: limitación] En estricto rigor, la muestra no es probabilística: una aleatoria habría exigido 385 casos, y no existe un listado de conductores. Por eso <u>leemos los resultados como indicativos</u>.'],
 'El uso laboral quiere más: 69,4% frente a 41,2%': [
  'El hallazgo más claro: <u>el uso laboral quiere más</u>. Casi siete de cada diez lo instalarían, frente a cuatro de cada diez particulares, y la diferencia es significativa.',
@@ -143,6 +146,11 @@ G = {
 'Cierre: Lumine Motors, tu mismo auto, ahora híbrido': [
  '<b>Diego:</b> Lumine Motors.', '<b>Torres:</b> [Clic] Tu mismo auto,', '<b>Lukas:</b> [Clic] ahora híbrido. [PAUSA 1.5s] Muchas gracias.'],
 }
+
+# Quién dice cada lámina cuando cambia respecto de armar.py (orden acordado por el equipo, 28-11).
+QUIEN = {'Portada: Tu mismo auto, ahora híbrido': 'Diego', 'La bencina subió $370 por litro en un solo día': 'Diego',
+         'Quien trabaja con su auto paga cada alza sin alternativa': 'Lukas',
+         'Los cinco coincidieron: probar en autos reales antes de vender': 'Torres', 'De lo que escuchamos salieron seis hipótesis medibles': 'Torres'}
 
 # Qué cortar primero si la comisión reduce el tiempo (las láminas pasan al anexo; el guion de las siguientes no cambia).
 RECORTE = [

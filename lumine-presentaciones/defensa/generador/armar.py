@@ -835,7 +835,7 @@ lam('negro', '''<img class="foto" src="img/segmento-oscuro.jpg" alt=""><div clas
 # =========================================================================== Guion oral (generador/guion.py)
 import sys
 sys.path.insert(0, AQUI)
-from guion import G, RECORTE, PREGUNTAS
+from guion import G, RECORTE, PREGUNTAS, QUIEN
 PPM = 130
 def _palabras(t):
     t = re.sub(r'\[[^\]]*\]', ' ', t); t = re.sub(r'<b>\w+:</b>', ' ', t); t = re.sub(r'<[^>]+>', ' ', t)
@@ -851,7 +851,8 @@ usados = set()
 for s_ in L:
     g = G.get(s_['titulo']); assert g, 'falta guion para: ' + s_['titulo']
     usados.add(s_['titulo'])
-    s_['notas'] = [_marcas(p) for p in g]
+    s_['notas'] = [_marcas(p) for p in g]; s_['guion'] = g
+    if s_['titulo'] in QUIEN: s_['who'] = QUIEN[s_['titulo']]
     hablantes = re.findall(r'<b>(\w+):</b>', ' '.join(g))
     if hablantes:
         tu = {}
@@ -860,7 +861,7 @@ for s_ in L:
         s_['turnos'] = {k: round(v) for k, v in tu.items()}; s_['sec'] = sum(s_['turnos'].values())
         s_['who'] = ' · '.join(dict.fromkeys(hablantes))
     else:
-        s_['sec'] = round(_segundos(' '.join(g)))
+        s_['sec'] = round(_segundos(' '.join(g))); s_['turnos'] = None
 assert usados == set(G), 'guion sin lámina: ' + str(set(G) - usados)
 
 # =========================================================================== Anexos
@@ -1030,6 +1031,7 @@ for i, s in enumerate(L, 1):
     e = dict(title=s['titulo'], frame=f'laminas.html?embed&v={V}#lamina-{i}', preview=f'laminas.html?embed&todo&v={V}#lamina-{i}', who=s['who'], sec=s['sec'],
              notes=notas, steps=pasos(s['cuerpo']))
     if s['turnos']: e['turnos'] = s['turnos']
+    e['guion'] = s.get('guion', [])
     e.update(s['extra'])
     slides.append(e)
 n_idx = len(L) + 1
