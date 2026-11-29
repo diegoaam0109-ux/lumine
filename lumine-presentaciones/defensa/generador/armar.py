@@ -556,20 +556,15 @@ lam('blanco', cab('04 · El plan', 'Operaciones', 'Un auto por jornada de dúo,'
      '[Clic] Son 8,4 horas por auto; un dúo instala 15 autos al mes y usaríamos entre 70% y 73% de la capacidad. El cuello de botella es la llegada de los kits.'],
     'Un auto por jornada de dúo, con cuatro controles')
 
-niv = [('1', 'Aprendiz asistido', 'encargado de seguridad del dúo'), ('2', 'Habilitado con supervisión', 'instala con un nivel 3 o 4 al lado'),
-       ('3', 'Autónomo', 'instala en dúo y firma su trabajo'), ('4', 'Formador', 'enseña y valida a otros')]
-nb = ''.join(f'<div style="display:flex;gap:18px;align-items:baseline;border-top:1px solid var(--ln);padding:12px 0"><b style="font:700 44px ArchivoC;color:var(--ac)">{a}</b><div><p style="font:700 28px Archivo">{b}</p><p style="font:400 24px Archivo;color:var(--mu)">{c}</p></div></div>' for a, b, c in niv)
-lam('blanco', cab('04 · El plan', 'Recursos humanos · Lumine Habilita', 'Técnicos formados en casa:', 'los que el mercado no entrega') + f'''
-<div class="zona"><div class="g2" style="grid-template-columns:1fr 1fr 1fr;gap:56px">
- <div><p class="prota" style="font-size:150px">24 <small>de 39</small></p><p class="leyenda" style="font-size:28px">competencias que ninguna formación en Chile entrega hoy <span class="marca">estimación</span></p></div>
- <div data-f="1"><p class="rot">Cuatro niveles</p>{nb}</div>
- <div data-f="2"><p class="rot">Dotación</p>{columnas([13, 15, 19, 24, 25], ['A1', 'A2', 'A3', 'A4', 'A5'], w=500, h=380, vmin=0, vmax=30, dec=0)}
-  <p class="leyenda" style="font-size:26px">Gestión contratada en el mercado; técnicos formados en casa.</p></div>
-</div></div>''' + fuente('Fuente: Elaboración propia con base en Observatorio Laboral Metropolitano et al. (2020). Electromovilidad en Chile: escenarios de implementación y desarrollo de capital humano.'),
+lam('blanco', cab('04 · El plan', 'Recursos humanos · Organigrama y dotación', 'Estructura simple,', 'con técnicos formados en casa') + f'''
+<div class="zona"><div class="g2" style="grid-template-columns:1080px 1fr;gap:48px">
+ <figure class="org-l"><img src="img/anexos/organigrama.png" alt="Organigrama de Lumine Motors"></figure>
+ <div><div data-f="1"><p class="prota" style="font-size:120px">24 <small>de 39</small></p><p class="leyenda" style="font-size:28px;margin-top:6px">competencias del técnico que ninguna formación en Chile entrega hoy <span class="marca">estimación</span></p></div>
+  <div data-f="2" style="margin-top:22px"><p class="rot">Personas al cierre de cada año</p>{columnas([13, 15, 19, 24, 25], ['A1', 'A2', 'A3', 'A4', 'A5'], w=600, h=250, vmin=0, vmax=30, dec=0)}</div></div>
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Mintzberg y Observatorio Laboral Metropolitano et al. (2020).'),
     'Diego', 20,
-    ['El kit trabaja a 71,3 volts, sobre el umbral de alta tensión, y el técnico que combina mecánica y alta tensión casi no existe formado. Según nuestra estimación, ninguna formación en Chile entrega hoy 24 de las 39 competencias del cargo.',
-     '[Clic] Por eso formamos a nuestros técnicos con Lumine Habilita, en cuatro niveles, de aprendiz a formador, y siempre en dúo. [Clic] La gestión se contrata en el mercado. La dotación crecería de 13 personas el primer año a 25 el quinto. Le paso la palabra a Lukas.'],
-    'Técnicos formados en casa: los que el mercado no entrega')
+    ['(guion en guion.py)'],
+    'Estructura simple, con técnicos formados en casa')
 
 lam('negro', cab('04 · El plan', 'Resultado de la estrategia de personas', 'La formación propia ya tiene', 'su plataforma: Lumine Habilita') +
     resultado('habilita-poster.jpg', [('Selecciona', 'prueba, jornada técnica y entrevista'), ('Forma', 'avanza solo al demostrar lo anterior'),
@@ -1022,8 +1017,10 @@ for i, s in enumerate(L, 1):
     partes.append(f'<section class="lam {s["fondo"]} {s["clase"]}" data-n="{i}">\n{r}\n{s["cuerpo"]}\n</section>')
 partes.append(f'<section class="lam blanco" data-n="{len(L) + 1}">{INDICE}</section>')
 for k, a in enumerate(A):
-    partes.append(f'<section class="lam {a["fondo"]}" data-n="{len(L) + 2 + k}">' + cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], '') +
-                  f'<div class="zona" style="top:{330 if len(a["titulo"]) <= 30 else 384}px">{a["cuerpo"]}</div>' + fuente(a['fuente']) + '<p class="cred" style="top:92px;bottom:auto">← Esc vuelve a la lámina</p></section>')
+    fig = 'fig-anx' in a['cuerpo']
+    encabezado = (f'<p class="ceja">Anexo {a["code"]} <b>{a["titulo"]}</b></p>' if fig else cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], ''))
+    partes.append(f'<section class="lam {a["fondo"]}" data-n="{len(L) + 2 + k}">' + encabezado +
+                  f'<div class="zona" style="top:{196 if fig else (330 if len(a["titulo"]) <= 30 else 384)}px{";bottom:84px" if fig else ""}">{a["cuerpo"]}</div>' + fuente(a['fuente']) + '<p class="cred" style="top:92px;bottom:auto">← Esc vuelve a la lámina</p></section>')
 # Versión de los archivos para que GitHub Pages no sirva copias viejas.
 V = hashlib.md5((''.join(partes) + ''.join(open(os.path.join(DEF, 'recursos', f), encoding='utf-8').read() for f in ('defensa.css', 'laminas.js', 'marca.js'))
                  + ''.join(open(os.path.join(DEF, '..', 'engine', f), encoding='utf-8').read() for f in ('deck.js', 'deck.css'))).encode()).hexdigest()[:10]

@@ -513,3 +513,9 @@ body{font-family:Archivo,sans-serif}
 .leyenda-g i{display:inline-block;width:26px;height:26px}
 .leyenda-g .lg-b{background:var(--mu)}
 .leyenda-g .lg-h{background:repeating-linear-gradient(45deg,rgba(34,184,240,.25) 0 6px,#22b8f0 6px 10px)}
+/* Anexos con figuras del informe */
+.fig-anx{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;margin:0}
+.fig-anx img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border:1px solid var(--ln)}
+/* 28 · organigrama en la lámina de personas */
+.org-l{margin:0;height:100%;display:flex;align-items:flex-start}
+.org-l img{width:100%;max-height:100%;object-fit:contain;object-position:left top;background:#fff;border:1px solid var(--ln)}

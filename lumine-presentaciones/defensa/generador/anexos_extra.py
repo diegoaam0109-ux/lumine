@@ -324,14 +324,37 @@ ax('A42', 'Gasto y ahorro por kilometraje', '¿Y si el conductor maneja menos?',
    NOTA('Meses para recuperar el precio con IVA. Con 120 km diarios o menos, Plus tarda más de cinco años en pagarse.'),
    'Fuente: Elaboración propia. Seis días a la semana, 10 km por litro (supuesto), bencina 93 a $1.538,9 y ahorro simulado de 14,5% y 18,0%.')
 
+def FIG(nombre, alt):
+    return f'<figure class="fig-anx"><img src="img/anexos/{nombre}.png" alt="{alt}"></figure>'
+
+# Figuras del informe (entregadas por el equipo en Full HD).
+ax('A43', 'Organigrama', '¿Cómo se organiza la empresa?', ['organigrama', 'estructura', 'cargos', 'jefaturas', 'red'],
+   FIG('organigrama', 'Organigrama de Lumine Motors'), 'Fuente: Elaboración propia. Los cargos de la red entran desde el tercer año.', fondo='blanco')
+ax('A44', 'La operación año a año', '¿Cómo crece la operación en cinco años?', ['operación', 'dúos', 'pauta', 'biblioteca', 'red', 'Gantt', 'crecimiento'],
+   FIG('operacion-5-anos', 'Carta Gantt de la operación, años 1 a 5'), 'Fuente: Elaboración propia con el libro de cálculo del proyecto. Año de operación: julio a junio; escenario central.')
+ax('A45', 'El kit, vista superior', '¿Cómo va montado el kit en el auto?', ['kit', 'vista superior', 'motores en rueda', 'batería', 'unidad de control', 'freno'],
+   FIG('kit-vista-superior', 'Kit de hibridación aditiva, vista superior'), 'Fuente: Elaboración propia. Imagen esquemática.')
+ax('A46', 'Mapa estratégico', '¿Cómo se conectan los objetivos de la estrategia?', ['mapa estratégico', 'Kaplan', 'Norton', 'objetivos', 'perspectivas', 'BSC'],
+   FIG('mapa-estrategico', 'Mapa estratégico de Lumine Motors'), 'Fuente: Elaboración propia con base en Kaplan y Norton (2004).')
+ax('A47', 'Puesta en marcha 2027 y 2028', '¿Qué pasa antes de abrir el taller?', ['puesta en marcha', 'Gantt', 'cronograma', 'proyecto experimental', 'preapertura', 'norma'],
+   FIG('puesta-en-marcha', 'Carta Gantt de la puesta en marcha'), 'Fuente: Elaboración propia con los plazos del Decreto Supremo N° 67 de 2020. Fecha de la norma y plazo de la autorización: supuestos del equipo.')
+ax('A48', 'Flujo operacional', '¿Cómo funciona la operación, de la cotización a la posventa?', ['flujo operacional', 'proceso', 'diagrama', 'layout', 'funcionamiento', 'posventa'],
+   FIG('flujo-operacional', 'Flujo operacional de Lumine Motors'), 'Fuente: Elaboración propia. RT: Responsable Técnico; IC: Ingeniería de Calibración; REP: responsabilidad extendida del productor.')
+ax('A49', 'Matriz de Ansoff', '¿Cómo entra y cómo crece Lumine?', ['Ansoff', 'crecimiento', 'desarrollo de producto', 'penetración', 'diversificación'],
+   FIG('ansoff', 'Matriz de Ansoff y ruta de crecimiento'), 'Fuente: Elaboración propia con base en Ansoff (1957).')
+ax('A50', 'Mapa de posicionamiento', '¿Dónde se ubica Lumine frente a las alternativas?', ['posicionamiento', 'mapa perceptual', 'competidores', 'precio', 'antigüedad'],
+   FIG('posicionamiento', 'Mapa de posicionamiento'), 'Fuente: Elaboración propia con base en BioBioChile (2026), Gasco (s.f.), Subsecretaría de Transportes (2026a), Chileautos (2026), Autofact (2026) y Autocosmos (2026).')
+ax('A51', 'Modelo de negocio completo', '¿Cómo es el modelo de negocio, bloque por bloque?', ['Canvas', 'lienzo', 'modelo de negocio', 'Osterwalder', 'nueve bloques'],
+   FIG('canvas', 'Modelo de negocio en nueve bloques'), 'Fuente: Elaboración propia con base en Osterwalder y Pigneur (2012).')
+
 # Rótulos cortos para el índice, cuando el título no cabe.
 CORTO = {'A2': 'Proyecto experimental', 'A12': 'Encuesta: precio y pago'}
 
 # Índice por área (cada código aparece una vez).
 GRUPOS = [
- ('Estrategia e investigación', ['A17', 'A18', 'A19', 'A20', 'A21', 'A13', 'A22', 'A27', 'A25', 'A26']),
- ('Plan comercial', ['A42', 'A3', 'A4', 'A14', 'A12', 'A5', 'A23', 'A24']),
- ('Operación y personas', ['A2', 'A9', 'A28', 'A29', 'A30', 'A11', 'A31', 'A32', 'A10']),
+ ('Estrategia e investigación', ['A51', 'A17', 'A18', 'A19', 'A20', 'A21', 'A46', 'A13', 'A22', 'A27', 'A25', 'A26']),
+ ('Plan comercial', ['A45', 'A42', 'A3', 'A4', 'A49', 'A50', 'A14', 'A12', 'A5', 'A23', 'A24']),
+ ('Operación y personas', ['A47', 'A2', 'A48', 'A9', 'A44', 'A28', 'A29', 'A43', 'A30', 'A11', 'A31', 'A32', 'A10']),
  ('Números', ['A1', 'A33', 'A34', 'A35', 'A36', 'A37', 'A15', 'A38', 'A7', 'A8', 'A39', 'A40', 'A6', 'A16', 'A41']),
 ]
 
@@ -342,11 +365,11 @@ PREGUNTAS_TIPO = [
  ('Análisis estratégico', '5', 'Cadena de valor', 'A19'),
  ('Análisis estratégico', '6', 'FODA', 'lámina 10'),
  ('Análisis estratégico', '7 a 11', 'Estrategia genérica y ventaja competitiva', 'A13 y A20'),
- ('Análisis estratégico', '12 a 15', 'Control estratégico y Cuadro de Mando Integral', 'A21'),
- ('Modelo de negocios', '16 a 24', 'Lienzo, propuesta de valor, recursos, costos y canales', 'lámina 12'),
+ ('Análisis estratégico', '12 a 15', 'Control estratégico, Cuadro de Mando Integral y mapa estratégico', 'A21 y A46'),
+ ('Modelo de negocios', '16 a 24', 'Lienzo, propuesta de valor, recursos, costos y canales', 'lámina 12 y A51'),
  ('Plan de marketing', '25 a 29 y 34', 'Segmentación y perfil de clientes', 'A22'),
  ('Plan de marketing', '30 y 31', 'Demanda y pronóstico de ventas', 'A23 y A5'),
- ('Plan de marketing', '33', 'Matriz de Ansoff', 'lámina 23 y A13'),
+ ('Plan de marketing', '33', 'Matriz de Ansoff y posicionamiento', 'A49 y A50'),
  ('Plan de marketing', '35 y 37', 'Indicadores de marketing', 'A21'),
  ('Plan de marketing', '36', 'Mix de marketing', 'lámina 24 y A4'),
  ('Plan de marketing', '38', 'Presupuesto de marketing', 'A24'),
@@ -355,10 +378,10 @@ PREGUNTAS_TIPO = [
  ('Investigación de mercados', '48 y 50', 'Gráficos e hipótesis', 'lámina 19 y A26'),
  ('Investigación de mercados', '51', 'Entrevistas a expertos', 'láminas 15 y 16'),
  ('Investigación de mercados', '52 a 54', 'Mercado potencial, meta y demanda', 'A27'),
- ('Plan de operaciones', '56 y 57', 'Funcionamiento y equipamiento del taller', 'lámina 27 y A28'),
- ('Plan de operaciones', '58', 'Rendimiento operacional', 'A21 y A9'),
+ ('Plan de operaciones', '56 y 57', 'Flujo operacional y equipamiento del taller', 'A48 y A28'),
+ ('Plan de operaciones', '58', 'Rendimiento operacional', 'A21, A9 y A44'),
  ('Plan de operaciones', '59 y 60', 'Presupuesto e inversión de operaciones', 'A29 y A28'),
- ('Plan de recursos humanos', '61 y 65', 'Estructura organizacional', 'A30'),
+ ('Plan de recursos humanos', '61 y 65', 'Estructura organizacional', 'A43 y A30'),
  ('Plan de recursos humanos', '62, 66 y 67', 'Selección, análisis de puestos y formación', 'A11'),
  ('Plan de recursos humanos', '63', 'Remuneraciones', 'A31'),
  ('Plan de recursos humanos', '68', 'Presupuesto de recursos humanos', 'A32'),
@@ -372,6 +395,6 @@ PREGUNTAS_TIPO = [
  ('Plan financiero', '84 a 87 y 104', 'Inversión inicial y su calendario', 'A33 y A34'),
  ('Plan financiero', '90 a 92', 'Capital de trabajo', 'A37 y A15'),
  ('Plan financiero', '93 y 99', 'Costos variables y EBITDA', 'A36 y A1'),
- ('Plan financiero', '94 y 95', 'Supuestos de demanda y crecimiento', 'A23'),
+ ('Plan financiero', '94 y 95', 'Supuestos de demanda y crecimiento', 'A23 y A44'),
  ('Plan financiero', '74, 96, 98 y 106', 'Riesgo, inflación y dólar', 'A41'),
 ]

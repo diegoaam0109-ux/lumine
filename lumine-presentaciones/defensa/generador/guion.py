@@ -96,9 +96,10 @@ G = {
 'Un auto por jornada de dúo, con cuatro controles': [
  'Así se cumple la promesa: un dúo instala el kit en una jornada, con cuatro controles que detienen el avance, y el Responsable Técnico firma el certificado.',
  '[Clic: capacidad] Cada dúo instala 15 autos al mes. [Clic: cuello de botella] <u>El cuello de botella es la llegada de los kits</u>, no el taller.'],
-'Técnicos formados en casa: los que el mercado no entrega': [
- 'Para eso necesitamos técnicos que hoy no existen armados: según nuestra estimación, ninguna formación en Chile entrega 24 de las 39 competencias del cargo.',
- '[Clic: niveles] Por eso <u>los formamos en casa</u>, en cuatro niveles, de aprendiz a formador, siempre en dúo. [Clic: dotación] La gestión, en cambio, se contrata en el mercado. [PAUSA 1.5s] Formar así exige una herramienta que el mercado tampoco tiene.'],
+'Estructura simple, con técnicos formados en casa': [
+ 'Para ejecutarlo, una estructura simple: <u>un solo nivel de jefaturas</u>. El Responsable Técnico dirige el taller y firma cada auto, e Ingeniería de Calibración protege la biblioteca.',
+ '[Clic: competencias] El cargo crítico es el técnico, y no existe armado: ninguna formación en Chile entrega 24 de sus 39 competencias. Por eso <u>lo formamos en casa</u>.',
+ '[Clic: dotación] De 13 personas el primer año pasamos a 25 el quinto. [PAUSA 1.5s] Formar así exige una herramienta que el mercado tampoco tiene.'],
 
 # ------------------------------------------------------------------ Lukas: cierre de la Fase 3 y Fase 4
 'La formación propia ya tiene su plataforma: Lumine Habilita': [
