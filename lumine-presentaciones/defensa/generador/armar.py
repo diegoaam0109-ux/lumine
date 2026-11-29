@@ -170,22 +170,37 @@ lam('blanco', cab('01 · El problema', 'A quién afecta', 'Quien trabaja con su 
      '[Clic] Con 200 kilómetros al día, el alza de marzo significó unos $7.400 más por jornada. [Clic] Y cambiar de auto no está a su alcance: el eléctrico más barato cuesta $13.990.000, unos 20 meses del ingreso mediano.'],
     'Quien trabaja con su auto paga cada alza sin alternativa')
 
-lam('blanco', cab('01 · El problema', 'Cliente de referencia', 'Un colectivo de 213 km diarios', 'gasta $851.587 al mes') + f'''
-<div class="zona">
- <div style="position:absolute;left:-30px;top:40px">{auto('colectivo', 780, 'dib traza')}</div>
- <div style="position:absolute;left:820px;right:0;top:40px;display:flex;align-items:flex-end;gap:18px">
-  <div><b style="font:700 56px/1 ArchivoC">213 km</b><p class="et" style="font:500 24px ArchivoSC;color:var(--mu)">por día</p></div><span style="font:400 40px ArchivoC;color:var(--mu)">×</span>
-  <div><b style="font:700 56px/1 ArchivoC">6 días</b><p style="font:500 24px ArchivoSC;color:var(--mu)">a la semana</p></div><span style="font:400 40px ArchivoC;color:var(--mu)">÷</span>
-  <div><b style="font:700 56px/1 ArchivoC">10 km/L</b><p style="font:500 24px ArchivoSC;color:var(--mu)">rendimiento</p></div><span style="font:400 40px ArchivoC;color:var(--mu)">×</span>
-  <div><b style="font:700 56px/1 ArchivoC">$1.538,9</b><p style="font:500 24px ArchivoSC;color:var(--mu)">por litro</p></div></div>
- <div style="position:absolute;left:820px;right:0;top:190px;border-top:3px solid var(--fg);padding-top:16px">
-  <p class="rot">Gasto en bencina al mes</p><p class="prota" style="font-size:170px">${cuenta(851587, esp=.6, dur=1.3)}</p></div>
- <ul class="chips" style="position:absolute;left:0;bottom:0" data-f="1"><li>Conduce</li><li>Es dueño</li><li>Decide</li><li>Paga</li><li class="ac">Prioridad: colectiveros y conductores de aplicación</li></ul>
-</div>''' + fuente(F_COL),
+KM_GASTO = [(80, 319845), (120, 479767), (150, 599709), (200, 799612), (213, 851587), (250, 999515)]
+def gasto_km():
+    # Tabla A8.1 del informe: gasto mensual en bencina a $1.538,9 por litro; la parte rayada es lo que sumó el alza de $370.
+    w, h, top, bot = 1120, 470, 54, 410
+    y = lambda v: bot - v / 1000000 * (bot - top)
+    paso = w / len(KM_GASTO); bw = paso * .6; f = 370 / 1538.9
+    o = [f'<svg class="svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><line x1="0" y1="{bot}" x2="{w}" y2="{bot}" class="eje0"/>']
+    for i, (km, g) in enumerate(KM_GASTO):
+        x = i * paso + (paso - bw) / 2; ref = km == 213
+        alto = bot - y(g); base = alto * (1 - f)
+        cl = 'bar' if ref else 'bar g'
+        o.append(f'<g class="by" style="--d:{.2 + i * .1:.1f}s;transform-box:fill-box;transform-origin:bottom">'
+                 f'<rect x="{x:.0f}" y="{bot - base:.0f}" width="{bw:.0f}" height="{base:.0f}" class="{cl}"/>'
+                 f'<rect x="{x:.0f}" y="{y(g):.0f}" width="{bw:.0f}" height="{alto - base:.0f}" class="bar h"/></g>')
+        txt = f'${g:,}'.replace(',', '.')
+        o.append(f'<text x="{x + bw / 2:.0f}" y="{y(g) - 14:.0f}" text-anchor="middle" class="vl"{" style=" + chr(34) + "fill:var(--ac)" + chr(34) if ref else ""}>{txt}</text>')
+        o.append(f'<text x="{x + bw / 2:.0f}" y="{bot + 34}" text-anchor="middle" class="et fg">{km} km</text>')
+        if ref:
+            o.append(f'<text x="{x + bw / 2:.0f}" y="{bot + 62}" text-anchor="middle" class="et" style="fill:var(--ac)">referencia</text>')
+    o.append('</svg>')
+    return ''.join(o)
+lam('blanco', cab('01 · El problema', 'Intensidad de uso', 'Cuanto más se maneja,', 'más pesa cada alza') + f'''
+<div class="zona"><div class="g2" style="grid-template-columns:1120px 1fr;gap:64px">
+ <div><p class="rot">Gasto en bencina al mes, según kilómetros diarios</p><div style="margin-top:10px">{gasto_km()}</div>
+  <div class="leyenda-g"><span><i class="lg-b"></i>Antes del alza</span><span><i class="lg-h"></i>Lo que sumó el alza de marzo</span></div></div>
+ <div>{kpis([('114 <small>de 196</small>', 'encuestados recorren 4.000 km o más al mes: el kilometraje es lo que más explica el interés', 1)])}
+  <ul class="chips" style="margin-top:26px" data-f="2"><li>Conduce</li><li>Es dueño</li><li>Decide</li><li>Paga</li><li class="ac">Prioridad: dueños de su auto</li></ul></div>
+</div></div>''' + fuente('Fuentes: Garretón (2026b). Emol; Encuesta del equipo, n = 196, 2026. Seis días a la semana y 10 km por litro: supuesto del equipo.'),
     'Torres', 25,
-    ['Este es nuestro cliente de referencia: un colectivo que recorre 213 kilómetros diarios, seis días a la semana. Con 10 kilómetros por litro y la bencina a $1.538,9, gasta $851.587 al mes.',
-     '[Clic] Él conduce, es dueño, decide y paga. Por eso priorizamos a colectiveros y conductores de aplicación dueños de su auto; cuando el auto es arrendado, decide quien lo arrienda.'],
-    'Un colectivo de 213 km diarios gasta $851.587 al mes')
+    ['(guion en guion.py)'],
+    'Cuanto más se maneja, más pesa cada alza')
 
 PROH = '<svg width="64" height="64" viewBox="0 0 64 64" style="color:var(--mu)"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="5"/><line x1="13" y1="51" x2="51" y2="13" stroke="currentColor" stroke-width="5"/></svg>'
 ALZA = '<svg width="64" height="64" viewBox="0 0 64 64" style="color:var(--ac)"><polyline points="6,52 24,34 36,44 58,16" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><polyline points="42,16 58,16 58,32" fill="none" stroke="currentColor" stroke-width="5"/></svg>'
@@ -205,11 +220,11 @@ lam('blanco', cab('01 · El problema', 'Cómo se resuelve hoy', 'Las salidas act
 lam('negro', cab('01 · La solución', 'Propuesta de valor', 'Dos motores eléctricos atrás', 'y el motor original, intacto') + f'''
 <div class="zona"><div class="kitimg"><img src="img/kit-oscuro.jpg" alt=""></div>
  <div class="kit-et"><span style="left:20px"><b>01</b>Unidad de control</span><span style="left:410px"><b>02</b>Batería 2,14 kWh</span><span style="left:770px"><b>03</b>Dos motores en rueda</span></div>
- <div style="position:absolute;left:1190px;right:0;top:0"><p class="rot">Para quien trabaja con su auto</p>{kpis([('$153.286 <small>al mes</small>', 'menos en bencina para el colectivo con Plus (18,0%); Esencial: $123.480 (14,5%) <span class="marca">simulación</span>', 1),
+ <div style="position:absolute;left:1190px;right:0;top:0"><p class="rot">Para quien trabaja con su auto</p>{kpis([('$86.358 a $153.286', 'menos al mes en bencina con Plus, de 120 a 213 km diarios <span class="marca">simulación</span>', 1),
    ('Sin enchufe', 'la batería se carga al frenar: no depende de una red de carga', 2)])}
   <p class="nota" data-f="2" style="font-size:30px;margin-top:4px">Mismo auto: motor, transmisión y frenos originales.</p></div>
  <p class="cred" style="right:auto;left:0;bottom:-4px;color:var(--gris)">Imagen ilustrativa</p>
-</div>''' + fuente('Fuente: Elaboración propia. Ahorro: simulación del equipo, sin medición en autos chilenos.'),
+</div>''' + fuente('Fuente: Elaboración propia. Ahorro: simulación del equipo con 18,0% para Plus, sin medición en autos chilenos.'),
     'Torres', 30,
     ['Lumine sería un taller que hibrida el auto que el cliente ya tiene. El kit suma dos motores eléctricos en las ruedas traseras, una batería de litio-titanato de 2,14 kWh que se carga al frenar y una unidad de control calibrada para cada modelo. No toca el motor, la transmisión ni la alimentación.',
      '[Clic] Hay dos versiones: Esencial, con motores de 4.000 watts, y Plus, con 6.000. [Clic] En nuestra simulación, el colectivo de referencia ahorraría $153.286 al mes con Plus, un 18,0%. Es una estimación que el proyecto experimental tiene que medir. Y el freno, el ABS y el control de estabilidad originales se conservan.'],

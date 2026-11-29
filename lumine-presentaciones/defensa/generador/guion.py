@@ -12,27 +12,28 @@ informe final; las aproximaciones van con «unos», «casi», «más de» o «ce
 G = {
 # ------------------------------------------------------------------ apertura (Diego y Lukas)
 'Portada: Tu mismo auto, ahora híbrido': [
- '[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] Un colectivo que recorre 213 kilómetros al día gasta <u>más de 850 mil pesos</u> al mes en bencina. / Desde marzo, cada litro le cuesta <u>$370</u> más. [PAUSA 1.5s] Buenos días, profesor. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.',
- 'Venimos a demostrar que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.'],
+ '[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] ¿Qué puede hacer quien trabaja con su auto cuando la bencina sube <u>370 pesos</u> por litro de un día para otro? [PAUSA 1.5s] Hoy, solo pagar. [PAUSA 1.5s] Buenos días, estimada comisión. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.',
+ 'Venimos a demostrar que hay otra respuesta: que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.'],
 'La bencina subió $370 por litro en un solo día': [
- 'Todo partió el 26 de marzo: / la mayor alza de combustibles desde que existen registros, de una sola vez.',
+ 'Esa alza ocurrió el 26 de marzo: / la mayor de los combustibles desde que existen registros.',
  '[Clic: dependencia del petróleo] Y el transporte depende casi por completo del petróleo. [Clic: meta 2035] El Estado fijó 2035 para vender solo livianos cero emisiones, / pero esa meta <u>mira al auto nuevo</u>. [PAUSA 1.5s] ¿Y el que ya circula?'],
 
 # ------------------------------------------------------------------ Lukas: lámina 3
 'Quien trabaja con su auto paga cada alza sin alternativa': [
  'Ese auto lo usa, sobre todo, quien trabaja con él: taxis, colectivos y autos de aplicación, <u>más de 160 mil</u> en la Región Metropolitana.',
- '[Clic: costo por jornada] Con 200 kilómetros al día, el alza significó unos $7.400 más por jornada. [Clic: eléctrico más barato] Y cambiar de auto no es opción: el eléctrico más barato equivale a unos <u>20 meses</u> de ingreso. / Para dimensionarlo, sigamos a un solo conductor.'],
+ '[Clic: costo por jornada] Con 200 kilómetros al día, el alza significó unos $7.400 más por jornada. [Clic: eléctrico más barato] Y cambiar de auto no es opción: el eléctrico más barato equivale a unos <u>20 meses</u> de ingreso. / Y cuánto le pesa el alza depende de cuánto maneje.'],
 
 # ------------------------------------------------------------------ Torres: láminas 4 a 17 (Fases 1 y 2 e inicio de la Fase 3)
-'Un colectivo de 213 km diarios gasta $851.587 al mes': [
- 'El colectivo del comienzo: 213 kilómetros, seis días a la semana, 10 kilómetros por litro.',
+'Cuanto más se maneja, más pesa cada alza': [
+ 'Con 120 kilómetros al día, la bencina ronda los <u>480 mil pesos</u> al mes; con 213, como el colectivo que usamos de referencia, <u>supera los 850 mil</u>. La parte rayada de cada barra es lo que sumó el alza de marzo.',
+ '[Clic: kilometraje] Y ese es nuestro cliente: más de la mitad de los encuestados recorre 4.000 kilómetros o más al mes, y el kilometraje es lo que más explica el interés.',
  '[Clic: roles] Él conduce, es dueño, decide y paga. Por eso <u>priorizamos</u> al colectivero y al conductor de aplicación dueños de su auto.'],
 'Las salidas actuales excluyen al auto con años o exigen cambiarlo': [
  '¿Qué puede hacer hoy? El eléctrico con subsidio exige entregar su auto; el gas solo admite autos con hasta siete años; lo informal no se certifica. / Y la mayoría paga cada alza.',
  '[Clic: la brecha] En un país que transfiere 3,4 usados por cada auto nuevo, <u>el auto con años queda sin salida formal</u>.'],
 'Dos motores eléctricos atrás y el motor original, intacto': [
  'Esa es la brecha que tomamos. Lumine sería un taller que <u>hibrida el auto que el cliente ya tiene</u>: dos motores eléctricos en las ruedas traseras, una batería que se carga al frenar y una unidad de control calibrada para cada modelo.',
- '[Clic: ahorro] Con Plus, el colectivo gastaría <u>unos 153 mil pesos menos</u> al mes; en estricto rigor, es una simulación que falta medir. [Clic: sin enchufe] Sin enchufe, / y sin tocar el motor ni los frenos.'],
+ '[Clic: ahorro] Con Plus, gastaría <u>entre unos 86 mil y 153 mil pesos menos</u> al mes, según cuánto maneje; en estricto rigor, es una simulación que falta medir. [Clic: sin enchufe] Sin enchufe, / y sin tocar el motor ni los frenos.'],
 'Entorno favorable moderado: +1,85, con la norma pendiente': [
  '¿El entorno lo permite? El PESTEL da <u>+1,85</u> en una escala de −5 a +5: favorable moderado.',
  '[Clic: oportunidades] A favor, la tecnología ya se fabrica a escala y el conductor chileno conserva su auto. [Clic: amenazas] En contra, <u>sin una norma para sistemas aditivos no se vende</u>, / y el dólar y el litio encarecen el kit.'],

@@ -313,13 +313,24 @@ ax('A41', 'Riesgo, inflación y dólar', '¿Qué riesgos tiene el negocio y qué
        ('Mitigación', 'Contrato a precio fijo por doce meses y forward por embarque')], anchos=['28%', '72%']),
    'Fuente: Elaboración propia con base en Damodaran (2026a y 2026b), Banco Central de Chile (2026) e INE (2026).')
 
+ax('A42', 'Gasto y ahorro por kilometraje', '¿Y si el conductor maneja menos?', ['kilometraje', 'gasto en bencina', 'ahorro', 'recuperación', 'intensidad de uso', 'rango'],
+   T(['Km diarios', 'Gasto al mes', 'Ahorro Esencial', 'Meses', 'Ahorro Plus', 'Meses'], [
+       ('80', '$319.845', '$46.377', '99,0', '$57.572', '91,9'),
+       ('120', '$479.767', '$69.566', '66,0', '$86.358', '61,3'),
+       ('150', '$599.709', '$86.958', '52,8', '$107.948', '49,0'),
+       ('200', '$799.612', '$115.944', '39,6', '$143.930', '36,8'),
+       ('213 (referencia)', '$851.587', '$123.480', '37,2', '$153.286', '34,5'),
+       ('250', '$999.515', '$144.930', '31,7', '$179.913', '29,4')], num=(1, 2, 3, 4, 5)) +
+   NOTA('Meses para recuperar el precio con IVA. Con 120 km diarios o menos, Plus tarda más de cinco años en pagarse.'),
+   'Fuente: Elaboración propia. Seis días a la semana, 10 km por litro (supuesto), bencina 93 a $1.538,9 y ahorro simulado de 14,5% y 18,0%.')
+
 # Rótulos cortos para el índice, cuando el título no cabe.
 CORTO = {'A2': 'Proyecto experimental', 'A12': 'Encuesta: precio y pago'}
 
 # Índice por área (cada código aparece una vez).
 GRUPOS = [
  ('Estrategia e investigación', ['A17', 'A18', 'A19', 'A20', 'A21', 'A13', 'A22', 'A27', 'A25', 'A26']),
- ('Plan comercial', ['A3', 'A4', 'A14', 'A12', 'A5', 'A23', 'A24']),
+ ('Plan comercial', ['A42', 'A3', 'A4', 'A14', 'A12', 'A5', 'A23', 'A24']),
  ('Operación y personas', ['A2', 'A9', 'A28', 'A29', 'A30', 'A11', 'A31', 'A32', 'A10']),
  ('Números', ['A1', 'A33', 'A34', 'A35', 'A36', 'A37', 'A15', 'A38', 'A7', 'A8', 'A39', 'A40', 'A6', 'A16', 'A41']),
 ]
