@@ -40,6 +40,21 @@ const URL = `http://127.0.0.1:8765/lumine-presentaciones/${ruta}/`;
     }
     await p.evaluate(() => { window.__fs = 0; });
   }
+  // 1c. Con videoNavega, el clic sobre el video avanza y el derecho retrocede; el video sigue corriendo.
+  const vid = await p.evaluate(() => { if (!window.DECK.videoNavega) return null; const i = window.DECK.slides.findIndex(s => s.video); return i < 0 ? null : {n: i + 1, box: window.DECK.slides[i].video.box, steps: window.DECK.slides[i].steps || 0}; });
+  if (vid) {
+    await p.goto(URL + '#' + vid.n); await p.waitForTimeout(1800);
+    const vx = box.x + box.width * (vid.box.x + vid.box.w / 2) / 100, vy = box.y + box.height * (vid.box.y + (vid.box.h || vid.box.w) / 2) / 100;
+    const corre = () => p.evaluate(() => { const v = document.querySelector('#frame .scene:last-of-type video'); return !!v && !v.paused; });
+    if (!(await corre())) fallas.push('video: no corre al entrar');
+    for (let i = 0; i <= vid.steps; i++) { await p.mouse.click(vx, vy); await p.waitForTimeout(450); }
+    await p.waitForTimeout(1500);
+    if ((await p.evaluate(() => location.hash)) !== '#' + (vid.n + 1)) fallas.push('clic sobre el video: no avanzó de lámina');
+    await p.mouse.click(vx, vy, {button: 'right'}); await p.waitForTimeout(1800);
+    for (let i = 0; i < vid.steps; i++) { await p.mouse.click(vx, vy, {button: 'right'}); await p.waitForTimeout(450); }
+    if ((await p.evaluate(() => location.hash)) !== '#' + vid.n) fallas.push('clic derecho sobre el video: no volvió');
+    if (!(await corre())) fallas.push('video: se detuvo con los clics');
+  }
   // 2. Doble y triple clic explícitos.
   await p.mouse.dblclick(x, y); await p.waitForTimeout(300); await revisar('doble clic');
   await p.mouse.click(x, y, {clickCount: 3}); await p.waitForTimeout(300); await revisar('triple clic');
@@ -62,5 +77,5 @@ const URL = `http://127.0.0.1:8765/lumine-presentaciones/${ruta}/`;
   await b.close();
   if (errores.length) fallas.push('errores de JS: ' + [...new Set(errores)].join(' | '));
   if (fallas.length) { console.log('FALLA estrés ' + ruta + ':\n - ' + fallas.join('\n - ')); process.exit(1); }
-  console.log(`PASS estrés ${ruta}: clics rápidos, doble y triple clic, arrastre, clic derecho, teclas mezcladas y Ctrl+A sin selección, sin pantalla completa involuntaria y sin errores (terminó en ${fin.hash}, vuelta en ${vuelta.hash}).`);
+  console.log(`PASS estrés ${ruta}: clics rápidos, doble y triple clic, arrastre, clic derecho, teclas mezcladas y Ctrl+A sin selección, clic sobre video, sin pantalla completa involuntaria y sin errores (terminó en ${fin.hash}, vuelta en ${vuelta.hash}).`);
 })();

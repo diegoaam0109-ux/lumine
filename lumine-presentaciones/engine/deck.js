@@ -142,7 +142,12 @@
       Object.assign(v, {src, muted: true, loop: !intro, playsInline: true, autoplay: true, preload: 'auto'});
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       if (intro) { v.className = 'intro-video'; v.onended = () => { if (scene === layer && cur < 0) go(0); }; }
-      else { place(v, D.slides[i].video.box); v.onclick = () => v.paused ? v.play().catch(() => {}) : v.pause(); }
+      else {
+        place(v, D.slides[i].video.box);
+        /* videoNavega: el clic sobre el video avanza (y el derecho retrocede) como en el resto de la lámina. */
+        if (D.videoNavega) v.classList.add('video-nav');
+        else v.onclick = () => v.paused ? v.play().catch(() => {}) : v.pause();
+      }
       content.appendChild(v); return v;
     }
     if (i < 0) video(D.intro, true);
