@@ -26,8 +26,8 @@ G = {
 # ------------------------------------------------------------------ Torres: láminas 4 a 17 (Fases 1 y 2 e inicio de la Fase 3)
 'Cuanto más se maneja, más pesa cada alza': [
  'Con 120 kilómetros al día, la bencina ronda los <u>480 mil pesos</u> al mes; con 213, nuestro colectivo de referencia, <u>supera los 850 mil</u>. Lo rayado es lo que sumó el alza.',
- '[Clic: kilometraje] Y ese es nuestro cliente: más de la mitad de los encuestados recorre 4.000 kilómetros o más al mes.',
- '[Clic: roles] Conduce, es dueño, decide y paga: <u>priorizamos</u> a quien es dueño de su auto.'],
+ '[Clic: roles] Pero usa el conductor y decide el dueño, aunque no maneje: más de uno de cada diez conductores de aplicación arrienda su auto.',
+ '[Clic: prioridad] Por eso priorizamos al <u>dueño</u>: paga la bencina y se queda con el ahorro.'],
 'Las salidas actuales excluyen al auto con años o exigen cambiarlo': [
  '¿Qué puede hacer hoy? El eléctrico con subsidio exige entregar su auto; el gas solo admite autos con hasta siete años; lo informal no se certifica. / Y la mayoría paga cada alza.',
  '[Clic: la brecha] En un país que transfiere 3,4 usados por cada auto nuevo, <u>el auto con años queda sin salida formal</u>.'],
@@ -71,8 +71,8 @@ G = {
  'Para saberlo, aplicamos una encuesta en línea, por cuotas de uso laboral y particular: de 201 respuestas, quedaron 196 válidas.',
  '[Clic: limitación] En estricto rigor, la muestra no es probabilística: una aleatoria habría exigido 385 casos, y no existe un listado de conductores. Por eso <u>leemos los resultados como indicativos</u>.'],
 'El uso laboral quiere más: 69,4% frente a 41,2%': [
- 'El hallazgo más claro: <u>el uso laboral quiere más</u>. Casi siete de cada diez lo instalarían, frente a cuatro de cada diez particulares, y la diferencia es significativa.',
- '[Clic: H1 a H3] La edad y el género no la explican, y el ahorro fue el motivo mejor valorado. [Clic: H4 a H6] Dos no se cumplieron: el precio pesa igual que el temor a dañar el auto, y la garantía escrita convence más que un respaldo externo.'],
+ '<u>El uso laboral quiere más</u>: casi siete de cada diez lo instalarían, frente a cuatro de cada diez particulares.',
+ '[Clic: H1 a H3] Y lo explica el <u>kilometraje</u>: con 4.000 kilómetros o más al mes, las chances suben unas dos veces y media. La edad y el género no la explican, y el ahorro fue el motivo mejor valorado. [Clic: H4 a H6] Dos no se cumplieron: el precio pesa igual que el temor al daño, y convence más la garantía escrita.'],
 'Pagarían si pueden financiarlo y si ven el ahorro medido': [
  'Al cruzar expertos y encuesta, la conclusión es una: <u>pagarían si pueden financiarlo y si ven el ahorro medido</u>. Coinciden en probar antes de vender, [Clic: garantía] en la garantía [Clic: financiamiento] y en el financiamiento: entre un cuarto y la mitad aceptaría el precio de Plus.',
  'Difieren en algo: los expertos ponían la confianza como barrera principal, / y la encuesta mostró que el precio pesa igual.'],
@@ -167,6 +167,8 @@ RECORTE = [
 
 # Blindaje: preguntas difíciles probables, con una respuesta de 20 a 30 segundos y quién la toma.
 PREGUNTAS = [
+ ('Diego', '¿Su cliente es el uso laboral o el que maneja mucho?',
+  'El que maneja mucho. El uso laboral muestra más intención, pero en la regresión logística deja de ser significativo cuando se controla por kilometraje: con 4.000 km o más al mes, la razón de probabilidades es 2,59. Entramos por el uso laboral porque ahí se concentra el alto kilometraje, y dentro de él va primero el dueño del auto, que paga la bencina.', 'A26'),
  ('Diego', 'El ahorro de 18,0% es una simulación. ¿Por qué deberíamos creerlo?',
   'Tiene razón: es una simulación de ingeniería, no una medición en autos chilenos. Por eso la venta parte después del proyecto experimental, con tres autos y la verificación de un tercero, y el ahorro se informa con un intervalo. Si el ahorro urbano queda bajo 12%, se rediseña antes de vender.', 'A2 y A3'),
  ('Diego', 'La muestra no es probabilística. ¿Cómo proyectan demanda con ella?',

@@ -21,6 +21,9 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 - Escribe siempre en **español** (Chile), directo y sin relleno.
 - **Nunca inventes datos.** Lo que no existe se muestra como **«Por confirmar»** (precio, % de ahorro, garantía, tiempo de
   instalación, WhatsApp, correo: todos `null` en `ventas/src/lib/datos.ts`). Lo mismo con normas o cifras sin fuente.
+- **Ninguna crítica u observación se da por cierta sin contrastarla** (Diego, 29-11), venga del equipo, de un compañero o de
+  Claude: primero contra la guía de Brito, su retroalimentación y las decisiones ya tomadas (abajo). Si choca, se dice y se
+  propone una salida antes de cambiar nada. Ejemplo: sacar la segmentación de la lámina 4 parecía correcto, pero la guía la pide ahí.
 - Tienes autorización amplia para mejorar diseño y experiencia ("te autorizo a hacer todo, mándate"), pero las decisiones
   de negocio abiertas (abajo) se preguntan.
 - **Al terminar un bloque de trabajo**: actualiza los artefactos publicados **y** entrega el código base actualizado
@@ -157,7 +160,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:20 en total, Diego 6:39, Torres 6:20 y Lukas 6:21. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:24 en total, Diego 6:41, Torres 6:22 y Lukas 6:21. Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
@@ -178,6 +181,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   guion de la meta nombra el segmento; la sensibilidad cruza las dos variables al hablar (con el kit 5% más caro, ninguna
   conversión salva el VAN); la conclusión sigue el modelo de Brito del 19-11 (entorno, factor crítico, financiamiento mixto,
   riesgo del kit y su mitigación).
+- Lámina 4 (29-11): según la guía (slide 4, «Cliente/usuario»), lleva el segmento prioritario y los roles separados: usa el
+  conductor, decide y paga el dueño aunque no maneje (11,4% de los conductores de aplicación arrienda; Fielbaum y Tirachini, 2021).
+  Sin datos de la encuesta antes de presentarla: el «114 de 196» pasó a la lámina 19 como el hallazgo de la regresión (el uso
+  laboral deja de ser significativo al controlar por kilometraje; razón de probabilidades 2,59; anexo A26).
 - Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
   la nota «trazo ilustrativo» (pedido del equipo).
 
