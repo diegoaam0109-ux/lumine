@@ -16,7 +16,7 @@ G = {
  'Venimos a demostrar que hay otra respuesta: que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.'],
 'La bencina subió $370 por litro en un solo día': [
  'Esa alza ocurrió el 26 de marzo: / la mayor de los combustibles desde que existen registros.',
- '[Clic: dependencia del petróleo] Y el transporte depende casi por completo del petróleo. [Clic: meta 2035] El Estado fijó 2035 para vender solo livianos cero emisiones, / pero esa meta <u>mira al auto nuevo</u>. [PAUSA 1.5s] ¿Y el que ya circula?'],
+ '[Clic: dependencia del petróleo] Y nos golpea de lleno, porque el transporte depende casi por completo del petróleo. [Clic: meta 2035] La respuesta del Estado <u>mira al auto nuevo</u>: la meta es que, desde 2035, solo se vendan autos cero emisiones. [PAUSA 1.5s] ¿Y qué pasa con el que ya circula?'],
 
 # ------------------------------------------------------------------ Lukas: lámina 3
 'Quien trabaja con su auto paga cada alza sin alternativa': [
