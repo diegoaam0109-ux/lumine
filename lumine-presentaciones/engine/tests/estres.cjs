@@ -61,7 +61,10 @@ const URL = `http://127.0.0.1:8765/lumine-presentaciones/${ruta}/`;
     const hash = () => p.evaluate(() => location.hash);
     await p.goto(URL + '#10'); await p.waitForTimeout(1500);
     for (const [clave, n] of Object.entries(at)) {
-      await p.keyboard.type(clave, {delay: 80}); await p.waitForTimeout(1600);
+      await p.keyboard.type(clave, {delay: 80}); await p.waitForTimeout(200);
+      const aviso = await p.evaluate(() => { const j = document.getElementById('jump'); return j.style.display === 'block' ? j.textContent : ''; });
+      if (!aviso.startsWith('Ir a ' + clave)) fallas.push(`atajo «${clave}»: no se ve en pantalla (${aviso || 'nada'})`);
+      await p.keyboard.press('Enter'); await p.waitForTimeout(1600);
       if ((await hash()) !== '#' + n) fallas.push(`atajo «${clave}»: quedó en ${await hash()}, se esperaba #${n}`);
       await p.keyboard.press('Escape'); await p.waitForTimeout(1500);
       if ((await hash()) !== '#10') fallas.push(`Esc después de «${clave}»: quedó en ${await hash()}, se esperaba #10`);
