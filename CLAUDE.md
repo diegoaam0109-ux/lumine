@@ -163,7 +163,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:38 publicado (Diego 6:52, Torres 6:22, Lukas 6:24); en revisión 20:42 con el guion nuevo de Torres, tiempos por ajustar con el equipo. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:54 en total, Diego 6:52, Torres 6:38 y Lukas 6:24 (30-11, con el guion nuevo de Torres). Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
@@ -201,7 +201,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   el conductor conserva su auto) y la amenaza «sin norma se puede probar, pero no vender»; Porter (8) con su frase («atractivo medio,
   lo determinan…»); competidores (9) reconociendo que el gas conserva el auto y cuesta menos; FODA (10) más corto, pero se queda porque
   la guía de la presentación final lo pide; modelo (12) contado como historia, con la estrategia (diferenciación enfocada) y las dos
-  ventajas sostenibles del informe: la biblioteca (central) y el método Lumine. Siempre se cuida el relato: cada lámina retoma la anterior.
+  ventajas del informe. Versión final (Diego, 30-11): el Canvas (12) se cuenta como un sistema, sin recorrer bloque por bloque ni
+  adelantar cuotas, plataforma o técnicos: «el modelo es un círculo… la pieza que une los nueve bloques es la biblioteca… es nuestra
+  ventaja sostenible y la base de la diferenciación enfocada». Lámina 11 sin el techo de adopción (dato de la encuesta antes de
+  presentarla; queda en A27) y la meta explicada por lo que el taller puede atender; lámina 9 sin «fijémonos». Siempre se cuida el
+  relato: cada lámina retoma la anterior. No se recorta a los otros oradores para cuadrar el tiempo de uno.
 - Navegación (29-11, pedido del equipo para ensayar de pie): clic izquierdo avanza y clic derecho retrocede (paso o lámina), en el
   motor común, así que vale también para la Fase 3, la Fase 4 e IA aplicada.
 - Clics rápidos (29-11, falla vista en un ensayo: el doble clic ponía pantalla completa y pintaba la lámina de azul): el doble clic

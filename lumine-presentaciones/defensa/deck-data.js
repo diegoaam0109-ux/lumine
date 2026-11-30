@@ -94,12 +94,12 @@ window.DECK = {
    "frame": "laminas.html?embed&v=7ec34729d2#lamina-7",
    "preview": "laminas.html?embed&todo&v=7ec34729d2#lamina-7",
    "who": "Torres",
-   "sec": 47,
-   "notes": "<p>Para saber si el entorno respalda la propuesta, partimos por el macroentorno. El PESTEL da <u>+1,85</u> en una escala de −5 a +5: favorable moderado.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: oportunidades]</span> Tres hechos la habilitan: la vía de los proyectos experimentales permite probar en la calle una tecnología que la norma aún no contempla; la tecnología ya se fabrica a escala; y el conductor chileno conserva su auto, justo lo que el kit necesita. <span style=\"color:#7fc8e6;font-style:italic\">[Clic: amenazas]</span> En contra, falta la norma: se puede probar, pero no vender, y <u>el obstáculo es el plazo, no la legalidad</u>. <span style=\"color:#7fc8e6\">/</span> Y el dólar y el litio encarecen el kit.</p>",
+   "sec": 38,
+   "notes": "<p>¿El entorno respalda la propuesta? Partimos por el macroentorno: el PESTEL da <u>+1,85</u>, favorable moderado.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: oportunidades]</span> Tres hechos la habilitan: la vía de los proyectos experimentales permite probar en la calle lo que la norma aún no contempla; la tecnología ya se fabrica a escala; y el conductor chileno conserva su auto. <span style=\"color:#7fc8e6;font-style:italic\">[Clic: amenazas]</span> En contra, sin norma se puede probar, pero no vender: <u>el obstáculo es el plazo, no la legalidad</u>. <span style=\"color:#7fc8e6\">/</span> Y el dólar y el litio encarecen el kit.</p>",
    "steps": 2,
    "guion": [
-    "Para saber si el entorno respalda la propuesta, partimos por el macroentorno. El PESTEL da <u>+1,85</u> en una escala de −5 a +5: favorable moderado.",
-    "[Clic: oportunidades] Tres hechos la habilitan: la vía de los proyectos experimentales permite probar en la calle una tecnología que la norma aún no contempla; la tecnología ya se fabrica a escala; y el conductor chileno conserva su auto, justo lo que el kit necesita. [Clic: amenazas] En contra, falta la norma: se puede probar, pero no vender, y <u>el obstáculo es el plazo, no la legalidad</u>. / Y el dólar y el litio encarecen el kit."
+    "¿El entorno respalda la propuesta? Partimos por el macroentorno: el PESTEL da <u>+1,85</u>, favorable moderado.",
+    "[Clic: oportunidades] Tres hechos la habilitan: la vía de los proyectos experimentales permite probar en la calle lo que la norma aún no contempla; la tecnología ya se fabrica a escala; y el conductor chileno conserva su auto. [Clic: amenazas] En contra, sin norma se puede probar, pero no vender: <u>el obstáculo es el plazo, no la legalidad</u>. / Y el dólar y el litio encarecen el kit."
    ]
   },
   {
@@ -107,11 +107,11 @@ window.DECK = {
    "frame": "laminas.html?embed&v=7ec34729d2#lamina-8",
    "preview": "laminas.html?embed&todo&v=7ec34729d2#lamina-8",
    "who": "Torres",
-   "sec": 38,
-   "notes": "<p>Nuestra industria son las alternativas para gastar menos combustible. El análisis de la industria con las cinco fuerzas nos permite concluir que su atractivo es medio, y las fuerzas que lo determinan son dos. La más intensa son los nuevos entrantes: la misma vía experimental queda abierta a otros, así que llegar primero solo sirve si en ese tiempo acumulamos calibraciones.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: sustitutos]</span> Y la que más pesa son <u>los sustitutos</u>: el conductor tiene opciones sin riesgo regulatorio, <span style=\"color:#7fc8e6\">/</span> o simplemente no hacer nada.</p>",
+   "sec": 30,
+   "notes": "<p>Nuestra industria, las alternativas para gastar menos combustible, tiene un atractivo medio según las cinco fuerzas, y lo determinan dos. La más intensa son los nuevos entrantes: la vía experimental queda abierta a otros, así que llegar primero solo sirve si acumulamos calibraciones.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: sustitutos]</span> Y la que más pesa son <u>los sustitutos</u>: el conductor tiene opciones sin riesgo regulatorio, <span style=\"color:#7fc8e6\">/</span> o simplemente no hacer nada.</p>",
    "steps": 1,
    "guion": [
-    "Nuestra industria son las alternativas para gastar menos combustible. El análisis de la industria con las cinco fuerzas nos permite concluir que su atractivo es medio, y las fuerzas que lo determinan son dos. La más intensa son los nuevos entrantes: la misma vía experimental queda abierta a otros, así que llegar primero solo sirve si en ese tiempo acumulamos calibraciones.",
+    "Nuestra industria, las alternativas para gastar menos combustible, tiene un atractivo medio según las cinco fuerzas, y lo determinan dos. La más intensa son los nuevos entrantes: la vía experimental queda abierta a otros, así que llegar primero solo sirve si acumulamos calibraciones.",
     "[Clic: sustitutos] Y la que más pesa son <u>los sustitutos</u>: el conductor tiene opciones sin riesgo regulatorio, / o simplemente no hacer nada."
    ]
   },
@@ -159,12 +159,12 @@ window.DECK = {
    "frame": "laminas.html?embed&v=7ec34729d2#lamina-12",
    "preview": "laminas.html?embed&todo&v=7ec34729d2#lamina-12",
    "who": "Torres",
-   "sec": 60,
-   "notes": "<p>Con eso armamos el modelo de negocio: la propuesta va al dueño de un auto de alto kilometraje, que nos llega por la plataforma y el taller y paga una vez, en cuotas con terceros. Para entregarla calibramos, instalamos y formamos técnicos, con proveedores, el 3CV y las aseguradoras como socios.</p><p>Nuestra estrategia es la <u>diferenciación enfocada</u>, y la sostienen dos ventajas que no se copian: la <u>biblioteca de calibraciones</u>, porque cada modelo frena y acelera distinto, y calibrarlo se paga una vez y sirve para todos los autos de ese modelo; y el método Lumine, donde el diagnóstico, el informe a tres meses, la formación y la red se refuerzan entre sí. <span style=\"color:#7fc8e6\">/</span> Otras ventajas, como llegar primero o la reputación del ahorro medido, duran hasta que llegue otro.</p>",
+   "sec": 39,
+   "notes": "<p>El modelo es un círculo: el dueño paga una vez por un ahorro que conoce antes de comprar, recibe el kit calibrado para su auto y a los tres meses se lo medimos. <span style=\"color:#7fc8e6\">/</span> Esa medición mejora la calibración del siguiente.</p><p>Por eso la pieza que une los nueve bloques es la <u>biblioteca de calibraciones</u>: cada modelo se calibra una vez y sirve para todos, y quien quiera copiarla tiene que construirla auto por auto. Es nuestra ventaja sostenible y la base de la <u>diferenciación enfocada</u>.</p>",
    "steps": 0,
    "guion": [
-    "Con eso armamos el modelo de negocio: la propuesta va al dueño de un auto de alto kilometraje, que nos llega por la plataforma y el taller y paga una vez, en cuotas con terceros. Para entregarla calibramos, instalamos y formamos técnicos, con proveedores, el 3CV y las aseguradoras como socios.",
-    "Nuestra estrategia es la <u>diferenciación enfocada</u>, y la sostienen dos ventajas que no se copian: la <u>biblioteca de calibraciones</u>, porque cada modelo frena y acelera distinto, y calibrarlo se paga una vez y sirve para todos los autos de ese modelo; y el método Lumine, donde el diagnóstico, el informe a tres meses, la formación y la red se refuerzan entre sí. / Otras ventajas, como llegar primero o la reputación del ahorro medido, duran hasta que llegue otro."
+    "El modelo es un círculo: el dueño paga una vez por un ahorro que conoce antes de comprar, recibe el kit calibrado para su auto y a los tres meses se lo medimos. / Esa medición mejora la calibración del siguiente.",
+    "Por eso la pieza que une los nueve bloques es la <u>biblioteca de calibraciones</u>: cada modelo se calibra una vez y sirve para todos, y quien quiera copiarla tiene que construirla auto por auto. Es nuestra ventaja sostenible y la base de la <u>diferenciación enfocada</u>."
    ]
   },
   {
@@ -184,12 +184,12 @@ window.DECK = {
    "frame": "laminas.html?embed&v=7ec34729d2#lamina-14",
    "preview": "laminas.html?embed&todo&v=7ec34729d2#lamina-14",
    "who": "Torres",
-   "sec": 24,
-   "notes": "<p>Para responderlas investigamos en cuatro etapas. Cuatro entrevistas exploratorias nos dieron el lenguaje del cliente.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: expertos]</span> Cinco expertos fijaron las condiciones técnicas y legales. <span style=\"color:#7fc8e6;font-style:italic\">[Clic: encuesta]</span> Una encuesta midió intención, precio y forma de pago, con 196 respuestas válidas. <span style=\"color:#7fc8e6;font-style:italic\">[Clic: profundidad]</span> Y cuatro entrevistas en profundidad nos ayudaron a interpretarla.</p>",
+   "sec": 21,
+   "notes": "<p>Para responderlas investigamos en cuatro etapas: cuatro entrevistas exploratorias, para el lenguaje del cliente;</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: expertos]</span> cinco expertos, para las condiciones técnicas y legales; <span style=\"color:#7fc8e6;font-style:italic\">[Clic: encuesta]</span> una encuesta de 196 respuestas válidas, para medir intención y precio, <span style=\"color:#7fc8e6;font-style:italic\">[Clic: profundidad]</span> y cuatro entrevistas en profundidad, para interpretarla.</p>",
    "steps": 3,
    "guion": [
-    "Para responderlas investigamos en cuatro etapas. Cuatro entrevistas exploratorias nos dieron el lenguaje del cliente.",
-    "[Clic: expertos] Cinco expertos fijaron las condiciones técnicas y legales. [Clic: encuesta] Una encuesta midió intención, precio y forma de pago, con 196 respuestas válidas. [Clic: profundidad] Y cuatro entrevistas en profundidad nos ayudaron a interpretarla."
+    "Para responderlas investigamos en cuatro etapas: cuatro entrevistas exploratorias, para el lenguaje del cliente;",
+    "[Clic: expertos] cinco expertos, para las condiciones técnicas y legales; [Clic: encuesta] una encuesta de 196 respuestas válidas, para medir intención y precio, [Clic: profundidad] y cuatro entrevistas en profundidad, para interpretarla."
    ]
   },
   {
@@ -2107,13 +2107,13 @@ window.DECK = {
   {
    "n": 12,
    "title": "La biblioteca de calibraciones une los nueve bloques del modelo",
-   "sec": 60,
+   "sec": 39,
    "motivo": "la ventaja sostenible se nombra en la conclusión"
   },
   {
    "n": 8,
    "title": "Industria de atractivo medio: los sustitutos son la fuerza principal",
-   "sec": 38,
+   "sec": 30,
    "motivo": "los sustitutos aparecen en la lámina de competidores"
   },
   {
