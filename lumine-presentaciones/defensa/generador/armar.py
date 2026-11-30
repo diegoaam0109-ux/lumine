@@ -140,7 +140,8 @@ def flujo():
     return f'<svg class="flujo" viewBox="0 0 1920 1081" aria-hidden="true">{caminos}</svg>'
 
 def foto(src, estilo='', pie='Imagen ilustrativa'):
-    return f'<figure class="foto-l" style="{estilo}"><img src="img/{src}.jpg" alt=""><figcaption>{pie}</figcaption></figure>'
+    # Foto integrada a la lámina: marco con esquinas suaves, color enfriado y el rótulo como pie, fuera de la imagen.
+    return f'<figure class="foto-l" style="{estilo}"><div class="marco"><img src="img/{src}.jpg" alt=""></div><figcaption>{pie}</figcaption></figure>'
 
 # =========================================================================== 1 · Apertura
 lam('negro', f'''<img class="foto" src="img/rayos-oscuro.jpg" alt="">
