@@ -108,14 +108,36 @@ EXPERTOS = {e['eje']: e for e in json.load(open(os.path.join(DEF, 'expertos', 'e
 def nombres(t):
     return re.sub(r'\{\{(\w+)\.(\w+)\}\}', lambda m: EXPERTOS[m.group(1)][m.group(2)], t)
 
-def onda(fase, amp, base):
+def onda_pts(fase, amp, base, pico=0):
     # Periódica cada 1920 px y dibujada en dos anchos: al desplazarla 1920 px a la izquierda el corte no se nota.
+    # pico: aceleraciones del motor a combustión, picos hacia arriba (más consumo) que el kit suaviza.
     pts = []
-    for i in range(193):
-        t = i * 20 / 1920
+    for i in range(385):
+        t = i * 10 / 1920
         y = base + amp * (.62 * math.sin(2 * math.pi * (t * 4 + fase)) + .25 * math.sin(2 * math.pi * (t * 9 + fase * 1.7)) + .13 * math.sin(2 * math.pi * t))
-        pts.append(f'{i * 20},{y:.1f}')
-    return 'M' + ' L'.join(pts)
+        if pico:
+            y -= pico * (max(0, math.sin(2 * math.pi * (t * 5 + .15))) ** 12 + .7 * max(0, math.sin(2 * math.pi * (t * 7 + .55))) ** 14)
+        pts.append((i * 10, y))
+    return pts
+
+def onda(fase, amp, base, pico=0):
+    return 'M' + ' L'.join(f'{x},{y:.1f}' for x, y in onda_pts(fase, amp, base, pico))
+
+def ahorro_area():
+    # Área entre el consumo original (arriba) y el consumo con el kit (abajo): el ahorro, sin cifras ni escala.
+    a, b = onda_pts(0, 58, 96, 44), onda_pts(.02, 50, 158)
+    return 'M' + ' L'.join(f'{x},{y:.1f}' for x, y in a + b[::-1]) + ' Z'
+
+# Cables del kit sobre la imagen rayos-oscuro.jpg (coordenadas de la imagen, 1920 × 1081): de la batería a la
+# unidad de control y de ahí al motor de la rueda trasera, uno por cada cable naranjo.
+CABLES = [
+    [(989, 885), (959, 872), (919, 862), (904, 839), (909, 816), (934, 810), (964, 812), (1004, 822), (1164, 824), (1304, 822), (1324, 812), (1344, 800), (1384, 796), (1424, 800), (1464, 806)],
+    [(989, 885), (959, 872), (919, 862), (904, 839), (909, 818), (934, 818), (964, 817), (1004, 828), (1164, 829), (1304, 828), (1344, 834), (1384, 848), (1424, 856), (1464, 861)],
+]
+def flujo():
+    d = lambda c: 'M' + ' L'.join(f'{x},{y}' for x, y in c)
+    caminos = ''.join(f'<path class="pn" d="{d(c)}" pathLength="100" style="--r:{i * .25}s"/><path class="pc" d="{d(c)}" pathLength="100" style="--r:{i * .25}s"/>' for i, c in enumerate(CABLES))
+    return f'<svg class="flujo" viewBox="0 0 1920 1081" aria-hidden="true">{caminos}</svg>'
 
 def foto(src, estilo='', pie='Imagen ilustrativa'):
     return f'<figure class="foto-l" style="{estilo}"><img src="img/{src}.jpg" alt=""><figcaption>{pie}</figcaption></figure>'
@@ -123,11 +145,12 @@ def foto(src, estilo='', pie='Imagen ilustrativa'):
 # =========================================================================== 1 · Apertura
 lam('negro', f'''<img class="foto" src="img/rayos-oscuro.jpg" alt="">
 <div class="velo"></div>
+<div class="halo"></div><div class="escaneo"></div>{flujo()}
 <header class="barra"><span class="lg" data-logo="40"></span><span class="der">Ruta 213 · <b>0</b> km</span></header>
 <div class="p-tit"><p class="rot">Defensa final · Taller Integrador II · Grupo 1</p>
 <h1 class="tit">Lumine Motors</h1>
 <p class="lema">Tu mismo auto, ahora híbrido.</p></div>
-<svg class="osc" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true"><g class="mueve m1"><path class="t1" d="{onda(0, 58, 96)}" pathLength="1"/></g><g class="mueve m2"><path class="t2" d="{onda(.02, 50, 158)}" pathLength="1"/></g></svg>
+<svg class="osc" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gAhorro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="230"><stop offset="0" stop-color="#22b8f0" stop-opacity=".18"/><stop offset="1" stop-color="#22b8f0" stop-opacity=".03"/></linearGradient></defs><g class="mueve m0"><path class="area" d="{ahorro_area()}"/></g><g class="mueve m1"><path class="t1" d="{onda(0, 58, 96, 44)}" pathLength="1"/></g><g class="mueve m2"><path class="t2" d="{onda(.02, 50, 158)}" pathLength="1"/></g></svg>
 <div class="osc-et"><span><i class="c1"></i>Consumo del auto original</span><span><i class="c2"></i>Consumo con el kit</span></div>
 <footer class="pie">Diego Alarcón · Benjamín Torres · Lukas Verdugo<span>Profesor guía Roberto Brito · ICMA 1001 · UNAB · diciembre de 2026</span></footer>
 <p class="cred">Imagen ilustrativa</p>''',

@@ -207,8 +207,13 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   Pulido (29-11): auto 10% más chico y más abajo, sin tocar el texto; barra superior solo con el logo y «Ruta 213 · 0 km»;
   «Defensa final · Taller Integrador II · Grupo 1» en la línea sobre el título e ICMA 1001 en el pie; leyenda en tipo oración;
   «Imagen ilustrativa» chica y discreta abajo a la derecha (se mantiene: es una decisión del equipo rotular las imágenes).
-- Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla (única animación en bucle) y sin
-  la nota «trazo ilustrativo» (pedido del equipo).
+- Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla y sin la nota «trazo ilustrativo»
+  (pedido del equipo). Desde el 30-11 (pedido del equipo, que cambia la regla de «única animación en bucle»): la onda del auto
+  original tiene picos de aceleración, el espacio entre las dos ondas va sombreado en celeste (el ahorro, sin cifras ni escala),
+  resplandor celeste sutil tras el auto, un barrido de escaneo que ilumina el chasis una vez al entrar y pulsos de energía en
+  bucle por los cables del kit (naranjo de la batería a la rueda, celeste de vuelta). En el PDF y con movimiento reducido no hay
+  pulsos ni barrido. Se descartaron, por no estar en el informe o duplicar la lámina 6, las métricas tipo HUD
+  («−35%», «48 h», «100% reversible») y la etiqueta «Modo híbrido activo».
 
 ## Pendientes y preguntas abiertas
 
