@@ -1133,7 +1133,7 @@ pos = {s_['titulo']: i for i, s_ in enumerate(L, 1)}
 recorte = [dict(n=pos[t], title=t, sec=L[pos[t] - 1]['sec'], motivo=m) for t, m in RECORTE]
 preguntas = [dict(quien=q, pregunta=pr, respuesta=r, anexo=a) for q, pr, r, a in PREGUNTAS]
 tipo = [dict(area=a, n=n, tema=t, anexo=x) for a, n, t, x in PREGUNTAS_TIPO]
-deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, videoNavega=True, atajos=atajos, atajosAyuda='qr Lumine Habilita · qr2 plataforma comercial (Esc vuelve)', oradores=['Diego', 'Torres', 'Lukas'], ppm=PPM, slides=slides, annex=annex, recorte=recorte, preguntas=preguntas, tipo=tipo)
+deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, videoNavega=True, atajos=atajos, atajosAyuda='qr + Enter Lumine Habilita · qr2 + Enter plataforma comercial (Esc vuelve)', oradores=['Diego', 'Torres', 'Lukas'], ppm=PPM, slides=slides, annex=annex, recorte=recorte, preguntas=preguntas, tipo=tipo)
 js = 'window.DECK = ' + json.dumps(deck, ensure_ascii=False, indent=1) + ';\n'
 open(os.path.join(DEF, 'deck-data.js'), 'w').write(js)
 

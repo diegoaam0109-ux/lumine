@@ -212,7 +212,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   ya no hace nada, un segundo clic a menos de 300 ms no navega y nada se selecciona; `engine/tests/estres.cjs` lo prueba en las cuatro.
   Reloj de la exposición: T lo muestra u oculta y R lo reinicia a 00:00 (la vista del orador tiene su propio botón).
   Láminas de QR a pantalla completa (Diego, 30-11), después de los anexos y fuera del índice: «qr» abre Lumine Habilita y «qr2» la
-  plataforma comercial (atajos de texto del motor, `D.atajos`); también aparecen con P y Esc vuelve a la lámina de origen. Los QR
+  plataforma comercial (atajos de texto del motor, `D.atajos`; se escriben como los números, se ven en pantalla y se confirman con Enter); también aparecen con P y Esc vuelve a la lámina de origen. Los QR
   se verificaron con un lector (llevan a /lumine/habilita/ y /lumine/ventas/).
   En la defensa (`videoNavega`), el clic sobre los videos de las láminas 25 y 29 también avanza, en vez de pausarlos.
 - Ansoff (lámina 23, 30-11): «relacionada» y «Red Lumine, año 3» en dos líneas dentro de su casilla; la flecha termina antes del rótulo.
