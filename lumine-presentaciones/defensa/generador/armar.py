@@ -269,9 +269,9 @@ lam('blanco', cab('02 · El entorno', 'PESTEL', 'Entorno favorable moderado:', '
 <div class="zona"><div class="g2" style="grid-template-columns:1000px 1fr;gap:60px">
  <div>{''.join(sv)}</div>
  <div><p class="rot">Balance ponderado</p><p class="prota" style="font-size:150px">+{cuenta(1.85, 2, esp=.8)}</p>
-  <div data-f="1" style="margin-top:18px"><p class="rot" style="color:var(--fg)">Oportunidades</p><p class="leyenda" style="font-size:28px;margin-top:6px">Tecnología madura · el conductor conserva su auto</p></div>
-  <div data-f="2" style="margin-top:18px"><p class="rot" style="color:var(--fg)">Amenazas</p><p class="leyenda" style="font-size:28px;margin-top:6px">Sin norma no se vende · dólar y litio al alza</p></div></div>
-</div></div>''' + fuente('Fuente: Elaboración propia con base en Ley N° 21.793 (2026), Banco Central de Chile (2026), INE (2026), Ministerio del Medio Ambiente (2026) y Dornoff et al. (2022).'),
+  <div data-f="1" style="margin-top:18px"><p class="rot" style="color:var(--fg)">Oportunidades</p><p class="leyenda" style="font-size:28px;margin-top:6px">Vía experimental para probar<br>Tecnología madura<br>El conductor conserva su auto</p></div>
+  <div data-f="2" style="margin-top:18px"><p class="rot" style="color:var(--fg)">Amenazas</p><p class="leyenda" style="font-size:28px;margin-top:6px">Sin norma se prueba, pero no se vende<br>Dólar y litio al alza</p></div></div>
+</div></div>''' + fuente('Fuente: Elaboración propia con base en Ministerio de Transportes y Telecomunicaciones (2021). Decreto Supremo N° 67 de 2020; Banco Central de Chile (2026), INE (2026), Ministerio del Medio Ambiente (2026) y Dornoff et al. (2022).'),
     'Torres', 25,
     ['El análisis PESTEL da +1,85 en una escala de −5 a +5: un entorno favorable moderado. Lo que más pesa es la tecnología, con +4, y lo legal, con apenas +1.',
      '[Clic] Las dos oportunidades más fuertes: la tecnología ya se fabrica a escala y se vende como kit en otros mercados, y el conductor chileno conserva su auto. [Clic] Las dos amenazas deciden cuándo y a qué costo entrar: sin una norma que incluya los sistemas aditivos no se vende, y el dólar y el litio encarecen el kit justo cuando el cliente puede pagar menos.'],

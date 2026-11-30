@@ -163,7 +163,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:38 en total, Diego 6:52, Torres 6:22 y Lukas 6:24. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:38 publicado (Diego 6:52, Torres 6:22, Lukas 6:24); en revisión 20:42 con el guion nuevo de Torres, tiempos por ajustar con el equipo. Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
@@ -195,6 +195,13 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   los comparables, 38 flujo del inversionista con su resultado (Ke 8,22%, TIR 18,41%, VAN $144,6 M); luego escenarios y sensibilidad. La mitigación del kit se nombra completa: precio fijo, forward y la regla de $3,31 M.
   «El VAN puro sería −$14,4 M»; «según nuestra estimación» antes de las 24 de 39 competencias; en la operación diaria el límite
   lo ponen las horas de los dúos y la llegada de los kits (no solo los kits); las ventas las limita la captación.
+- Retroalimentación de Brito en la presentación de las Fases 1 y 2 (transcripción entregada por Diego el 30-11), aplicada solo al guion
+  de Torres sin recortar a los demás: PESTEL (7) contado como «¿el entorno respalda la propuesta?» con tres hechos que la habilitan
+  (vía de los proyectos experimentales, D.S. 67 de 2020, en vez de la Ley 21.793, que dejó de ser relevante; tecnología a escala;
+  el conductor conserva su auto) y la amenaza «sin norma se puede probar, pero no vender»; Porter (8) con su frase («atractivo medio,
+  lo determinan…»); competidores (9) reconociendo que el gas conserva el auto y cuesta menos; FODA (10) más corto, pero se queda porque
+  la guía de la presentación final lo pide; modelo (12) contado como historia, con la estrategia (diferenciación enfocada) y las dos
+  ventajas sostenibles del informe: la biblioteca (central) y el método Lumine. Siempre se cuida el relato: cada lámina retoma la anterior.
 - Navegación (29-11, pedido del equipo para ensayar de pie): clic izquierdo avanza y clic derecho retrocede (paso o lámina), en el
   motor común, así que vale también para la Fase 3, la Fase 4 e IA aplicada.
 - Clics rápidos (29-11, falla vista en un ensayo: el doble clic ponía pantalla completa y pintaba la lámina de azul): el doble clic

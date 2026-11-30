@@ -35,23 +35,23 @@ G = {
  'Esa es la brecha que tomamos. Lumine sería un taller que <u>hibrida el auto que el cliente ya tiene</u>: dos motores en las ruedas traseras, una batería que se carga al frenar y una unidad de control por modelo.',
  '[Clic: ahorro] Con Plus, gastaría <u>entre unos 86 mil y 153 mil pesos menos</u> al mes, según cuánto maneje; es una simulación que falta medir. [Clic: sin enchufe] Sin enchufe y sin tocar el motor ni los frenos.'],
 'Entorno favorable moderado: +1,85, con la norma pendiente': [
- '¿El entorno lo permite? El PESTEL da <u>+1,85</u> en una escala de −5 a +5: favorable moderado.',
- '[Clic: oportunidades] A favor, la tecnología ya se fabrica a escala y el conductor chileno conserva su auto. [Clic: amenazas] En contra, <u>sin una norma para sistemas aditivos no se vende</u>, / y el dólar y el litio encarecen el kit.'],
+ 'Para saber si el entorno respalda la propuesta, partimos por el macroentorno. El PESTEL da <u>+1,85</u> en una escala de −5 a +5: favorable moderado.',
+ '[Clic: oportunidades] Tres hechos la habilitan: la vía de los proyectos experimentales permite probar en la calle una tecnología que la norma aún no contempla; la tecnología ya se fabrica a escala; y el conductor chileno conserva su auto, justo lo que el kit necesita. [Clic: amenazas] En contra, falta la norma: se puede probar, pero no vender, y <u>el obstáculo es el plazo, no la legalidad</u>. / Y el dólar y el litio encarecen el kit.'],
 'Industria de atractivo medio: los sustitutos son la fuerza principal': [
- 'La industria son las alternativas para gastar menos combustible, y su atractivo es medio. La fuerza más intensa son los nuevos entrantes: la vía legal que usaríamos queda abierta a otros.',
- '[Clic: sustitutos] Pero la que más pesa son <u>los sustitutos</u>: el conductor tiene opciones sin riesgo regulatorio, / o simplemente no hacer nada.'],
+ 'Nuestra industria son las alternativas para gastar menos combustible. El análisis de la industria con las cinco fuerzas nos permite concluir que su atractivo es medio, y las fuerzas que lo determinan son dos. La más intensa son los nuevos entrantes: la misma vía experimental queda abierta a otros, así que llegar primero solo sirve si en ese tiempo acumulamos calibraciones.',
+ '[Clic: sustitutos] Y la que más pesa son <u>los sustitutos</u>: el conductor tiene opciones sin riesgo regulatorio, / o simplemente no hacer nada.'],
 'Nadie más conserva el auto con más de siete años': [
  'El gas es la alternativa más barata, pero solo hasta siete años, y el híbrido y el eléctrico nuevos exigen cambiar de auto. A Lumine le falta la certificación, que llega con la norma.',
  '[Clic: se destaca la fila] Fijémonos en la fila que decide: <u>el auto con más de siete años no tiene hoy ninguna alternativa formal</u>. Ahí nos diferenciamos: el mismo auto, sin enchufe ni límite de antigüedad.'],
 'Las amenazas son la norma y el costo del kit': [
- 'El FODA lo resume: fortalezas propias, debilidades que se pueden corregir y dos amenazas que pesan más que todo: <u>la norma y el costo del kit</u>.',
- '[Clic: tres temas] Del cruce salen once estrategias en tres temas: habilitación formal, acceso comercial, y conocimiento y escala.'],
+ 'El FODA lo resume: las amenazas que más pesan son <u>la norma y el costo del kit</u>.',
+ '[Clic: tres temas] De sus cruces salen tres temas: habilitación formal, acceso comercial, y conocimiento y escala.'],
 'Entrada: 73.908 autos laborales y meta de 2.850 en cinco años': [
  '¿Cuánto mercado hay? Más de cuatro millones de autos a combustión en el país, [Clic: disponible] casi 1,7 millones en la Región Metropolitana.',
  '[Clic: segmento de entrada] Entramos por unos 74 mil autos de trabajo con alto kilometraje. [Clic: techo] Con la intención que medimos, el techo sería de unos 22 mil. [Clic: meta] Y la meta son <u>2.850 instalaciones</u> en cinco años: / poco más de una de cada ocho de ese techo.'],
 'La biblioteca de calibraciones une los nueve bloques del modelo': [
- 'En el modelo de negocio, paga el dueño del auto, en cuotas a través de terceros, y llegamos por la plataforma y el taller propio.',
- 'La pieza que une todo es la <u>biblioteca de calibraciones</u>: permite prometer un ahorro por modelo antes de instalar, y nadie la puede comprar. / Es nuestra ventaja competitiva sostenible.'],
+ 'Con eso armamos el modelo de negocio: la propuesta va al dueño de un auto de alto kilometraje, que nos llega por la plataforma y el taller y paga una vez, en cuotas con terceros. Para entregarla calibramos, instalamos y formamos técnicos, con proveedores, el 3CV y las aseguradoras como socios.',
+ 'Nuestra estrategia es la <u>diferenciación enfocada</u>, y la sostienen dos ventajas que no se copian: la <u>biblioteca de calibraciones</u>, porque cada modelo frena y acelera distinto, y calibrarlo se paga una vez y sirve para todos los autos de ese modelo; y el método Lumine, donde el diagnóstico, el informe a tres meses, la formación y la red se refuerzan entre sí. / Otras ventajas, como llegar primero o la reputación del ahorro medido, duran hasta que llegue otro.'],
 'Cinco preguntas abiertas antes de invertir': [
  'Hasta aquí concluimos tres cosas: el problema existe, nadie atiende al auto con años y la biblioteca sostiene el modelo. Pero estas cinco preguntas <u>solo podía responderlas el mercado</u>. [PAUSA 1.5s] Sin esas respuestas, no había plan comercial.'],
 'Investigamos en cuatro etapas, de escuchar a medir': [
