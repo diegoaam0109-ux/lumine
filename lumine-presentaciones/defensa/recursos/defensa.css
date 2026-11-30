@@ -536,3 +536,27 @@ body{font-family:Archivo,sans-serif}
 .portada .cred{top:auto;bottom:126px;right:96px;font-size:18px;letter-spacing:.12em;opacity:.55}
 /* Segundo logo (afiliación doble): a la izquierda de la foto, simétrico al primero. */
 .ficha .logo-inst.izq{right:auto;left:-18px}
+/* Portada, atmósfera y movimiento (30-11, pedido del equipo). La caja del auto: right -30px, top 210px, 1400 × 788 px. */
+.portada .halo{position:absolute;right:-30px;top:210px;width:1400px;height:788px;z-index:1;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 52% 46% at 56% 58%,rgba(34,184,240,.13),rgba(34,184,240,.05) 55%,transparent 75%)}
+/* Barrido de escaneo: una sola pasada al entrar a la portada. */
+.portada .escaneo{position:absolute;right:-30px;top:210px;width:1400px;height:788px;z-index:1;overflow:hidden;pointer-events:none;mix-blend-mode:screen;
+  -webkit-mask-image:url(../img/rayos-oscuro.jpg);mask-image:url(../img/rayos-oscuro.jpg);-webkit-mask-size:100% 100%;mask-size:100% 100%;mask-mode:luminance}
+.portada .escaneo::before,.portada .escaneo::after{content:"";position:absolute;top:0;bottom:0;left:-220px;width:220px;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(34,184,240,.35) 45%,rgba(140,225,255,1) 86%,#fff 92%,transparent);
+  animation:escanea 2.2s cubic-bezier(.45,0,.25,1) 1s both}
+@keyframes escanea{0%{transform:translateX(0);opacity:0}10%{opacity:1}88%{opacity:1}100%{transform:translateX(1640px);opacity:0}}
+/* Pulsos de energía por los cables: naranjo de la batería a la rueda (asistencia) y celeste de vuelta (frenado). */
+.portada .flujo{position:absolute;right:-30px;top:210px;width:1400px;height:788px;z-index:1;pointer-events:none;overflow:visible}
+.portada .flujo path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:8;stroke-dasharray:12 300;stroke-dashoffset:12}
+.portada .flujo .pn{stroke:#ffc27a;filter:drop-shadow(0 0 6px #ff9a3d) drop-shadow(0 0 14px rgba(255,140,40,.8));animation:pulso-ida 5s linear calc(3.4s + var(--r)) infinite}
+.portada .flujo .pc{stroke:#9fe9ff;filter:drop-shadow(0 0 6px #22b8f0) drop-shadow(0 0 14px rgba(34,184,240,.85));animation:pulso-vuelta 5s linear calc(3.4s + var(--r)) infinite}
+@keyframes pulso-ida{0%{stroke-dashoffset:12;opacity:1}38%{stroke-dashoffset:-100;opacity:1}39%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes pulso-vuelta{0%,50%{stroke-dashoffset:-100;opacity:0}51%{stroke-dashoffset:-100;opacity:1}89%{stroke-dashoffset:12;opacity:1}90%,100%{stroke-dashoffset:12;opacity:0}}
+/* Sombreado del ahorro entre las dos ondas. */
+.osc .area{fill:url(#gAhorro);stroke:none;stroke-dasharray:none;animation:aparece-area 1.2s ease 3.6s both}
+@keyframes aparece-area{from{opacity:0}}
+/* PDF de respaldo y movimiento reducido: sin pulsos ni barrido; el sombreado y el resplandor se quedan. */
+.todo .portada .flujo,.todo .portada .escaneo{display:none}
+.todo .osc .area{animation:none}
+@media (prefers-reduced-motion: reduce){.portada .flujo,.portada .escaneo{display:none}.osc .area{animation:none}}
