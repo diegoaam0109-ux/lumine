@@ -332,8 +332,8 @@ lam('blanco', cab('02 · El entorno', 'FODA', 'Las amenazas son la norma', 'y el
 emb = [('Mercado total (TAM)', 4409729, 'autos y taxis a combustión del país', 1100), ('Mercado disponible (SAM)', 1685930, 'los mismos, en la Región Metropolitana', 900),
        ('Segmento de entrada', 73908, 'taxis, colectivos y autos de aplicación de alto kilometraje', 680),
        ('Meta en cinco años (SOM)', 2850, 'instalaciones: lo que el taller puede atender con los modelos calibrados', 300)]
-eb = ''.join(f'<div data-f="{i}" style="display:flex;align-items:center;gap:24px;margin-bottom:12px"><div style="width:{w}px;height:72px;flex:none;background:{"var(--ac)" if i == 3 else ("var(--tinta-p)" if i == 2 else "#c8cace")};display:flex;align-items:center;padding-left:20px">'
-             f'<b style="font:700 46px ArchivoC;color:{"#fff" if i in (2, 3) else "var(--tinta-p)"}">{f"{v:,}".replace(",", ".")}</b></div><div style="flex:1;min-width:0"><p style="font:500 24px ArchivoSC;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)">{t}</p><p style="font:400 24px Archivo;color:var(--mu)">{d}</p></div></div>'
+eb = ''.join(f'<div data-f="{i}" style="display:flex;align-items:center;gap:32px;margin-bottom:34px"><div style="width:{w}px;height:110px;flex:none;background:{"var(--ac)" if i == 3 else ("var(--tinta-p)" if i == 2 else "#c8cace")};display:flex;align-items:center;padding-left:28px">'
+             f'<b style="font:700 68px ArchivoC;color:{"#fff" if i in (2, 3) else "var(--tinta-p)"}">{f"{v:,}".replace(",", ".")}</b></div><div style="flex:1;min-width:0"><p style="font:500 28px ArchivoSC;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)">{t}</p><p style="font:400 28px/1.3 Archivo;color:var(--mu);margin-top:4px">{d}</p></div></div>'
              for i, (t, v, d, w) in enumerate(emb))
 lam('blanco', cab('02 · El mercado', 'TAM, SAM y SOM', 'Entrada: 73.908 autos laborales', 'y meta de 2.850 en cinco años') + f'<div class="zona" style="top:392px">{eb}</div>' +
     fuente('Fuentes: INE (2025). Parque de vehículos en circulación 2024; elaboración propia. Supuesto del equipo: 30% de los autos de aplicación son de alto kilometraje.'),
