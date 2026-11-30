@@ -41,14 +41,14 @@ G = {
  'Nuestra industria son las alternativas para gastar menos combustible. El análisis de la industria con las cinco fuerzas nos permite concluir que su atractivo es medio, y las fuerzas que lo determinan son dos. La más intensa son los nuevos entrantes: la misma vía experimental queda abierta a otros, así que llegar primero solo sirve si en ese tiempo acumulamos calibraciones.',
  '[Clic: sustitutos] Y la que más pesa son <u>los sustitutos</u>: el conductor tiene opciones sin riesgo regulatorio, / o simplemente no hacer nada.'],
 'Nadie más conserva el auto con más de siete años': [
- 'El gas es la alternativa más barata, pero solo hasta siete años, y el híbrido y el eléctrico nuevos exigen cambiar de auto. A Lumine le falta la certificación, que llega con la norma.',
- '[Clic: se destaca la fila] Fijémonos en la fila que decide: <u>el auto con más de siete años no tiene hoy ninguna alternativa formal</u>. Ahí nos diferenciamos: el mismo auto, sin enchufe ni límite de antigüedad.'],
+ 'El gas es la alternativa más barata y conserva el auto; el híbrido y el eléctrico nuevos exigen cambiarlo. A Lumine le falta la certificación, que llega con la norma.',
+ '[Clic: se destaca la fila] Pero en la fila que decide, <u>el auto con más de siete años</u>, nadie ofrece hoy una alternativa formal. Ahí nos diferenciamos: el mismo auto, sin enchufe ni límite de antigüedad.'],
 'Las amenazas son la norma y el costo del kit': [
  'El FODA lo resume: las amenazas que más pesan son <u>la norma y el costo del kit</u>.',
  '[Clic: tres temas] De sus cruces salen tres temas: habilitación formal, acceso comercial, y conocimiento y escala.'],
 'Entrada: 73.908 autos laborales y meta de 2.850 en cinco años': [
  '¿Cuánto mercado hay? Más de cuatro millones de autos a combustión en el país, [Clic: disponible] casi 1,7 millones en la Región Metropolitana.',
- '[Clic: segmento de entrada] Entramos por unos 74 mil autos de trabajo con alto kilometraje. [Clic: techo] Con la intención que medimos, el techo sería de unos 22 mil. [Clic: meta] Y la meta son <u>2.850 instalaciones</u> en cinco años: / poco más de una de cada ocho de ese techo.'],
+ '[Clic: segmento de entrada] Entramos por unos 74 mil autos de trabajo con alto kilometraje. [Clic: meta] Y la meta son <u>2.850 instalaciones</u> en cinco años: / lo que un taller propio puede atender con los modelos que tengamos calibrados.'],
 'La biblioteca de calibraciones une los nueve bloques del modelo': [
  'Con eso armamos el modelo de negocio: la propuesta va al dueño de un auto de alto kilometraje, que nos llega por la plataforma y el taller y paga una vez, en cuotas con terceros. Para entregarla calibramos, instalamos y formamos técnicos, con proveedores, el 3CV y las aseguradoras como socios.',
  'Nuestra estrategia es la <u>diferenciación enfocada</u>, y la sostienen dos ventajas que no se copian: la <u>biblioteca de calibraciones</u>, porque cada modelo frena y acelera distinto, y calibrarlo se paga una vez y sirve para todos los autos de ese modelo; y el método Lumine, donde el diagnóstico, el informe a tres meses, la formación y la red se refuerzan entre sí. / Otras ventajas, como llegar primero o la reputación del ahorro medido, duran hasta que llegue otro.'],
