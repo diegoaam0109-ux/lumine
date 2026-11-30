@@ -106,7 +106,7 @@
     <b>Número + Enter</b> ir a esa lámina (0: apertura)<br><b>Inicio / Fin</b> apertura / cierre<br>
     <b>Z</b> lupa: clic para ampliar o mover el foco; Z / Esc para salir<br>
     <b>L</b> activar / apagar puntero láser<br><b>T</b> mostrar u ocultar el reloj de la exposición · <b>R</b> reiniciarlo<br><b>P</b> buscar anexos; ↑↓ elegir, Enter abrir<br>
-    <b>Esc</b> salir de lupa o volver desde preguntas a la lámina de origen<br><b>?</b> mostrar u ocultar esta ayuda</div>
+    <b>Esc</b> salir de lupa o volver desde preguntas a la lámina de origen<br>${D.atajosAyuda ? '<b>' + D.atajosAyuda + '</b><br>' : ''}<b>?</b> mostrar u ocultar esta ayuda</div>
     <dialog id="questions" aria-labelledby="questions-title"><div class="questions-head"><div>
       <span class="eyebrow">DEFENSA · ${D.annex.length} ANEXOS</span><h2 id="questions-title">Preguntas y respaldo</h2></div>
       <button id="questions-close" aria-label="Cerrar preguntas y volver">Esc · Volver</button></div>
@@ -400,11 +400,32 @@
   dialog.addEventListener('cancel', e => { e.preventDefault(); returnFromQuestions(); });
   $('questions-close').onclick = returnFromQuestions;
 
+  /* Atajos de texto (D.atajos, por ejemplo «qr» y «qr2»): abren esa lámina como un anexo; Esc vuelve a la de origen.
+     Si un atajo es el comienzo de otro, se espera 700 ms la tecla siguiente. Las teclas que no forman un atajo siguen igual. */
+  let tecleo = '', tecleoT = 0, tecleoTimer = 0;
+  function abrirAtajo(n) {
+    tecleo = ''; clearTimeout(tecleoTimer);
+    if (returnOrigin === null) returnOrigin = cur;
+    go(n - 1, {jump: true}); notifySpeaker();
+  }
+  function atajo(lower) {
+    if (!D.atajos) return false;
+    const ahora = performance.now(); if (ahora - tecleoT > 1200) tecleo = ''; tecleoT = ahora;
+    const prueba = tecleo + lower, claves = Object.keys(D.atajos);
+    if (!claves.some(c => c.startsWith(prueba))) { tecleo = ''; return false; }
+    tecleo = prueba; clearTimeout(tecleoTimer);
+    const destino = D.atajos[prueba], sigue = claves.some(c => c !== prueba && c.startsWith(prueba));
+    if (destino && !sigue) abrirAtajo(destino);
+    else if (destino) tecleoTimer = setTimeout(() => abrirAtajo(destino), 700);
+    return true;
+  }
+
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && !enCampo(e.target)) { e.preventDefault(); return; }
     finishTransition();
     if (dialog.open || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key, lower = k.toLowerCase();
+    if (k.length === 1 && atajo(lower)) { e.preventDefault(); return; }
     if (/^[0-9]$/.test(k)) { typed += k; $('jump').textContent = 'Ir a ' + typed; $('jump').style.display = 'block'; return; }
     if (k === 'Enter' && typed) { go(parseInt(typed, 10) - 1, {jump: true}); typed = ''; $('jump').style.display = 'none'; return; }
     if (k === 'Escape') {

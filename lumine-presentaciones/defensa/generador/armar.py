@@ -509,8 +509,8 @@ ans = '''<svg class="svg" viewBox="0 0 760 500" width="760" height="500"><defs><
 <text x="290" y="150" text-anchor="middle" class="et fg" style="font-size:28px">Penetración</text><text x="290" y="186" text-anchor="middle" class="et">año 2</text>
 <text x="600" y="150" text-anchor="middle" class="et fg" style="font-size:28px">Desarrollo de producto</text><text x="600" y="186" text-anchor="middle" class="et" style="fill:#22b8f0">entrada</text>
 <text x="290" y="380" text-anchor="middle" class="et">Desarrollo de mercado</text>
-<text x="600" y="370" text-anchor="middle" class="et fg" style="font-size:28px">Diversificación</text><text x="600" y="406" text-anchor="middle" class="et">relacionada: Red Lumine, año 3</text>
-<path d="M520 210 C440 236 380 236 330 210" fill="none" stroke="#22b8f0" stroke-width="3" marker-end="url(#fa)"/><path d="M330 214 C420 300 520 300 560 334" fill="none" stroke="#22b8f0" stroke-width="3" marker-end="url(#fa)"/></svg>'''
+<text x="600" y="376" text-anchor="middle" class="et fg" style="font-size:28px">Diversificación</text><text x="600" y="412" text-anchor="middle" class="et">relacionada</text><text x="600" y="446" text-anchor="middle" class="et">Red Lumine, año 3</text>
+<path d="M520 210 C440 236 380 236 330 210" fill="none" stroke="#22b8f0" stroke-width="3" marker-end="url(#fa)"/><path d="M330 214 C410 290 500 300 546 318" fill="none" stroke="#22b8f0" stroke-width="3" marker-end="url(#fa)"/></svg>'''
 mapa = '''<svg class="svg" viewBox="0 0 800 500" width="800" height="500"><line x1="90" y1="440" x2="780" y2="440" class="eje0"/><line x1="90" y1="20" x2="90" y2="440" class="eje0"/>
 <text x="435" y="490" text-anchor="middle" class="et">antigüedad del auto que admite</text><text x="30" y="230" class="et" transform="rotate(-90 30 230)" text-anchor="middle">inversión inicial</text>
 <text x="200" y="468" text-anchor="middle" class="et">auto nuevo</text><text x="440" y="468" text-anchor="middle" class="et">hasta 7 años</text><text x="680" y="468" text-anchor="middle" class="et">sin límite</text>
@@ -1054,6 +1054,21 @@ for k, a in enumerate(A):
     encabezado = (f'<p class="ceja">Anexo {a["code"]} <b>{a["titulo"]}</b></p>' if fig else cab(f'Anexo {a["code"]}', a['pregunta'], a['titulo'], ''))
     partes.append(f'<section class="lam {a["fondo"]}" data-n="{len(L) + 2 + k}">' + encabezado +
                   f'<div class="zona" style="top:{196 if fig else (330 if len(a["titulo"]) <= 30 else 384)}px{";bottom:84px" if fig else ""}">{a["cuerpo"]}</div>' + fuente(a['fuente']) + '<p class="cred" style="top:92px;bottom:auto">← Esc vuelve a la lámina</p></section>')
+# Láminas de QR a pantalla completa (Diego, 30-11): «qr» abre Habilita y «qr2» la página comercial; Esc vuelve.
+QRS = [
+    dict(code='QR', atajo='qr', qr='qr-habilita.svg', nombre='Lumine Habilita', url='diegoaam0109-ux.github.io/lumine/habilita',
+         texto='Prototipo demostrable de la plataforma con que Lumine forma y valida a sus técnicos.',
+         claves=['qr', 'código', 'Habilita', 'demo', 'técnicos', 'formación']),
+    dict(code='QR2', atajo='qr2', qr='qr-ventas.svg', nombre='Plataforma comercial', url='diegoaam0109-ux.github.io/lumine/ventas',
+         texto='Conoce la propuesta, calcula tu ahorro, verifica si tu auto es compatible y agenda un diagnóstico. Ahorro referencial, no garantizado.',
+         claves=['qr', 'código', 'página comercial', 'plataforma', 'demo', 'cotizar']),
+]
+for j, q in enumerate(QRS):
+    partes.append(f'<section class="lam negro qr-full" data-n="{len(L) + 2 + len(A) + j}">'
+                  f'<div class="qr-wrap"><div class="qr-placa"><img src="recursos/{q["qr"]}" alt="Código QR a {q["nombre"]}"></div>'
+                  f'<div class="qr-txt"><p class="ceja">Código QR <b>Escanéalo con la cámara</b></p><h2 class="tit">{pc(q["nombre"])} <em>pruébala tú mismo</em></h2>'
+                  f'<p class="qr-desc">{q["texto"]}</p><p class="qr-url">{q["url"]}</p></div></div>'
+                  '<p class="cred" style="top:92px;bottom:auto">← Esc vuelve a la lámina</p></section>')
 # Versión de los archivos para que GitHub Pages no sirva copias viejas.
 V = hashlib.md5((''.join(partes) + ''.join(open(os.path.join(DEF, 'recursos', f), encoding='utf-8').read() for f in ('defensa.css', 'laminas.js', 'marca.js'))
                  + ''.join(open(os.path.join(DEF, '..', 'engine', f), encoding='utf-8').read() for f in ('deck.js', 'deck.css'))).encode()).hexdigest()[:10]
@@ -1107,11 +1122,18 @@ for k, a in enumerate(A):
     slides.append(dict(title=f'{a["code"]} {a["titulo"]}', frame=f'laminas.html?embed&v={V}#lamina-{n}', preview=f'laminas.html?embed&todo&v={V}#lamina-{n}',
                        notes=f'<p>Anexo {a["code"]}: {a["pregunta"]}</p>'))
     annex.append(dict(code=a['code'], title=f'{a["code"]} {a["titulo"]}', question=a['pregunta'], keywords=a['claves'], slide=n))
+atajos = {}
+for j, q in enumerate(QRS):
+    n = len(L) + 2 + len(A) + j
+    slides.append(dict(title=f'{q["code"]} {q["nombre"]}', frame=f'laminas.html?embed&v={V}#lamina-{n}', preview=f'laminas.html?embed&todo&v={V}#lamina-{n}',
+                       notes=f'<p>Código QR a {q["nombre"]}. Esc vuelve a la lámina de origen.</p>'))
+    annex.append(dict(code=q['code'], title=f'{q["code"]} {q["nombre"]}', question=f'¿Podemos probar {q["nombre"]}?', keywords=q['claves'], slide=n))
+    atajos[q['atajo']] = n
 pos = {s_['titulo']: i for i, s_ in enumerate(L, 1)}
 recorte = [dict(n=pos[t], title=t, sec=L[pos[t] - 1]['sec'], motivo=m) for t, m in RECORTE]
 preguntas = [dict(quien=q, pregunta=pr, respuesta=r, anexo=a) for q, pr, r, a in PREGUNTAS]
 tipo = [dict(area=a, n=n, tema=t, anexo=x) for a, n, t, x in PREGUNTAS_TIPO]
-deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, videoNavega=True, oradores=['Diego', 'Torres', 'Lukas'], ppm=PPM, slides=slides, annex=annex, recorte=recorte, preguntas=preguntas, tipo=tipo)
+deck = dict(title='Lumine Motors · Defensa final', mainSlides=len(L), transition=250, videoNavega=True, atajos=atajos, atajosAyuda='qr Lumine Habilita · qr2 plataforma comercial (Esc vuelve)', oradores=['Diego', 'Torres', 'Lukas'], ppm=PPM, slides=slides, annex=annex, recorte=recorte, preguntas=preguntas, tipo=tipo)
 js = 'window.DECK = ' + json.dumps(deck, ensure_ascii=False, indent=1) + ';\n'
 open(os.path.join(DEF, 'deck-data.js'), 'w').write(js)
 
