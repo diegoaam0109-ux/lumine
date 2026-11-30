@@ -28,12 +28,12 @@ window.DECK = {
    "frame": "laminas.html?embed&v=fce40b6c06#lamina-2",
    "preview": "laminas.html?embed&todo&v=fce40b6c06#lamina-2",
    "who": "Diego",
-   "sec": 25,
-   "notes": "<p>Esa alza ocurrió el 26 de marzo: <span style=\"color:#7fc8e6\">/</span> la mayor de los combustibles desde que existen registros.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: dependencia del petróleo]</span> Y el transporte depende casi por completo del petróleo. <span style=\"color:#7fc8e6;font-style:italic\">[Clic: meta 2035]</span> El Estado fijó 2035 para vender solo livianos cero emisiones, <span style=\"color:#7fc8e6\">/</span> pero esa meta <u>mira al auto nuevo</u>. <span style=\"color:#ffd38a\">[PAUSA 1.5s]</span> ¿Y el que ya circula?</p>",
+   "sec": 30,
+   "notes": "<p>Esa alza ocurrió el 26 de marzo: <span style=\"color:#7fc8e6\">/</span> la mayor de los combustibles desde que existen registros.</p><p><span style=\"color:#7fc8e6;font-style:italic\">[Clic: dependencia del petróleo]</span> Y nos golpea de lleno, porque el transporte depende casi por completo del petróleo. <span style=\"color:#7fc8e6;font-style:italic\">[Clic: meta 2035]</span> La respuesta del Estado <u>mira al auto nuevo</u>: la meta es que, desde 2035, solo se vendan autos cero emisiones. <span style=\"color:#ffd38a\">[PAUSA 1.5s]</span> ¿Y qué pasa con el que ya circula?</p>",
    "steps": 2,
    "guion": [
     "Esa alza ocurrió el 26 de marzo: / la mayor de los combustibles desde que existen registros.",
-    "[Clic: dependencia del petróleo] Y el transporte depende casi por completo del petróleo. [Clic: meta 2035] El Estado fijó 2035 para vender solo livianos cero emisiones, / pero esa meta <u>mira al auto nuevo</u>. [PAUSA 1.5s] ¿Y el que ya circula?"
+    "[Clic: dependencia del petróleo] Y nos golpea de lleno, porque el transporte depende casi por completo del petróleo. [Clic: meta 2035] La respuesta del Estado <u>mira al auto nuevo</u>: la meta es que, desde 2035, solo se vendan autos cero emisiones. [PAUSA 1.5s] ¿Y qué pasa con el que ya circula?"
    ]
   },
   {

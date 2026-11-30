@@ -160,7 +160,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:33 en total, Diego 6:47, Torres 6:22 y Lukas 6:24. Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 19:38 en total, Diego 6:52, Torres 6:22 y Lukas 6:24. Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
