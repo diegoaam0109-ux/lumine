@@ -534,3 +534,5 @@ body{font-family:Archivo,sans-serif}
 .portada .osc-et{font:400 26px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;gap:56px}
 .portada .osc-et i{width:64px;height:4px;border-radius:2px;margin-right:16px}
 .portada .cred{top:auto;bottom:126px;right:96px;font-size:18px;letter-spacing:.12em;opacity:.55}
+/* Segundo logo (afiliación doble): a la izquierda de la foto, simétrico al primero. */
+.ficha .logo-inst.izq{right:auto;left:-18px}

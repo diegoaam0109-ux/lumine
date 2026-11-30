@@ -365,7 +365,11 @@ VALIDO = {'estado': 'La vía del proyecto experimental',
           'industria': 'Probar entre 30.000 y 50.000 km antes de vender',
           'mecanica': 'Seguridad, ABS y garantía de la batería',
           'innovacion': 'Sin comprensión no hay adopción'}
-fi = ''.join(f'<div class="ficha"><div class="ph"><img class="foto" src="expertos/{k}-foto.jpg" alt=""><img class="logo-inst" src="expertos/{k}-logo.png" alt="{EXPERTOS[k]["institucion"]}"></div>'
+def logo_extra(k):
+    # Segundo logo solo cuando el experto tiene dos afiliaciones vigentes (Gómez Sotta: UNAB y Santo Tomás).
+    x = EXPERTOS[k].get('logo_extra')
+    return f'<img class="logo-inst izq" src="expertos/{x["src"]}" alt="{x["alt"]}">' if x else ''
+fi = ''.join(f'<div class="ficha"><div class="ph"><img class="foto" src="expertos/{k}-foto.jpg" alt=""><img class="logo-inst" src="expertos/{EXPERTOS[k].get('logo', k + '-logo.png')}" alt="{EXPERTOS[k]["institucion"]}">{logo_extra(k)}</div>'
              f'<p class="area">{a}</p><p class="nom">{EXPERTOS[k]["nombre"]}</p><p class="cargo">{EXPERTOS[k]["cargo"]}</p><p class="valido">{VALIDO[k]}</p></div>' for k, a in EXP)
 lam('blanco', cab('03 · La evidencia', 'Expertos consultados', 'Cinco expertos, cinco miradas:', 'Estado, academia, industria y técnica') +
     f'<div class="zona" style="top:392px;bottom:120px"><div class="fichas">{fi}</div></div>' +
