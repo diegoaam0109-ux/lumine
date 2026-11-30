@@ -141,6 +141,9 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - Fuente única: el informe final (no se sube). El kit lleva **dos motores en las ruedas traseras** y batería de
   **litio-titanato de 2,14 kWh** (prevalece sobre la identidad anterior). Los cinco expertos van con foto, nombre y cargo,
   también en el repositorio (`defensa/expertos/`): autorizaron su identificación y las fotos son públicas (Diego, 28-11).
+  Gómez Sotta (30-11) va con dos logos, UNAB y Santo Tomás, como única excepción: tiene ambos cargos vigentes (docente UNAB desde
+  2022, coordinador nacional de innovación y emprendimiento en Santo Tomás desde 2025); el informe lo nombra como académico UNAB.
+  En las fichas, la UNAB va con su emblema solo (`unab-emblema.png`), sin el texto que se cortaba en el círculo.
 - Pulido visual (28-11): portada del concepto «Banco de pruebas» (auto en rayos X y curva de consumo que se dibuja), fondo con
   rejilla como la Fase 4 y una cifra o un gráfico que llena cada lámina. Imágenes del socio en `defensa/img/` (seis de trece).
 - Fuentes al pie (Diego, 28-11): solo la cita, como en las tablas del informe (autores, instituciones, «elaboración propia»,

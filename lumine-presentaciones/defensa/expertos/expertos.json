@@ -8,8 +8,12 @@
  {
   "eje": "innovacion",
   "nombre": "Esteban Gómez Sotta",
-  "cargo": "Académico y coordinador nacional de innovación y emprendimiento",
-  "institucion": "Universidad Santo Tomás"
+  "cargo": "Académico de la UNAB y coordinador nacional de innovación y emprendimiento en Santo Tomás",
+  "institucion": "Universidad Andrés Bello y Universidad Santo Tomás",
+  "logo_extra": {
+   "src": "unab-emblema.png",
+   "alt": "Universidad Andrés Bello"
+  }
  },
  {
   "eje": "estado",
@@ -21,7 +25,8 @@
   "eje": "transporte",
   "nombre": "Julio Villalobos",
   "cargo": "Director del Centro de Transporte y Logística, Facultad de Ingeniería",
-  "institucion": "Universidad Andrés Bello"
+  "institucion": "Universidad Andrés Bello",
+  "logo": "unab-emblema.png"
  },
  {
   "eje": "mecanica",
