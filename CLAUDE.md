@@ -163,7 +163,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
-  de la 29 a la 41, conclusión de los tres y cierre: 19:54 en total, Diego 6:52, Torres 6:38 y Lukas 6:24 (30-11, con el guion nuevo de Torres). Pasada con `revisar-tics-ia`.
+  de la 29 a la 41, conclusión de los tres y cierre: 20:02 calculado (Diego 7:00, Torres 6:38, Lukas 6:24); en el ensayo con Brito duró unos 17 minutos, así que el equipo decidió no recortar (01-12). Pasada con `revisar-tics-ia`.
   Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
   pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
@@ -206,6 +206,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   ventaja sostenible y la base de la diferenciación enfocada». Lámina 11 sin el techo de adopción (dato de la encuesta antes de
   presentarla; queda en A27) y la meta explicada por lo que el taller puede atender; lámina 9 sin «fijémonos». Siempre se cuida el
   relato: cada lámina retoma la anterior. No se recorta a los otros oradores para cuadrar el tiempo de uno.
+- Lámina 2 (01-12, audio de Brito): el contexto va más allá del alza: «nos golpea doble» (el transporte depende del petróleo y
+  aporta un cuarto de las emisiones; 24,7% en pantalla, Ministerio del Medio Ambiente, 2022) y «más allá del precio, crece la presión
+  por contaminar menos», para no leer el proyecto solo desde quien sufre el alza. Sin la restricción vehicular (el kit no tiene
+  asegurada la exención). Control de clics (01-12): cada [Clic] del guion coincide con lo que aparece; en la 25 estaban corridos uno.
 - Navegación (29-11, pedido del equipo para ensayar de pie): clic izquierdo avanza y clic derecho retrocede (paso o lámina), en el
   motor común, así que vale también para la Fase 3, la Fase 4 e IA aplicada.
 - Clics rápidos (29-11, falla vista en un ensayo: el doble clic ponía pantalla completa y pintaba la lámina de azul): el doble clic

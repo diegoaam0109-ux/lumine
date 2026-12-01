@@ -16,7 +16,7 @@ G = {
  'Venimos a demostrar que hay otra respuesta: que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.'],
 'La bencina subió $370 por litro en un solo día': [
  'Esa alza ocurrió el 26 de marzo: / la mayor de los combustibles desde que existen registros.',
- '[Clic: dependencia del petróleo] Y nos golpea de lleno, porque el transporte depende casi por completo del petróleo. [Clic: meta 2035] La respuesta del Estado <u>mira al auto nuevo</u>: la meta es que, desde 2035, solo se vendan autos cero emisiones. [PAUSA 1.5s] ¿Y qué pasa con el que ya circula?'],
+ '[Clic: doble golpe] Y nos golpea doble: el transporte depende casi por completo del petróleo y aporta un cuarto de las emisiones del país. / Más allá del precio, crece la presión por contaminar menos. [Clic: meta 2035] La respuesta del Estado <u>mira al auto nuevo</u>: la meta es que, desde 2035, solo se vendan autos cero emisiones. [PAUSA 1.5s] ¿Y qué pasa con el que ya circula?'],
 
 # ------------------------------------------------------------------ Lukas: lámina 3
 'Quien trabaja con su auto paga cada alza sin alternativa': [
@@ -89,7 +89,7 @@ G = {
  'Cada variable del mix responde a lo que medimos. Producto: Esencial o Plus, con tres años de garantía para la batería. Precio por valor: <u>con Plus, el colectivo recupera la inversión en menos de tres años</u>.',
  '[Clic: plaza y promoción] Plaza: el taller propio y, desde el tercer año, la red. Promoción educativa, con casos medidos. [Clic: personas, procesos y evidencia] Personas formadas por nosotros, un procedimiento por modelo y el informe a los tres meses como evidencia.'],
 'La puerta del canal directo ya está construida': [
- 'Esa mezcla ya tiene su herramienta. La plataforma comercial es <u>la puerta de entrada del canal directo</u>: el conductor conoce la propuesta, calcula su ahorro, [Clic: verifica] verifica si su auto es compatible [Clic: agenda] y agenda un diagnóstico. [Clic: aviso] Ojo: el estimador entrega una referencia, no un ahorro garantizado. / Pueden probarla con el código.'],
+ 'Esa mezcla ya tiene su herramienta. La plataforma comercial es <u>la puerta de entrada del canal directo</u>: el conductor conoce la propuesta, [Clic: calcula] calcula su ahorro, [Clic: verifica] verifica si su auto es compatible [Clic: agenda] y agenda un diagnóstico. Ojo: el estimador entrega una referencia, no un ahorro garantizado. / Pueden probarla con el código.'],
 'La captación limita las ventas, no el tamaño del mercado': [
  '¿Cuánto venderíamos? <u>270 instalaciones el primer año y 785 el quinto</u>, estimadas de abajo hacia arriba. El mercado no es el límite: atenderíamos cerca de la mitad de la demanda alcanzable.',
  '[Clic: ingresos y cotización] Los ingresos suben de unos 1.100 a casi 3.400 millones, con cotizaciones a unos $10.000 cada una. [Clic: presupuesto] Y el marketing cuesta apenas 2,3% de los ingresos.'],
