@@ -577,3 +577,9 @@ body{font-family:Archivo,sans-serif}
 .qr-full .qr-txt .tit{margin-top:22px}
 .qr-full .qr-desc{font:400 38px/1.35 Archivo,sans-serif;color:var(--tinta);margin-top:48px}
 .qr-full .qr-url{font:400 28px/1.3 Plex,monospace;letter-spacing:.03em;color:var(--celeste);margin-top:36px;word-break:break-all}
+/* Lámina 2 (01-12): tres cifras de una línea y la frase que interpreta los datos a todo el ancho, con su propio espacio. */
+.kpis-c>div{padding:16px 0 18px}
+.kpis-c dt{font-size:60px}
+.cierre-ctx{position:absolute;left:0;right:0;bottom:0;font-size:32px !important}
+/* Pulido (01-12): las cuatro etapas de operaciones en una línea cada una. */
+.t-una .tarjeta h3{letter-spacing:.07em}

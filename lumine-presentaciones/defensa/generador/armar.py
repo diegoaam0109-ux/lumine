@@ -163,7 +163,7 @@ lam('negro', f'''<img class="foto" src="img/rayos-oscuro.jpg" alt="">
 
 # =========================================================================== 2 a 15 · Torres
 def salto():
-    w, h = 1000, 250; y = lambda v: 20 + (1600 - v) / 500 * (h - 76)
+    w, h = 1000, 210; y = lambda v: 20 + (1600 - v) / 500 * (h - 76)
     return (f'<svg class="svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><line x1="0" y1="{h - 34}" x2="{w}" y2="{h - 34}" class="eje0"/>'
             f'<polyline points="0,{y(1168.9):.0f} 520,{y(1168.9):.0f} 520,{y(1538.9):.0f} {w},{y(1538.9):.0f}" class="linea" pathLength="1"/>'
             f'<text x="6" y="{y(1168.9) - 16:.0f}" class="vl" style="fill:var(--mu)">$1.168,9</text><text x="{w - 6}" y="{y(1538.9) - 16:.0f}" text-anchor="end" class="vl ac">$1.538,9</text>'
@@ -171,12 +171,12 @@ def salto():
 lam('blanco', cab('01 · El problema', 'Contexto', 'La bencina subió $370 por litro', 'en un solo día') + f'''
 <div class="zona"><div class="g2" style="grid-template-columns:1000px 1fr;gap:80px">
  <div><p class="prota" style="font-size:170px">+${cuenta(370, esp=.4)}</p>
-  <p class="leyenda" style="max-width:none">por litro, de una sola vez: la mayor alza de combustibles desde que existen registros.</p>
+  <p class="leyenda" style="max-width:none">por litro, de una vez: la mayor alza desde que existen registros.</p>
   <div style="margin-top:20px">{salto()}</div></div>
  {kpis([('Más de 99%', 'del transporte depende de derivados del petróleo', 1),
-        ('24,7%', 'de las emisiones de gases de efecto invernadero del país vienen del transporte (2020)', 1),
-        ('2035', 'desde ese año solo se venderían livianos cero emisiones', 2)])}
-</div><p class="nota" data-f="2" style="position:absolute;left:1080px;right:0;bottom:0;font-size:32px">La bencina se encareció de golpe y la transición mira al auto nuevo, no al que ya circula.</p></div>''' + fuente('Fuentes: Garretón (2026a y 2026b). Emol; Ministerio del Medio Ambiente (2022). Inventario Nacional de Gases de Efecto Invernadero 1990-2020; Ministerio de Energía (2021). Estrategia Nacional de Electromovilidad.'),
+        ('24,7%', 'de las emisiones del país viene del transporte (2020)', 1),
+        ('2035', 'desde ahí solo se venderían autos cero emisiones', 2)]).replace('<dl class="kpis">', '<dl class="kpis kpis-c">')}
+</div><p class="nota cierre-ctx" data-f="2">La bencina se encareció de golpe y la transición mira al auto nuevo, no al que ya circula.</p></div>''' + fuente('Fuentes: Garretón (2026a y 2026b). Emol; Ministerio del Medio Ambiente (2022). Inventario Nacional de Gases de Efecto Invernadero 1990-2020; Ministerio de Energía (2021). Estrategia Nacional de Electromovilidad.'),
     'Torres', 25,
     ['El 26 de marzo la bencina de 93 subió $370 por litro de una sola vez, la mayor alza de combustibles desde que existen registros. En la Región Metropolitana pasó de $1.168,9 a $1.538,9.',
      '[Clic] Chile importa casi todo el petróleo que consume, el transporte depende en más de 99% de sus derivados y en 2020 aportó el 24,7% de las emisiones de gases de efecto invernadero. [Clic] La respuesta del Estado mira al auto nuevo: la Estrategia Nacional de Electromovilidad fija que desde 2035 solo se vendan vehículos livianos cero emisiones. ¿Y qué pasa con el que ya circula?'],
@@ -247,7 +247,7 @@ lam('blanco', cab('01 · El problema', 'Cómo se resuelve hoy', 'Las salidas act
 lam('negro', cab('01 · La solución', 'Propuesta de valor', 'Dos motores eléctricos atrás', 'y el motor original, intacto') + f'''
 <div class="zona"><div class="kitimg"><img src="img/kit-oscuro.jpg" alt=""></div>
  <div class="kit-et"><span style="left:20px"><b>01</b>Unidad de control</span><span style="left:410px"><b>02</b>Batería 2,14 kWh</span><span style="left:770px"><b>03</b>Dos motores en rueda</span></div>
- <div style="position:absolute;left:1190px;right:0;top:0"><p class="rot">Para quien trabaja con su auto</p>{kpis([('$86.358 a $153.286', 'menos al mes en bencina con Plus, de 120 a 213 km diarios <span class="marca">simulación</span>', 1),
+ <div style="position:absolute;left:1190px;right:0;top:0"><p class="rot" style="letter-spacing:.14em">Para quien trabaja con su auto</p>{kpis([('$86.358 a $153.286', 'menos al mes en bencina con Plus, de 120 a 213 km diarios <span class="marca">simulación</span>', 1),
    ('Sin enchufe', 'la batería se carga al frenar: no depende de una red de carga', 2)])}
   <p class="nota" data-f="2" style="font-size:30px;margin-top:4px">Mismo auto: motor, transmisión y frenos originales.</p></div>
  <p class="cred" style="right:auto;left:0;bottom:-4px;color:var(--gris)">Imagen ilustrativa</p>
@@ -429,14 +429,14 @@ lam('blanco', cab('03 · La evidencia', 'Hipótesis', 'De lo que escuchamos sali
     'De lo que escuchamos salieron seis hipótesis medibles')
 
 def waffle():
-    out = ['<svg class="svg waffle" viewBox="0 0 880 484" width="880" height="484" aria-hidden="true">']
-    for i in range(201):
-        c, r = i % 20, i // 20; cl = 'l' if i < 111 else ('p' if i < 196 else 'x')
-        x, y = c * 44 + (1 if cl == 'x' else 0), r * 44 + (1 if cl == 'x' else 0); w = 36 - (2 if cl == 'x' else 0)
-        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{w}" class="{cl}" style="--d:{.15 + i * .004:.3f}s"/>')
+    # 196 respuestas válidas en un cuadrado de 14 x 14 (sin un cuadro suelto); las 5 descartadas van en la leyenda.
+    out = ['<svg class="svg waffle" viewBox="0 0 488 488" width="488" height="488" aria-hidden="true">']
+    for i in range(196):
+        c, r = i % 14, i // 14; cl = 'l' if i < 111 else 'p'
+        out.append(f'<rect x="{c * 35}" y="{r * 35}" width="28" height="28" class="{cl}" style="--d:{.15 + i * .004:.3f}s"/>')
     return ''.join(out) + '</svg>'
 lam('blanco', cab('03 · La evidencia', 'Etapa cuantitativa', '196 conductores encuestados,', 'con cuotas por tipo de uso') + f'''
-<div class="zona"><div class="g2" style="grid-template-columns:880px 1fr;gap:72px">
+<div class="zona"><div class="g2" style="grid-template-columns:488px 1fr;gap:120px">
  <div>{waffle()}</div>
  <div class="leyenda-w"><div><i style="background:var(--ac)"></i><b>111</b><span>uso laboral</span></div><div><i style="background:var(--fg);opacity:.78"></i><b>85</b><span>uso particular</span></div>
   <div><i style="border:2px solid var(--mu)"></i><b style="color:var(--mu)">5</b><span>descartadas, de 201 respuestas en línea</span></div>
@@ -512,8 +512,8 @@ ans = '''<svg class="svg" viewBox="0 0 760 500" width="760" height="500"><defs><
 <text x="290" y="380" text-anchor="middle" class="et">Desarrollo de mercado</text>
 <text x="600" y="376" text-anchor="middle" class="et fg" style="font-size:28px">Diversificación</text><text x="600" y="412" text-anchor="middle" class="et">relacionada</text><text x="600" y="446" text-anchor="middle" class="et">Red Lumine, año 3</text>
 <path d="M520 210 C440 236 380 236 330 210" fill="none" stroke="#22b8f0" stroke-width="3" marker-end="url(#fa)"/><path d="M330 214 C410 290 500 300 546 318" fill="none" stroke="#22b8f0" stroke-width="3" marker-end="url(#fa)"/></svg>'''
-mapa = '''<svg class="svg" viewBox="0 0 800 500" width="800" height="500"><line x1="90" y1="440" x2="780" y2="440" class="eje0"/><line x1="90" y1="20" x2="90" y2="440" class="eje0"/>
-<text x="435" y="490" text-anchor="middle" class="et">antigüedad del auto que admite</text><text x="30" y="230" class="et" transform="rotate(-90 30 230)" text-anchor="middle">inversión inicial</text>
+mapa = '''<svg class="svg" viewBox="0 0 800 512" width="800" height="512"><line x1="90" y1="440" x2="780" y2="440" class="eje0"/><line x1="90" y1="20" x2="90" y2="440" class="eje0"/>
+<text x="435" y="504" text-anchor="middle" class="et">antigüedad del auto que admite</text><text x="30" y="230" class="et" transform="rotate(-90 30 230)" text-anchor="middle">inversión inicial</text>
 <text x="200" y="468" text-anchor="middle" class="et">auto nuevo</text><text x="440" y="468" text-anchor="middle" class="et">hasta 7 años</text><text x="680" y="468" text-anchor="middle" class="et">sin límite</text>
 <circle cx="200" cy="70" r="14" fill="var(--mu)"/><text x="222" y="62" class="et fg">MG 3 Hybrid · $16.990.000</text>
 <circle cx="200" cy="140" r="14" fill="var(--mu)"/><text x="222" y="132" class="et fg">Eléctrico · $13.990.000</text>
@@ -535,7 +535,7 @@ mix = [('Producto', 'tres niveles', 'Esencial o Plus; batería con 3 años de ga
        ('Procesos', 'estandarización', 'Un procedimiento por modelo', 2),
        ('Evidencia física', 'medición', 'Informe de ahorro a tres meses', 2)]
 mb = ''.join(f'<div{" data-f=" + chr(34) + str(f) + chr(34) if f else ""}><h4>{a}</h4><i>{b}</i><p>{c}</p></div>' for a, b, c, f in mix)
-mb += '<div class="une" data-f="2"><h4 style="color:var(--celeste)">Plataforma comercial</h4><p>Une plaza, promoción, procesos y evidencia física</p></div>'
+mb += '<div class="une" data-f="2" style="padding:14px 12px"><h4 style="color:var(--celeste);letter-spacing:.1em">Plataforma comercial</h4><p>Une plaza, promoción, procesos y evidencia física</p></div>'
 lam('negro', cab('04 · El plan', 'Mix de marketing · 7P', 'Cada variable del mix', 'responde a una duda que medimos') +
     f'<div class="zona"><div class="mix">{mb}</div></div>' +
     fuente('Fuente: Elaboración propia.'),
@@ -579,7 +579,7 @@ flujo = [('Cotización y asesoría', 'verificador y estimador de ahorro'), ('Ins
 fb = ''.join(f'<div class="tarjeta{" ac" if i == 1 else ""}"><h3>{i + 1} · {a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(flujo))
 lam('blanco', cab('04 · El plan', 'Operaciones', 'Un auto por jornada de dúo,', 'con cuatro controles') + f'''
 {foto('duo-taller-claro', 'position:absolute;right:96px;top:596px;width:660px;height:354px;z-index:1')}
-<div class="zona"><div class="tarjetas" style="grid-template-columns:repeat(4,1fr)">{fb}</div>
+<div class="zona"><div class="tarjetas t-una" style="grid-template-columns:repeat(4,1fr)">{fb}</div>
  <div style="position:absolute;left:0;bottom:0;width:1000px">{kpis([('8,4 h', 'por auto: una jornada de dúo', 1), ('15 autos', 'al mes por dúo; uso de 70% a 73%', 1), ('Dúos y kits', 'ponen el límite diario', 2)]).replace('<dl class="kpis">', '<dl class="kpis" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px">')}</div>
 </div>''' +
     fuente('Fuente: Elaboración propia. Tiempos: estimación del equipo.'),
@@ -699,7 +699,7 @@ lam('blanco', cab('05 · Los números', 'Ingresos y costos', 'De cada $100 de in
      '[Clic] Después de la garantía, los medios de pago y las comisiones, quedan $0,78 millones de margen de contribución por instalación desde el tercer año.'],
     'De cada $100 de ingreso, el kit se lleva $76,8')
 
-fp = columnas([-402.1, -80.6, 160.3, 151.0, 104.7, 419.4], ['Año 0', 'Año 1', 'Año 2', 'Año 3', 'Año 4', 'Año 5'], w=1150, h=480, vmin=-450, vmax=450)
+fp = columnas([-402.1, -80.6, 160.3, 151.0, 104.7, 419.4], ['Año 0', 'Año 1', 'Año 2', 'Año 3', 'Año 4', 'Año 5'], w=1150, h=480, vmin=-540, vmax=450)
 lam('blanco', cab('05 · Los números', 'Flujo de caja puro', 'Consume caja el primer año', 'y la genera desde el segundo') + f'''
 <div class="zona"><div class="g2" style="grid-template-columns:1150px 1fr;gap:56px"><div>{fp}</div>
  <div data-f="1">{kpis([('$228,5 <small>M</small>', 'del año 5 son recuperaciones: capital de trabajo, valor de desecho y garantía')])}</div></div></div>''' +
@@ -754,7 +754,7 @@ lam('negro', cab('05 · Los números', 'Cómo se financia', 'Como sus comparable
      '[Clic] Seguimos esa proporción: los socios aportan $279,5 millones y un crédito bancario pone $122,6 millones. [Clic] Es a cinco años, con cinco cuotas de $30,6 millones y un costo real de 7,86%. Una empresa sin historia accedería al crédito con garantías estatales como Fogape.'],
     'Como sus comparables: 70% socios y 30% crédito')
 
-fi_ = columnas([-279.5, -111.2, 129.7, 121.9, 78.5, 389.8], ['Año 0', 'Año 1', 'Año 2', 'Año 3', 'Año 4', 'Año 5'], w=1150, h=480, vmin=-450, vmax=450)
+fi_ = columnas([-279.5, -111.2, 129.7, 121.9, 78.5, 389.8], ['Año 0', 'Año 1', 'Año 2', 'Año 3', 'Año 4', 'Año 5'], w=1150, h=480, vmin=-540, vmax=450)
 lam('negro', cab('05 · Los números', 'Flujo del inversionista', 'Con el crédito, el socio', 'aporta menos y gana más') + f'''
 <div class="zona"><div class="g2" style="grid-template-columns:1150px 1fr;gap:56px"><div>{fi_}</div>
  <div>{kpis([('8,22%', 'Ke: lo que exige el socio, con el riesgo del crédito', 1), ('18,41%', 'TIR del socio, con un VAN de $144,6 M', 2)])}</div></div></div>''' +
