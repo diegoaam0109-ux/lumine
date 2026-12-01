@@ -219,6 +219,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   plataforma comercial (atajos de texto del motor, `D.atajos`; se escriben como los números, se ven en pantalla y se confirman con Enter); también aparecen con P y Esc vuelve a la lámina de origen. Los QR
   se verificaron con un lector (llevan a /lumine/habilita/ y /lumine/ventas/).
   En la defensa (`videoNavega`), el clic sobre los videos de las láminas 25 y 29 también avanza, en vez de pausarlos.
+- Pulido (01-12, la frase de cierre de la lámina 2 quedó montada sobre el 2035): `engine/tests/solapes.cjs` revisa las 97 láminas con
+  todos los pasos visibles y falla si dos textos se tapan; se corre antes de cada publicación. En la misma pasada: grilla de la
+  encuesta (18) de 14 × 14 (las 5 descartadas solo en la leyenda, sin un cuadro suelto), etiquetas de una línea en 6, 24 y 27, rótulo
+  del eje con aire en 23 y la cifra del año 0 separada de su rótulo en 34 y 38 (misma escala en ambos flujos).
 - Ansoff (lámina 23, 30-11): «relacionada» y «Red Lumine, año 3» en dos líneas dentro de su casilla; la flecha termina antes del rótulo.
 - Portada (Diego, 29-11): título LUMINE MOTORS y «Tu mismo auto, ahora híbrido.» de subtítulo, sin la frase descriptiva. Se le
   advirtió que la guía (slide 1) pide una frase de 15 a 20 palabras con el tipo de solución y el problema; el equipo prefirió la

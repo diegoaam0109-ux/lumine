@@ -137,4 +137,6 @@ ruta de 213 km en la parte superior) y el sistema tipográfico de la Fase 4. 41 
   `?v=` para que GitHub Pages no sirva copias viejas. Se publica al fusionar en `main`.
 - **Videos:** las láminas de la plataforma comercial y de Lumine Habilita usan los videos de `fase3/video/` encima de la
   lámina (campo `video` del motor) y un QR clicable (campo `qr`, ahora con `label` y `alt` opcionales; la Fase 3 no cambia).
-- **Pruebas:** `node lumine-presentaciones/engine/tests/defensa.cjs` (recorre los 102 clics, orador, P y T, sin red).
+- **Pruebas:** `node lumine-presentaciones/engine/tests/defensa.cjs` (recorre los 110 clics, orador, P y T, sin red) y
+  `node lumine-presentaciones/engine/tests/solapes.cjs [desde] [hasta]` (con todos los pasos visibles, avisa si dos líneas de
+  texto se montan; correrla antes de cada publicación).
