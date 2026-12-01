@@ -61,7 +61,7 @@ h2{margin-top:44px;font-size:22px;padding-bottom:6px;border-bottom:2px solid #11
     .replace(/\[([^\]]+)\]\s*/g, '<span class="escena">($1)</span> ')
     .replace(/ \/ /g, ' ');
 
-  let h = '<h1>Guion · Defensa final de Lumine Motors</h1><div class="resumen"><p>Total: <b>' + mmss(total) + '</b> de 20 minutos.</p>' +
+  let h = '<h1>Guion · Defensa final de Lumine Motors</h1><div class="resumen"><p>Total estimado a 130 palabras por minuto: <b>' + mmss(total) + '</b> (máximo 20 minutos).</p>' +
     ['Diego', 'Torres', 'Lukas'].map(o => '<p>' + o + ': ' + mmss(t[o] || 0) + ' (láminas ' + rangos(tramos[o] || []) + ' y la conclusión)</p>').join('') + '</div>' +
     '<p class="como">Cómo leerlo: cada bloque es una lámina. <span class="clic">▶ CLIC</span> marca cuándo avanzar dentro de la lámina. ' +
     '<span class="pausa">(pausa)</span> es un silencio corto después de un dato. Las cifras exactas están en pantalla; se dicen redondeadas.</p>';

@@ -174,11 +174,12 @@ lam('blanco', cab('01 · El problema', 'Contexto', 'La bencina subió $370 por l
   <p class="leyenda" style="max-width:none">por litro, de una sola vez: la mayor alza de combustibles desde que existen registros.</p>
   <div style="margin-top:20px">{salto()}</div></div>
  {kpis([('Más de 99%', 'del transporte depende de derivados del petróleo', 1),
+        ('24,7%', 'de las emisiones de gases de efecto invernadero del país vienen del transporte (2020)', 1),
         ('2035', 'desde ese año solo se venderían livianos cero emisiones', 2)])}
-</div><p class="nota" data-f="2" style="position:absolute;left:1080px;right:0;bottom:0;font-size:32px">La bencina se encareció de golpe y la transición mira al auto nuevo, no al que ya circula.</p></div>''' + fuente('Fuentes: Garretón (2026a y 2026b). Emol; Ministerio de Energía (2021). Estrategia Nacional de Electromovilidad.'),
+</div><p class="nota" data-f="2" style="position:absolute;left:1080px;right:0;bottom:0;font-size:32px">La bencina se encareció de golpe y la transición mira al auto nuevo, no al que ya circula.</p></div>''' + fuente('Fuentes: Garretón (2026a y 2026b). Emol; Ministerio del Medio Ambiente (2022). Inventario Nacional de Gases de Efecto Invernadero 1990-2020; Ministerio de Energía (2021). Estrategia Nacional de Electromovilidad.'),
     'Torres', 25,
     ['El 26 de marzo la bencina de 93 subió $370 por litro de una sola vez, la mayor alza de combustibles desde que existen registros. En la Región Metropolitana pasó de $1.168,9 a $1.538,9.',
-     '[Clic] Chile importa casi todo el petróleo que consume, y el transporte depende en más de 99% de sus derivados. [Clic] La respuesta del Estado mira al auto nuevo: la Estrategia Nacional de Electromovilidad fija que desde 2035 solo se vendan vehículos livianos cero emisiones. ¿Y qué pasa con el que ya circula?'],
+     '[Clic] Chile importa casi todo el petróleo que consume, el transporte depende en más de 99% de sus derivados y en 2020 aportó el 24,7% de las emisiones de gases de efecto invernadero. [Clic] La respuesta del Estado mira al auto nuevo: la Estrategia Nacional de Electromovilidad fija que desde 2035 solo se vendan vehículos livianos cero emisiones. ¿Y qué pasa con el que ya circula?'],
     'La bencina subió $370 por litro en un solo día')
 
 lam('blanco', cab('01 · El problema', 'A quién afecta', 'Quien trabaja con su auto', 'paga cada alza sin alternativa') + f'''
