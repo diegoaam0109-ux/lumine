@@ -75,11 +75,11 @@ export function Hero() {
         {/* escaneo: el auto entra en gris y una línea celeste lo revela en rayos X (con movimiento reducido, ya revelado) */}
         <motion.div initial={quieto ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           style={quieto ? undefined : { scale: escala, y: yFoto }} className="absolute inset-0 lg:left-[18%] lg:w-[82%]">
-          <img src={FOTOS.portada.src} alt="" aria-hidden="true" decoding="async" className="foto-oscura escaneo-gris absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%]" />
-          <img src={FOTOS.portada.claro} alt="" aria-hidden="true" decoding="async" className="foto-clara escaneo-gris absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%]" />
+          <img src={FOTOS.portada.src} alt="" aria-hidden="true" decoding="async" className="foto-oscura escaneo-gris absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[70%_55%]" />
+          <img src={FOTOS.portada.claro} alt="" aria-hidden="true" decoding="async" className="foto-clara escaneo-gris absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[70%_55%]" />
           <div className="escaneo-revela absolute inset-0">
-            <img src={FOTOS.portada.src} alt={FOTOS.portada.alt} decoding="async" fetchPriority="high" className="foto-oscura absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%]" />
-            <img src={FOTOS.portada.claro} alt={FOTOS.portada.alt} decoding="async" className="foto-clara absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%]" />
+            <img src={FOTOS.portada.src} alt={FOTOS.portada.alt} decoding="async" fetchPriority="high" className="foto-oscura absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[70%_55%]" />
+            <img src={FOTOS.portada.claro} alt={FOTOS.portada.alt} decoding="async" className="foto-clara absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[70%_55%]" />
           </div>
           <span className="escaneo-linea" aria-hidden="true" />
         </motion.div>
@@ -113,7 +113,7 @@ export function Hero() {
       {/* pie del escenario */}
       <motion.div style={quieto ? undefined : { opacity: ocultar }} className="relative z-30 mx-auto grid w-full max-w-[1440px] gap-6 border-t border-line bg-bg/40 px-5 py-6 backdrop-blur-sm md:grid-cols-[1fr_auto] md:items-end md:px-10 md:py-8">
         <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className="max-w-xl text-base leading-relaxed text-muted md:text-lg">
-          Sumamos un motor eléctrico en el eje trasero de tu auto. Tu motor original queda intacto y una unidad de control con IA decide cuándo asistir.
+          Sumamos dos motores eléctricos en las ruedas traseras de tu auto. Tu motor original queda intacto y una unidad de control con IA decide cuándo asistir.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.8 }} className="flex flex-wrap items-center gap-3">
           <Button size="lg" onClick={() => irA('compatibilidad')}>¿Mi auto es compatible? <Flecha /></Button>
@@ -173,7 +173,7 @@ function Contador({ a }: { a: number }) {
 }
 export function Cifras() {
   const c = [
-    { n: 1, u: 'eje', d: 'El kit va solo en el eje trasero de tu auto.' },
+    { n: 1, u: 'eje', d: 'El kit va solo en las ruedas traseras de tu auto.' },
     { n: 0, u: 'cambios', d: 'a tu motor a combustión y a tu tracción delantera.' },
     { n: 39, u: 'competencias', d: 'validadas en el taller a cada técnico instalador.' },
     { n: 4, u: 'niveles', d: 'de certificación técnica, de aprendiz a formador.' },

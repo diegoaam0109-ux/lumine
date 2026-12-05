@@ -5,8 +5,9 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 
 ## Quiénes y qué
 
-- **Lumine Motors Chile SpA**: kit de hibridación aditiva para autos a combustión de **tracción delantera**. Suma un motor
-  eléctrico en el **eje trasero**, un banco de baterías **LFP** y una unidad de control; el motor original, la transmisión
+- **Lumine Motors Chile SpA**: kit de hibridación aditiva para autos a combustión de **tracción delantera**. Suma **dos motores
+  eléctricos, uno en cada rueda trasera**, un banco de baterías de **litio-titanato** y una unidad de control (así lo dice el
+  informe final; el equipo lo confirmó el 05-12-2026: «Son 2 motores»); el motor original, la transmisión
   y la alimentación quedan intactos. El freno, el ABS y el control de estabilidad originales siempre mandan sobre el kit.
 - La empresa es **preoperativa**: sin taller, personal, clientes ni flujo de caja. No hay estados financieros (el Plan
   Financiero no existe aún).
@@ -93,7 +94,8 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   axe-core: 0 fallas en claro y oscuro. El paso activo del recorrido 3D se marca con color y una barra, **nunca con
   opacidad** (el texto siempre legible). Portada con escaneo (el auto entra en gris y una línea celeste lo revela en rayos X),
   auto 3D con paleta propia en modo claro (ilustración técnica) y cambio de tema en círculo desde el interruptor; todo se
-  apaga con movimiento reducido. Se quitaron códigos de catálogo inventados («LM—001»).
+  apaga con movimiento reducido. **El cambio de tema no puede sentirse lento** (Diego, 05-12): círculo de 0,45 s, sin fundidos
+  de color en `body` y la clase `.cambiando-tema` apaga toda transición mientras cambia (`aplicarTema` en `comunes.tsx`). Se quitaron códigos de catálogo inventados («LM—001»).
 
 **Aprendizaje en Habilita (07-11-2026)**:
 - Lecciones cortas con ejercicios, repaso espaciado, racha y meta diaria; progreso **solo personal, sin rankings** (decisión del equipo).
@@ -194,9 +196,13 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - **Imágenes del Drive** (carpeta de marca del 28-11, bajadas el 05-12-2026 con el conector de Google Drive, que sí funciona: guarda
   la imagen como archivo): 6 pares noche/día + 1 suelta, en WebP en `material-ia/recibido/drive/` (D01 rayos X de perfil, D02 rueda
   con motor, D03 kit en piezas, D04 colectivo, D05 flota, D06 conductor de aplicación, D07 instalación). En la página: D05 en
-  Flotas (ya tiene versión clara), D06 en Agenda y D04 en Particulares. **D01, D02, D03 y D07 muestran dos motores en las ruedas
-  traseras**, distinto del motor central de la página: no se usan hasta que el equipo cierre esa inconsistencia. No usar las
-  fotos de personas reales del Drive.
+  Flotas (ya tiene versión clara), D06 en Agenda y D04 en Particulares. Desde el 05-12 («Son 2 motores») también D01
+  (portada), D02 y D07 (taller oscuro y claro) y D03 (kit, y de ahí se recortan motor, baterías y control); la página, el plano
+  y el auto 3D muestran un motor en cada rueda trasera. No usar las fotos de personas reales del Drive.
+- **Film de marca de 30 s, versión con fotos** (05-12-2026, `videos/src/Film.tsx`, `Film` 16:9 y `FilmVertical` 9:16, mudo):
+  noche en Santiago → escaneo a rayos X → kit → para quién (de día) → técnicos → cierre. Cada escena indica qué toma de
+  Higgsfield (H1–H4) la reemplaza cuando llegue; detalle en `videos/NOTA_PRODUCCION.md`. Usa las imágenes de dos motores.
+  Los videos anteriores (comercial, Habilita y «El kit, para el curioso») siguen con un motor central y LFP: rehacerlos si se usan.
 **Defensa final de Integrador II (28-11-2026)**:
 - Concepto **Ruta 213** (elegido frente a «Plano vivo»): el colectivo de referencia avanza por una ruta de 213 km; sistema
   tipográfico de la Fase 4 (Michroma + acento en itálica); blanco para evidencia y análisis, negro para resultado y decisión.
@@ -323,8 +329,8 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   solo permitiría transformar vehículos **sin ABS, ESP ni airbag**,
   lo que dejaría fuera al auto típico del segmento; la Ley 21.793 habla de transformación «a sistema eléctrico» y ningún marco
   contempla la hibridación aditiva. Revisarlo con el equipo antes de afirmar nada sobre homologación.
-- Fase 3: inconsistencias abiertas para revisar con el informe: química de la batería (informe: litio-titanato;
-  identidad: LFP) y motores (informe: dos en las ruedas; render: uno central). Ver `fase-3/REDISENO_PREMIUM.md`.
+- Motores y batería: resuelto el 05-12-2026 a favor del informe (dos motores en las ruedas traseras, litio-titanato) en la
+  página, el plano, el 3D y el film. Siguen con la versión anterior la presentación de la Fase 3, sus videos y el TikTok.
 
 ## Trampas técnicas conocidas
 

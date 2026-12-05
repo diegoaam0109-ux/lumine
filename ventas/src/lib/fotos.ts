@@ -27,15 +27,15 @@ import agendaClaro from '@/assets/fotos/claro/agenda.webp'
 /** `claro`: la versión que se muestra en modo claro; sin ella, la foto oscura se ve en ambos temas. */
 export type Foto = { src: string; alt: string; claro?: string }
 export const FOTOS = {
-  portada: { src: portada, claro: portadaClaro, alt: 'Sedán en vista de rayos X con el kit Lumine: banco de baterías y motor eléctrico en el eje trasero' },
-  kit: { src: kit, claro: kitClaro, alt: 'Vista de conjunto conceptual de los componentes del kit híbrido Lumine' },
-  motor: { src: motor, claro: motorClaro, alt: 'Render conceptual de motor eléctrico compacto' },
-  baterias: { src: baterias, claro: bateriasClaro, alt: 'Render conceptual de banco plano de baterías LFP' },
-  control: { src: control, claro: controlClaro, alt: 'Render de unidad electrónica de control en aluminio' },
+  portada: { src: portada, claro: portadaClaro, alt: 'Sedán en vista de rayos X con el kit Lumine: unidad de control, banco de baterías y un motor eléctrico en cada rueda trasera' },
+  kit: { src: kit, claro: kitClaro, alt: 'Componentes del kit Lumine: unidad de control, banco de baterías y dos motores eléctricos de rueda' },
+  motor: { src: motor, claro: motorClaro, alt: 'Los dos motores eléctricos de rueda del kit' },
+  baterias: { src: baterias, claro: bateriasClaro, alt: 'Banco plano de baterías de litio-titanato' },
+  control: { src: control, claro: controlClaro, alt: 'Unidad de control en aluminio con disipador' },
   particulares: { src: particulares, claro: particularesClaro, alt: 'Colectivo con letrero en el techo circula por una avenida de Santiago, con la cordillera al fondo' },
   flotas: { src: flotas, claro: flotasClaro, alt: 'Cinco autos de una flota estacionados en fila' },
   bencinera: { src: bencinera, claro: bencineraClaro, alt: 'Sedán negro pasa frente a una estación de combustible sin detenerse' },
-  taller: { src: taller, claro: tallerClaro, alt: 'Taller con sedanes en elevadores y técnicos trabajando en el eje trasero' },
+  taller: { src: taller, claro: tallerClaro, alt: 'Rueda trasera con su motor eléctrico, en un elevador de taller' },
   agenda: { src: agenda, claro: agendaClaro, alt: 'Auto de conductor de aplicación estacionado, con el teléfono en el parabrisas' },
   seguridad: { src: seguridad, claro: seguridadClaro, alt: 'Técnico con careta y guantes aislantes revisa el cableado de alta tensión' },
 } satisfies Record<string, Foto>

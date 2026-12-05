@@ -24,7 +24,7 @@ export const DATOS = {
 
 /** Lo que sí está decidido y documentado en la Fase 3 (informes 1 a 6) */
 export const HECHOS = {
-  ejeTrasero: 'El kit va en el eje trasero; el motor a combustión y la tracción delantera quedan como están.',
+  ejeTrasero: 'El kit va en las ruedas traseras; el motor a combustión y la tracción delantera quedan como están.',
   elegibilidad: 'Autos de tracción delantera cuyo modelo esté en la biblioteca de calibraciones de Lumine.',
   sistemasOriginales: 'El freno, el ABS y el control de estabilidad originales siempre mandan sobre el kit.',
   capaSeguridad: 'La unidad de control corta el torque ante patinaje, falla o sobretemperatura.',
