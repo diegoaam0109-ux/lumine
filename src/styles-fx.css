@@ -155,7 +155,11 @@ body.fx-cursor .cursor-fx.down{ width:24px; height:24px; left:-12px; top:-12px; 
 .lab-hots{ position:absolute; inset:0; pointer-events:none; }
 .lab-hot{ position:absolute; left:0; top:0; pointer-events:auto; display:flex; align-items:center; gap:8px; padding:0; border:0; background:none; color:var(--ink); font:inherit; transition:opacity .3s; }
 .lab-hot .lh-dot{ width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:var(--action); border:3px solid color-mix(in srgb, var(--paper) 70%, transparent); flex:none;
-  box-shadow:0 0 0 0 color-mix(in srgb, var(--action) 50%, transparent); animation:hotPulse 2.4s ease-out infinite; }
+  position:relative; }
+/* anillo del punto: crece y se desvanece solo con transform y opacity (lo anima la GPU; antes era box-shadow).
+   .lab-hot ya es un contexto de apilamiento (lleva transform), así que el anillo queda detrás del punto y sobre el 3D. */
+.lab-hot .lh-dot::before{ content:""; position:absolute; inset:-3px; z-index:-1; border-radius:50%; pointer-events:none;
+  background:color-mix(in srgb, var(--action) 55%, transparent); animation:hotPulse 2.4s ease-out infinite; will-change:transform, opacity; }
 .lab-hot .lh-l{ margin-top:-9px; height:26px; padding:0 10px; border-radius:99px; display:inline-flex; align-items:center; font-size:12px; font-weight:600; white-space:nowrap;
   background:color-mix(in srgb, var(--card-solid) 78%, transparent); border:1px solid var(--line-2); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); opacity:0; transform:translateX(-4px); transition:opacity .2s, transform .2s; }
 .lab-hot:hover .lh-l,.lab-hot:focus-visible .lh-l,.lab-hot.on .lh-l{ opacity:1; transform:none; }
@@ -167,7 +171,7 @@ body.fx-cursor .cursor-fx.down{ width:24px; height:24px; left:-12px; top:-12px; 
 .lab-stage.quiz .lab-hot .lh-dot{ background:var(--ink-2); }
 .lab-stage.nope{ animation:nope .4s; }
 @keyframes nope{ 20%{ transform:translateX(-6px); } 40%{ transform:translateX(6px); } 60%{ transform:translateX(-3px); } 80%{ transform:translateX(3px); } }
-@keyframes hotPulse{ 0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--action) 55%, transparent); } 70%,100%{ box-shadow:0 0 0 12px transparent; } }
+@keyframes hotPulse{ 0%{ transform:scale(1); opacity:1; } 70%,100%{ transform:scale(2.333); opacity:0; } }
 @media (hover:none){ .lab-hot .lh-l{ opacity:.92; transform:none; } }
 @media (max-width:560px){ .lab-hot:not(.on) .lh-l{ display:none; } }
 
@@ -367,3 +371,13 @@ form.nope{ animation:nope .4s; }
 @media (max-width:1023px){ .lg-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:860px){ .lg-wrap{ grid-template-columns:minmax(0,1fr); } .lg-demo{ position:static; } }
 @media (max-width:520px){ .lg-grid{ grid-template-columns:minmax(0,1fr); } .lg-card{ --pad:16px; } }
+
+/* ---------- fluidez en teléfono ---------- */
+/* animaciones en bucle fuera de pantalla: en pausa (motion.js, pausarFuera) */
+.anim-fuera, .anim-fuera *, .anim-fuera *::before, .anim-fuera *::after{ animation-play-state:paused !important; }
+/* sobre el 3D, que se redibuja sin parar, el vidrio esmerilado obliga a recalcular el desenfoque en cada cuadro:
+   en teléfono las tarjetas flotantes van con fondo casi opaco y sin desenfoque (se ven igual) */
+@media (hover:none), (max-width:760px){
+  .float-ui, .hero-3d, .lab-tg, .lab-zoom-b, .lab-hot .lh-l, .lab-prompt{
+    -webkit-backdrop-filter:none; backdrop-filter:none; background:color-mix(in srgb, var(--card-solid) 93%, transparent); }
+}

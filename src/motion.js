@@ -96,12 +96,25 @@ const Motion = (() => {
     moverPx();
   }
   function moverPx(){
+    // primero se leen todas las posiciones y después se escribe: intercalar lectura y escritura obligaba a
+    // recalcular el diseño una vez por elemento en cada cuadro del scroll
+    const lista = [];
     for(const el of PX){
       if(!document.body.contains(el)){ PX.delete(el); continue; }
       const r = el.getBoundingClientRect();
-      const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      el.style.setProperty('--py', (c * -Number(el.dataset.px) * 60).toFixed(1) + 'px');
+      lista.push([el, (r.top + r.height / 2 - innerHeight / 2) / innerHeight]);
     }
+    for(const [el, c] of lista) el.style.setProperty('--py', (c * -Number(el.dataset.px) * 60).toFixed(1) + 'px');
+  }
+
+  /* ---------- animaciones en bucle: en pausa fuera de pantalla ----------
+     No se ven, pero el navegador las sigue calculando en cada cuadro; en un teléfono eso le quita fluidez al scroll. */
+  const BUCLE = '.mq-track, .xp-node, .hero-ver .ic, .lab-hot, .track .tn.now, .sk';
+  let ioBucle = null;
+  function pausarFuera(root){
+    if(!window.IntersectionObserver) return;
+    if(!ioBucle) ioBucle = new IntersectionObserver(es => { for(const e of es) e.target.classList.toggle('anim-fuera', !e.isIntersecting); }, { rootMargin:'100px 0px' });
+    root.querySelectorAll(BUCLE).forEach(el => { if(!el.__bucle){ el.__bucle = 1; ioBucle.observe(el); } });
   }
 
   /* ---------- barra de lectura ---------- */
@@ -165,6 +178,7 @@ const Motion = (() => {
     inclinar(root);
     magnetizar(root);
     paralaje(root);
+    pausarFuera(root);
     cursor(PUBLICAS.has(ruta));
     progreso();
   }
