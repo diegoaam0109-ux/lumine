@@ -180,3 +180,21 @@ bash render.sh Tiktok
 ```
 
 Las voces se descargan de `https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-<voz>.tar.bz2`.
+
+## Film de marca de 30 s (05-12-2026, `src/Film.tsx`)
+
+Dos composiciones con la misma fuente: `Film` (1920 × 1080, pitch y presentaciones) y `FilmVertical` (1080 × 1920, TikTok
+y Reels). Mudo, como los otros videos de la Fase 3. Se arma con fotos fijas y motion graphics mientras llegan las tomas de
+Higgsfield; cada escena dice qué toma la reemplaza.
+
+| s | Escena | Imagen | Se reemplaza con |
+|---|---|---|---|
+| 0–5 | «Tu auto trabaja todo el día.» | colectivo de noche (Drive D04) | H4 Santiago de noche |
+| 4,5–11 | Escaneo: gris → rayos X, «No cambies de auto. Hazlo híbrido.» | portada de la página | H1 transformación |
+| 10,5–16,5 | «La tecnología se suma.»: tres piezas con rótulos neutros | motor, baterías y control de la página | H2 ensamblaje |
+| 16–22,5 | «Para quien más maneja.»: colectiveros, conductores de aplicación, flotas | Drive D04, D06 y D05 de día | — |
+| 22–26,5 | «Técnicos certificados.» | taller y seguridad de la página | H3 viaje de la energía puede ir antes |
+| 26–30 | Logo, lema y «proyecto en desarrollo · imágenes ilustrativas» | — | — |
+
+No usa las imágenes del Drive con dos motores en las ruedas (D01, D02, D03, D07): siguen pendientes de la decisión sobre
+la configuración de motores. Regenerar: `bash render.sh Film FilmVertical`.

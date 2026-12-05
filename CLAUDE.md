@@ -197,6 +197,9 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   Flotas (ya tiene versión clara), D06 en Agenda y D04 en Particulares. **D01, D02, D03 y D07 muestran dos motores en las ruedas
   traseras**, distinto del motor central de la página: no se usan hasta que el equipo cierre esa inconsistencia. No usar las
   fotos de personas reales del Drive.
+- **Film de marca de 30 s, versión con fotos** (05-12-2026, `videos/src/Film.tsx`, `Film` 16:9 y `FilmVertical` 9:16, mudo):
+  noche en Santiago → escaneo a rayos X → kit → para quién (de día) → técnicos → cierre. Cada escena indica qué toma de
+  Higgsfield (H1–H4) la reemplaza cuando llegue; detalle en `videos/NOTA_PRODUCCION.md`.
 **Defensa final de Integrador II (28-11-2026)**:
 - Concepto **Ruta 213** (elegido frente a «Plano vivo»): el colectivo de referencia avanza por una ruta de 213 km; sistema
   tipográfico de la Fase 4 (Michroma + acento en itálica); blanco para evidencia y análisis, negro para resultado y decisión.
