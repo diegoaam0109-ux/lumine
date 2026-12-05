@@ -129,9 +129,10 @@ html body { overflow-x: hidden; }
 /* ---------- escenario ---------- */
 .rejilla { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 64px 64px; }
 .foco { background: radial-gradient(60% 55% at 50% 42%, var(--glow), transparent 70%); }
-.grano::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-:root[data-tema="claro"] .grano::after { opacity: .035; mix-blend-mode: multiply; }
+/* grano sin modo de fusión: en iPhone, mix-blend-mode sobre secciones grandes obliga a recomponer cada cuadro al hacer scroll */
+.grano::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root[data-tema="claro"] .grano::after { opacity: .03; }
 /* esquinas de visor (HUD) */
 .visor { position: relative; }
 .visor > i.esq { position: absolute; width: 18px; height: 18px; border-color: var(--accent); pointer-events: none; }
@@ -139,8 +140,10 @@ html body { overflow-x: hidden; }
 .visor > i.esq.b { top: 0; right: 0; border-top: 1px solid; border-right: 1px solid; }
 .visor > i.esq.c { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
 .visor > i.esq.d { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
-.barrido { position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .5; animation: barrido 6s linear infinite; }
-@keyframes barrido { from { top: 0%; } to { top: 100%; } }
+/* barrido: se mueve con transform (no con top), así no recalcula la página en cada cuadro */
+.barrido { position: absolute; inset: 0; pointer-events: none; animation: barrido 6s linear infinite; will-change: transform; }
+.barrido::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .5; }
+@keyframes barrido { from { transform: translateY(0); } to { transform: translateY(100%); } }
 /* recorrido 3D: el paso activo se marca con color y una barra, nunca bajando la opacidad (texto siempre legible) */
 .paso-recorrido .paso-num { color: var(--dim); transition: color .45s; }
 .paso-recorrido .paso-titulo { color: var(--muted); transition: color .45s; }
@@ -152,10 +155,11 @@ html body { overflow-x: hidden; }
 .escaneo-gris { filter: grayscale(1) brightness(.5) contrast(1.15); }
 :root[data-tema="claro"] .escaneo-gris { filter: grayscale(1) brightness(1.04) contrast(.92); }
 .escaneo-revela { animation: escaneo-revela 2.4s cubic-bezier(.65, 0, .35, 1) .6s both; }
-.escaneo-linea { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #9be3ff; opacity: 0; pointer-events: none;
-  box-shadow: 0 0 22px 6px rgba(34, 184, 240, .6), 0 0 80px 24px rgba(34, 184, 240, .18); animation: escaneo-linea 2.4s cubic-bezier(.65, 0, .35, 1) .6s both; }
+.escaneo-linea { position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: transform, opacity; animation: escaneo-linea 2.4s cubic-bezier(.65, 0, .35, 1) .6s both; }
+.escaneo-linea::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #9be3ff;
+  box-shadow: 0 0 22px 6px rgba(34, 184, 240, .6), 0 0 80px 24px rgba(34, 184, 240, .18); }
 @keyframes escaneo-revela { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes escaneo-linea { 0% { left: 0; opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes escaneo-linea { 0% { transform: translateX(0); opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
 .cambiando-tema *, .cambiando-tema *::before, .cambiando-tema *::after { transition: none !important; }
 /* cambio de tema: el nuevo tema se abre en círculo desde el interruptor */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -164,6 +168,10 @@ html body { overflow-x: hidden; }
 .parpadeo { animation: parpadeo 2.4s ease-in-out infinite; }
 @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @keyframes marquesina { to { transform: translateX(-50%); } }
+/* plano: pulsos de energía por los cables (keyframes en components/plano.tsx, solo transform) */
+.pulso-cable { will-change: transform; }
+/* animaciones en bucle fuera de pantalla: en pausa (ver src/lib/pausar-fuera.ts) */
+.anim-fuera { animation-play-state: paused !important; }
 
 /* ---------- 3D ---------- */
 .lab-stage { position: relative; width: 100%; height: 100%; }

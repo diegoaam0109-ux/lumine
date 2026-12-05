@@ -109,10 +109,15 @@ export function ComoFunciona() {
       }
       setPaso(mejor)
     }
-    const pedir = () => { if (!raf) raf = requestAnimationFrame(medir) }
+    // solo mide mientras la sección está cerca de la pantalla (fuera de ella, el scroll no pide trabajo)
+    let cerca = true
+    const pedir = () => { if (!raf && cerca) raf = requestAnimationFrame(medir) }
+    const seccion = document.getElementById('como-funciona')
+    const io = seccion && window.IntersectionObserver ? new IntersectionObserver(es => { cerca = es[0].isIntersecting; if (cerca) pedir() }, { rootMargin: '200px 0px' }) : null
+    if (io && seccion) io.observe(seccion)
     medir()
     window.addEventListener('scroll', pedir, { passive: true }); window.addEventListener('resize', pedir)
-    return () => { window.removeEventListener('scroll', pedir); window.removeEventListener('resize', pedir); if (raf) cancelAnimationFrame(raf) }
+    return () => { window.removeEventListener('scroll', pedir); window.removeEventListener('resize', pedir); io?.disconnect(); if (raf) cancelAnimationFrame(raf) }
   }, [])
   React.useEffect(() => {
     const a = api.current; if (!a) return
@@ -137,7 +142,7 @@ export function ComoFunciona() {
               {quieto ? null : <span className="barrido" aria-hidden="true" />}
               <Escena3D className="absolute inset-0" etiqueta="Recorrido 3D: el kit Lumine se arma pieza por pieza" opciones={{ auto: false, visibles: [] }} alListo={a => { api.current = a; a.vista(-1.2, 0.3, 7.4) }} />
               <i className="esq a" /><i className="esq b" /><i className="esq c" /><i className="esq d" />
-              <div className="absolute inset-x-0 top-0 flex items-center justify-between border-b border-line bg-bg/60 px-4 py-2.5 backdrop-blur-md" aria-hidden="true">
+              <div className="absolute inset-x-0 top-0 flex items-center justify-between border-b border-line bg-bg/85 px-4 py-2.5 lg:bg-bg/60 lg:backdrop-blur-md" aria-hidden="true">
                 <span className="t-label-sm flex items-center gap-2 text-muted"><i className="parpadeo size-1.5 bg-accent" />Visor de montaje</span>
                 <span className="t-label-sm text-fg"><span className="text-accent-text">{nn(paso)}</span> / {nn(PASOS.length - 1)}</span>
               </div>

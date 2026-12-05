@@ -292,10 +292,12 @@ export function Ayuda() {
       const tapa = ['compatibilidad', 'agendar'].some(id => { const r = document.getElementById(id)?.getBoundingClientRect(); return r ? r.top < window.innerHeight * 0.85 && r.bottom > window.innerHeight * 0.15 : false })
       setVisible(window.scrollY > window.innerHeight * 0.8 && !tapa)
     }
-    medir(); window.addEventListener('scroll', medir, { passive: true }); window.addEventListener('resize', medir)
+    let raf = 0
+    const pedir = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; medir() }) }
+    medir(); window.addEventListener('scroll', pedir, { passive: true }); window.addEventListener('resize', pedir)
     const abrir = () => setAbierta(true)
     window.addEventListener('lumine:ayuda', abrir)
-    return () => { window.removeEventListener('scroll', medir); window.removeEventListener('resize', medir); window.removeEventListener('lumine:ayuda', abrir) }
+    return () => { window.removeEventListener('scroll', pedir); window.removeEventListener('resize', pedir); window.removeEventListener('lumine:ayuda', abrir); if (raf) cancelAnimationFrame(raf) }
   }, [])
   React.useEffect(() => {
     if (!abierta) return

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { cn } from '@/lib/utils'
 
 /* Plano técnico del kit (SVG propio, vectorial): un auto genérico en vista lateral,
    con el kit Lumine en las ruedas traseras. Se dibuja al entrar en pantalla. */
@@ -15,6 +16,25 @@ export const PIEZAS_PLANO = [
   { n: '04', t: 'Motores en las ruedas', d: 'Uno en cada rueda trasera, con freno regenerativo.', x: 930, y: 318, lx: 900 },
 ]
 
+/* Pulsos de energía por los cables. Antes eran animateMotion (SMIL) y después un trazo animado: los dos se pintan
+   en el hilo principal en cada cuadro. Ahora son capas HTML que se mueven solo con transform (las anima la GPU):
+   una capa del tamaño del plano se traslada en % de su propio tamaño, así el punto sigue la curva del cable. */
+const VB = { w: 1200, h: 430 }
+type P = [number, number]
+function curva(p0: P, p1: P, p2: P, p3: P, invertir = false, n = 16): P[] {
+  const pts: P[] = []
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, u = 1 - t
+    pts.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]])
+  }
+  return invertir ? pts.reverse() : pts
+}
+const PULSOS = [
+  { id: 'a', dur: 2.4, pts: curva([642, 300], [606, 300], [604, 270], [582, 270], true) },
+  { id: 'b', dur: 1.6, pts: curva([842, 300], [872, 300], [884, 312], [904, 316]) },
+]
+const CSS_PULSOS = PULSOS.map(p => `@keyframes pulso-${p.id}{${p.pts.map((q, i) => `${(i / (p.pts.length - 1) * 100).toFixed(2)}%{transform:translate(${(q[0] / VB.w * 100).toFixed(3)}%,${(q[1] / VB.h * 100).toFixed(3)}%)}`).join('')}}`).join('')
+
 export function Plano({ className }: { className?: string }) {
   const quieto = useReducedMotion()
   // Safari (iPhone) no avisa cuándo entran en pantalla los elementos internos de un SVG: con whileInView en cada
@@ -28,7 +48,8 @@ export function Plano({ className }: { className?: string }) {
     ? {}
     : { initial: { opacity: 0, y: 8 }, animate: visto ? { opacity: 1, y: 0 } : undefined, transition: { duration: 0.6, delay } }
   return (
-    <svg ref={ref} viewBox="0 0 1200 430" className={className} role="img" aria-label="Plano del kit Lumine: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y un motor eléctrico en cada rueda trasera">
+    <div className={cn('relative', className)}>
+    <svg ref={ref} viewBox="0 0 1200 430" className="block h-auto w-full" role="img" aria-label="Plano del kit Lumine: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y un motor eléctrico en cada rueda trasera">
       <defs>
         <pattern id="plano-rejilla" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" strokeWidth="1" /></pattern>
         <linearGradient id="plano-suelo" x1="0" x2="1"><stop offset="0" stopColor="var(--line-2)" stopOpacity="0" /><stop offset=".5" stopColor="var(--line-2)" /><stop offset="1" stopColor="var(--line-2)" stopOpacity="0" /></linearGradient>
@@ -76,9 +97,6 @@ export function Plano({ className }: { className?: string }) {
         <circle cx="930" cy="320" r="27" fill="var(--accent)" fillOpacity=".3" stroke="var(--accent)" strokeWidth="2" />
         <circle cx="930" cy="320" r="15" fill="none" stroke="var(--accent)" strokeOpacity=".7" strokeWidth="1.5" />
       </motion.g>
-      {/* pulso de energía por el cable */}
-      {quieto ? null : <circle r="4" fill="#FF8A1F"><animateMotion dur="2.4s" repeatCount="indefinite" path="M642 300 C606 300 604 270 582 270" keyPoints="1;0" keyTimes="0;1" calcMode="linear" /></circle>}
-      {quieto ? null : <circle r="4" fill="#FF8A1F"><animateMotion dur="1.6s" repeatCount="indefinite" path="M842 300 C872 300 884 312 904 316" /></circle>}
 
       {/* llamadas */}
       {PIEZAS_PLANO.map((p, i) => (
@@ -91,5 +109,14 @@ export function Plano({ className }: { className?: string }) {
         </motion.g>
       ))}
     </svg>
+    {quieto ? null : <>
+      <style>{CSS_PULSOS}</style>
+      {PULSOS.map(p => (
+        <span key={p.id} className="pulso-cable pointer-events-none absolute inset-0" style={{ animation: `pulso-${p.id} ${p.dur}s linear infinite` }} aria-hidden="true">
+          <i className="absolute left-0 top-0 -ml-[0.3333%] -mt-[0.3333%] aspect-square w-[0.6667%] rounded-full bg-[#FF8A1F]" />
+        </span>
+      ))}
+    </>}
+    </div>
   )
 }

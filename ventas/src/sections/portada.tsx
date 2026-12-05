@@ -18,7 +18,7 @@ export function Nav() {
   React.useEffect(() => { document.body.style.overflow = abierto ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [abierto])
   const ir = (id: string) => { setAbierto(false); setTimeout(() => irA(id), abierto ? 250 : 0) }
   return (
-    <header className={cn('nav-sitio fixed inset-x-0 top-0 z-50 transition-all duration-500', solido && !abierto ? 'border-b border-line bg-bg/80 backdrop-blur-xl' : 'border-b border-transparent')}>
+    <header className={cn('nav-sitio fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500', solido && !abierto ? 'border-b border-line bg-bg/85 backdrop-blur-md' : 'border-b border-transparent')}>
       <motion.i className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <nav aria-label="Principal" className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-4 px-5 md:px-10">
         <button type="button" onClick={() => { setAbierto(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label="Lumine Motors, volver arriba" className="flex h-11 shrink-0 items-center"><Logo /></button>
@@ -74,7 +74,7 @@ export function Hero() {
       <div className="relative h-[46svh] min-h-[300px] overflow-hidden md:absolute md:inset-0 md:h-auto">
         {/* escaneo: el auto entra en gris y una línea celeste lo revela en rayos X (con movimiento reducido, ya revelado) */}
         <motion.div initial={quieto ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          style={quieto ? undefined : { scale: escala, y: yFoto }} className="absolute inset-0 lg:left-[18%] lg:w-[82%]">
+          style={quieto ? undefined : { scale: escala, y: yFoto }} className="absolute inset-0 will-change-transform lg:left-[18%] lg:w-[82%]">
           <img src={FOTOS.portada.src} alt="" aria-hidden="true" decoding="async" className="foto-oscura escaneo-gris absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[70%_55%]" />
           <img src={FOTOS.portada.claro} alt="" aria-hidden="true" decoding="async" className="foto-clara escaneo-gris absolute inset-0 h-full w-full object-cover object-[84%_50%] md:object-[70%_55%]" />
           <div className="escaneo-revela absolute inset-0">
@@ -94,7 +94,7 @@ export function Hero() {
         <Etiqueta punto>Kit de hibridación · Chile</Etiqueta>
       </div>
       {/* titular */}
-      <motion.div style={quieto ? undefined : { y: yTexto }} className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pb-8 max-md:-mt-16 md:justify-center md:px-10 md:pb-0">
+      <motion.div style={quieto ? undefined : { y: yTexto }} className="relative z-20 will-change-transform mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pb-8 max-md:-mt-16 md:justify-center md:px-10 md:pb-0">
         <h1 id="hero-t" className="flex flex-col items-start">
           <motion.span initial={quieto ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1 }} className="t-titulo text-[clamp(26px,3.6vw,56px)]">
             Tu auto, <span className="t-serif text-[1.15em] normal-case text-accent-text">ahora</span>
@@ -111,7 +111,7 @@ export function Hero() {
         </motion.ul>
       </motion.div>
       {/* pie del escenario */}
-      <motion.div style={quieto ? undefined : { opacity: ocultar }} className="relative z-30 mx-auto grid w-full max-w-[1440px] gap-6 border-t border-line bg-bg/40 px-5 py-6 backdrop-blur-sm md:grid-cols-[1fr_auto] md:items-end md:px-10 md:py-8">
+      <motion.div style={quieto ? undefined : { opacity: ocultar }} className="relative z-30 mx-auto grid w-full max-w-[1440px] gap-6 border-t border-line bg-bg/40 px-5 py-6 md:backdrop-blur-sm md:grid-cols-[1fr_auto] md:items-end md:px-10 md:py-8">
         <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className="max-w-xl text-base leading-relaxed text-muted md:text-lg">
           Sumamos dos motores eléctricos en las ruedas traseras de tu auto. Tu motor original queda intacto y una unidad de control con IA decide cuándo asistir.
         </motion.p>
