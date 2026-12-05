@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 
 /* Plano técnico del kit (SVG propio, vectorial): un auto genérico en vista lateral,
    con el kit Lumine en las ruedas traseras. Se dibuja al entrar en pantalla. */
@@ -11,19 +12,23 @@ export const PIEZAS_PLANO = [
   { n: '01', t: 'Motor original', d: 'Intacto, con su tracción delantera.', x: 372, y: 262, lx: 150 },
   { n: '02', t: 'Unidad de control', d: 'Decide cuándo asistir y corta ante fallas.', x: 552, y: 268, lx: 470 },
   { n: '03', t: 'Banco de baterías', d: 'Guarda la energía del frenado.', x: 742, y: 298, lx: 720 },
-  { n: '04', t: 'Motores en las ruedas', d: 'Uno en cada rueda trasera, con freno regenerativo.', x: 930, y: 318, lx: 960 },
+  { n: '04', t: 'Motores en las ruedas', d: 'Uno en cada rueda trasera, con freno regenerativo.', x: 930, y: 318, lx: 900 },
 ]
 
 export function Plano({ className }: { className?: string }) {
   const quieto = useReducedMotion()
+  // Safari (iPhone) no avisa cuándo entran en pantalla los elementos internos de un SVG: con whileInView en cada
+  // trazo, el plano se quedaba invisible. Se observa solo el <svg> completo y desde ahí se anima todo.
+  const ref = useRef<SVGSVGElement>(null)
+  const visto = useInView(ref, { once: true, margin: '0px 0px -15% 0px' })
   const dibujo = (delay: number, dur = 1.6) => quieto
     ? {}
-    : { initial: { pathLength: 0, opacity: 0 }, whileInView: { pathLength: 1, opacity: 1 }, viewport: { once: true, margin: '-15% 0px' }, transition: { pathLength: { duration: dur, delay, ease: [0.65, 0, 0.35, 1] as const }, opacity: { duration: 0.2, delay } } }
+    : { initial: { pathLength: 0, opacity: 0 }, animate: visto ? { pathLength: 1, opacity: 1 } : undefined, transition: { pathLength: { duration: dur, delay, ease: [0.65, 0, 0.35, 1] as const }, opacity: { duration: 0.2, delay } } }
   const aparece = (delay: number) => quieto
     ? {}
-    : { initial: { opacity: 0, y: 8 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-15% 0px' }, transition: { duration: 0.6, delay } }
+    : { initial: { opacity: 0, y: 8 }, animate: visto ? { opacity: 1, y: 0 } : undefined, transition: { duration: 0.6, delay } }
   return (
-    <svg viewBox="0 0 1200 430" className={className} role="img" aria-label="Plano del kit Lumine: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y un motor eléctrico en cada rueda trasera">
+    <svg ref={ref} viewBox="0 0 1200 430" className={className} role="img" aria-label="Plano del kit Lumine: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y un motor eléctrico en cada rueda trasera">
       <defs>
         <pattern id="plano-rejilla" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" strokeWidth="1" /></pattern>
         <linearGradient id="plano-suelo" x1="0" x2="1"><stop offset="0" stopColor="var(--line-2)" stopOpacity="0" /><stop offset=".5" stopColor="var(--line-2)" /><stop offset="1" stopColor="var(--line-2)" stopOpacity="0" /></linearGradient>
