@@ -32,7 +32,7 @@ const PERFILES = [
 
 export function ParaQuien() {
   return (
-    <section id="para-quien" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="pq-t">
+    <section id="para-quien" className="relative border-t border-line bg-bg py-16 md:py-36" aria-labelledby="pq-t">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Encabezado n="02" etiqueta="Para quién" id="pq-t" titulo={<>Para quien maneja.<br /><span className="text-dim">Y para quien administra.</span></>} />
       </div>
@@ -130,7 +130,7 @@ export function ComoFunciona() {
   }, [paso])
   const nn = (i: number) => String(i + 1).padStart(2, '0')
   return (
-    <section id="como-funciona" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="cf-t">
+    <section id="como-funciona" className="relative border-t border-line bg-bg py-16 md:py-36" aria-labelledby="cf-t">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Encabezado n="01" etiqueta="Cómo funciona" id="cf-t" titulo={<>Baja y míralo <span className="t-serif normal-case text-accent-text">armarse.</span></>} bajada="Esto es lo que instala un duo de técnicos Lumine en tu auto, en el mismo orden en que se hace en el taller." />
         <div className="grid gap-0 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -192,7 +192,7 @@ export function Explorador() {
     setI(n); document.getElementById('pz-tab-' + n)?.focus()
   }
   return (
-    <section id="kit" className="relative scroll-mt-20 bg-bg pb-24 md:pb-36" aria-labelledby="kit-t">
+    <section id="kit" className="relative bg-bg pb-24 md:pb-36" aria-labelledby="kit-t">
      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
       <div className="mb-10 grid gap-6 md:grid-cols-[220px_1fr] md:gap-12">
         <Aparecer><Etiqueta n="01·b">En detalle</Etiqueta></Aparecer>

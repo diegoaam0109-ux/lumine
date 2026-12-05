@@ -70,7 +70,7 @@ export function Calculadora() {
   const co2Anio = litrosMes * AHORRO * 12 * C.co2
   const entero = (v: number) => Math.round(v).toLocaleString('es-CL')
   return (
-    <section id="ahorro" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="ah-t">
+    <section id="ahorro" className="relative border-t border-line bg-bg py-16 md:py-36" aria-labelledby="ah-t">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Encabezado n="03" etiqueta="Ahorro" id="ah-t" titulo={<>Calcula lo que <span className="t-serif normal-case text-accent-text">dejas de gastar.</span></>} bajada={<>Con tus datos y el precio de hoy. Estimamos un <b className="font-semibold text-fg">{Math.round(AHORRO * 100)}% menos de combustible</b> con el kit; el cálculo es solo tuyo, no se guarda ni se envía.</>} />
         <Aparecer className="mb-6 grid overflow-hidden border border-line bg-surface md:grid-cols-[1.2fr_1fr]">
@@ -219,7 +219,7 @@ export function Compatibilidad() {
   }
   const ops = paso !== 'auto' && paso !== 'fin' && !escribiendo ? PREGUNTAS[paso].ops : null
   return (
-    <section id="compatibilidad" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="co-t">
+    <section id="compatibilidad" className="relative border-t border-line bg-bg py-16 md:py-36" aria-labelledby="co-t">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div>
           <Encabezado n="04" etiqueta="Compatibilidad" id="co-t" titulo={<>¿Tu auto <span className="t-serif normal-case text-accent-text">puede?</span></>} bajada="Tres preguntas y te decimos si tu auto es candidato. Sin registrarte." apilado />
