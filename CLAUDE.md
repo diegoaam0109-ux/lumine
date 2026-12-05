@@ -104,6 +104,10 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   Medido en un teléfono simulado con la CPU 4× más lenta: de ~715 a ~130 recálculos de diseño al recorrer la página, y en reposo la
   página pasó de 120 recálculos por segundo a casi cero. En iPhone, `whileInView` no funciona en elementos internos de un SVG:
   se observa el `<svg>` completo (ver `components/plano.tsx`).
+- **Menú del teléfono** (05-12-2026, fallaba en modo claro): el panel va **fuera del `<header>`**, porque un ancestro con
+  `backdrop-filter`, `filter` o `transform` encierra a sus hijos `position: fixed`; con el menú abierto el header va opaco y el
+  panel (z-45) tapa la barra fija inferior. Las secciones no llevan `scroll-mt-*`: el `scroll-padding-top` de `html` ya deja
+  el título bajo la barra (antes se sumaban y cada enlace llegaba 80 px más abajo).
 
 **Aprendizaje en Habilita (07-11-2026)**:
 - Lecciones cortas con ejercicios, repaso espaciado, racha y meta diaria; progreso **solo personal, sin rankings** (decisión del equipo).
@@ -344,7 +348,9 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   lo que dejaría fuera al auto típico del segmento; la Ley 21.793 habla de transformación «a sistema eléctrico» y ningún marco
   contempla la hibridación aditiva. Revisarlo con el equipo antes de afirmar nada sobre homologación.
 - Motores y batería: resuelto el 05-12-2026 a favor del informe (dos motores en las ruedas traseras, litio-titanato) en la
-  página, el plano, el 3D y el film. Siguen con la versión anterior la presentación de la Fase 3, sus videos y el TikTok.
+  página, el plano, el 3D y el film, y en Lumine Habilita (3D del laboratorio, del taller y del recorrido: un motor por rueda
+  trasera en `src/engine3d.js`; plano de las lecciones y textos de C14, la tarea 2.2 y el módulo N2-2). Siguen con la versión
+  anterior la presentación de la Fase 3, sus videos y el TikTok.
 
 ## Trampas técnicas conocidas
 

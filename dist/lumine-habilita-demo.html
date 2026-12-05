@@ -1791,7 +1791,7 @@ const COMP = [
   {c:'C10', n:2, p:'desarrollo', k:'comp', e:'online',     v:'int', b:'Recepción y diagnóstico',    m:'no',      ta:['1.5'],        t:'Leer el estimador de ahorro y reconocer cuándo no es confiable'},
   {c:'C12', n:2, p:'oficio',     k:'comp', e:'presencial', v:'int', b:'Recepción y diagnóstico',    m:'parcial', ta:['1.6'],        t:'Redactar un informe de diagnóstico claro'},
   {c:'C13', n:2, p:'oficio',     k:'seg',  e:'presencial', v:'int', b:'Montaje sin energía',        m:'si',      ta:['2.1'],        t:'Desmontar y montar el tren trasero con los torques del fabricante'},
-  {c:'C14', n:2, p:'core',       k:'prod', e:'presencial', v:'int', b:'Montaje sin energía',        m:'no',      ta:['2.2'],        t:'Instalar el motor eléctrico y el frenado regenerativo según el procedimiento Lumine'},
+  {c:'C14', n:2, p:'core',       k:'prod', e:'presencial', v:'int', b:'Montaje sin energía',        m:'no',      ta:['2.2'],        t:'Instalar los motores eléctricos y el frenado regenerativo según el procedimiento Lumine'},
   {c:'C15', n:2, p:'desarrollo', k:'seg',  e:'presencial', v:'ext', b:'Montaje sin energía',        m:'no',      ta:['2.3','7.4'],  t:'Manipular y montar el banco de baterías con elevador, sin golpes ni riesgo'},
   {c:'C16', n:2, p:'oficio',     k:'seg',  e:'presencial', v:'ext', b:'Montaje sin energía',        m:'parcial', ta:['2.4'],        t:'Tender cableado de alta tensión y de señales: rutas, fijaciones y protecciones'},
   {c:'C17', n:2, p:'oficio',     k:'prod', e:'presencial', v:'int', b:'Montaje sin energía',        m:'parcial', ta:['2.5'],        t:'Pesar el auto y registrar la masa total y por eje'},
@@ -1879,7 +1879,7 @@ const MODULOS = [
   {id:'N1-2', nivel:1, nombre:'Emergencias', cod:['C35'], resumen:'Incendio de batería, contacto eléctrico y primeros auxilios con RCP.'},
   {id:'N1-3', nivel:1, nombre:'Sistemas de seguridad del auto', cod:['C06'], resumen:'ABS, control de estabilidad, airbags y pretensores, y el riesgo de trabajar cerca.'},
   {id:'N2-1', nivel:2, nombre:'Diagnóstico', cod:['C07','C08','C09','C12','C10'], resumen:'Elegibilidad del kit, inspección, OBD, informe de diagnóstico y estimador de ahorro.'},
-  {id:'N2-2', nivel:2, nombre:'Montaje', cod:['C14','C13','C16','C17','C15','C18'], resumen:'Motor eléctrico y frenado regenerativo, tren trasero, cableado, pesaje, banco de baterías y límites de homologación.'},
+  {id:'N2-2', nivel:2, nombre:'Montaje', cod:['C14','C13','C16','C17','C15','C18'], resumen:'Motores eléctricos y frenado regenerativo, tren trasero, cableado, pesaje, banco de baterías y límites de homologación.'},
   {id:'N2-3', nivel:2, nombre:'Integración y energización', cod:['C20','C22','C23','C24','C19','C21'], resumen:'Secuencia controlada, unidad de control, capa de seguridad, aislación y termografía.'},
   {id:'N2-4', nivel:2, nombre:'Calibración', cod:['C25','C26'], resumen:'Cargar calibraciones de la biblioteca y registrar desviaciones. Lo enseña y lo valida Ingeniería de Calibración.', ic:true},
   {id:'N2-5', nivel:2, nombre:'Pruebas y documentación', cod:['C29','C27','C28'], resumen:'Registro de instalación, informe técnico, dinamómetro y pruebas previas a la certificación.'},
@@ -2298,7 +2298,7 @@ const TAREAS = {
   '1.5':'Revisar la estimación de ahorro del cliente: validarla, ajustarla dentro de los límites permitidos o desaconsejar la instalación con evidencia',
   '1.6':'Emitir el informe de diagnóstico',
   '2.1':'Desmontar parcialmente el tren trasero',
-  '2.2':'Instalar el motor eléctrico y el sistema de frenado regenerativo en el eje trasero',
+  '2.2':'Instalar los motores eléctricos (uno en cada rueda trasera) y el sistema de frenado regenerativo',
   '2.3':'Montar el banco de baterías con elevador',
   '2.4':'Tender el cableado de alta tensión sin conectar y el cableado de señales',
   '2.5':'Pesar el vehículo y registrar la masa total y la distribución entre ejes, para que el Responsable Técnico verifique los límites de 20% y 10%',
@@ -2465,7 +2465,7 @@ const PLANO_ZONAS = {
   control: { l:'Unidad de control', d:'Decide cuándo asistir y corta ante fallas.', x:516, y:248, w:72, h:44 },
   bateria: { l:'Banco de baterías', d:'Guarda la energía de alta tensión.', x:636, y:276, w:210, h:48 },
   cable:   { l:'Cable de alta tensión', d:'Naranjo: siempre alta tensión.', x:844, y:292, w:44, h:34 },
-  electrico: { l:'Motor eléctrico', d:'En el eje trasero.', x:880, y:296, w:100, h:48 }
+  electrico: { l:'Motores eléctricos', d:'Uno en cada rueda trasera.', x:880, y:296, w:100, h:48 }
 };
 
 const LECCIONES = {
@@ -4271,7 +4271,7 @@ if(typeof module !== 'undefined') module.exports = { QR };
 
 /* =====================================================================
    Lumine Habilita · motor 3D propio (canvas 2D, sin librerías)
-   Auto genérico de baja poligonización con el kit en el eje trasero.
+   Auto genérico de baja poligonización con el kit atrás: un motor en cada rueda trasera.
    Sin dependencias externas: funciona sin red y no agrega superficie
    de ataque. Respeta prefers-reduced-motion (sin giro automático).
    ===================================================================== */
@@ -4280,20 +4280,20 @@ if(typeof module !== 'undefined') module.exports = { QR };
 /* Piezas del laboratorio. Textos tomados de los informes y de la ficha
    técnica del kit; sin especificaciones numéricas que no existen. */
 const PIEZAS = [
-  { id:'motor',    n:'Motor eléctrico',            sub:'Eje trasero · kit', comp:['C14','C13','C24'],
-    d:'Agrega asistencia eléctrica en el eje trasero sin tocar el motor original. Se instala según el procedimiento Lumine.',
+  { id:'motor',    n:'Motores eléctricos',         sub:'Uno en cada rueda trasera · kit', comp:['C14','C13','C24'],
+    d:'Dos motores, uno en cada rueda trasera, agregan asistencia eléctrica sin tocar el motor original. Se instalan según el procedimiento Lumine.',
     cuida:['El tren trasero se desmonta y monta con los torques del fabricante.','Freno, ABS y control de estabilidad originales siempre mandan.'] },
-  { id:'regen',    n:'Frenado regenerativo',       sub:'Eje trasero · kit', comp:['C14','C24'],
+  { id:'regen',    n:'Frenado regenerativo',       sub:'Ruedas traseras · kit', comp:['C14','C24'],
     d:'Recupera energía al frenar y la envía al banco de baterías.',
     cuida:['El freno original manda: el kit nunca lo reemplaza.','Se mide en dinamómetro junto con la asistencia (C27).'] },
-  { id:'bateria',  n:'Banco de baterías',          sub:'Almacena la energía regenerada', comp:['C15','C34','C35'],
-    d:'Guarda la energía que recupera el frenado y la entrega al motor eléctrico.',
+  { id:'bateria',  n:'Banco de baterías',          sub:'Litio-titanato · guarda la energía', comp:['C15','C34','C35'],
+    d:'Banco de litio-titanato: guarda la energía que recupera el frenado y la entrega a los dos motores eléctricos.',
     cuida:['Se manipula y monta con elevador, sin golpes.','Una batería golpeada se aísla en un lugar abierto y se vigila.'] },
   { id:'ecu',      n:'Unidad de control con IA',   sub:'Decide combustión o asistencia', comp:['C22','C23','C25'],
-    d:'Decide en tiempo real cuándo asiste el motor eléctrico. Lee velocidad, freno, acelerador, OBD y batería.',
+    d:'Decide en tiempo real cuándo asisten los motores eléctricos. Lee velocidad, freno, acelerador, OBD y batería.',
     cuida:['Su capa de seguridad corta el torque ante patinaje, falla o sobretemperatura.','Las calibraciones vienen de la biblioteca de Ingeniería de Calibración.'] },
   { id:'cables',   n:'Cableado de alta tensión',   sub:'Naranja por convención', comp:['C16','C19','C21','C20'],
-    d:'Une el banco de baterías con el motor. Por convención de la industria, el cable de alta tensión es naranja.',
+    d:'Une el banco de baterías con cada motor. Por convención de la industria, el cable de alta tensión es naranja.',
     cuida:['Rutas, fijaciones y protecciones antes de conectar.','Se mide la aislación con megóhmetro y se revisa con termografía al energizar.'] },
   { id:'combustion', n:'Motor a combustión original', sub:'Eje delantero · sin cambios', comp:['C07'],
     d:'El auto conserva su motor y su tracción delantera. El kit se suma, no reemplaza.',
@@ -4360,16 +4360,17 @@ const Lab3D = (() => {
     rueda(-1.36, -0.80); rueda(-1.36, 0.80); rueda(1.36, -0.80, 1); rueda(1.36, 0.80, 1);
     // motor original (adelante)
     parte('combustion', 'base', [96,106,112], box(-1.95, -1.15, 0.42, 0.82, -0.42, 0.42), { pick:'combustion', ex:[-0.25, 0.75, 0] });
-    // eje trasero y kit
-    parte('eje', 'rear', [70,80,86], cylZ(1.36, 0.32, 0, 0.05, 1.44, 8), { ex:[0, 0.55, 0] });
-    parte('motor', 'kit', [34,184,240], cylZ(1.36, 0.32, 0, 0.17, 0.42, 16), { pick:'motor', ex:[0, 0.95, 0] });
+    // eje trasero y kit: un motor en cada rueda trasera (por dentro de la llanta)
+    parte('eje', 'rear', [70,80,86], cylZ(1.36, 0.32, 0, 0.05, 0.84, 8), { ex:[0, 0.55, 0] });
+    parte('motor1', 'kit', [34,184,240], cylZ(1.36, 0.32, 0.53, 0.19, 0.18, 18), { pick:'motor', ex:[0, 0.95, 0.3] });
+    parte('motor2', 'kit', [34,184,240], cylZ(1.36, 0.32, -0.53, 0.19, 0.18, 18), { pick:'motor', ex:[0, 0.95, -0.3] });
     parte('regen1', 'kit', [120,214,247], cylZ(1.36, 0.32, -0.66, 0.22, 0.05, 16), { pick:'regen', ex:[0, 0.75, -0.25] });
     parte('regen2', 'kit', [120,214,247], cylZ(1.36, 0.32, 0.66, 0.22, 0.05, 16), { pick:'regen', ex:[0, 0.75, 0.25] });
     parte('bateria', 'kit', [24,150,205], box(0.55, 1.05, 0.40, 0.62, -0.55, 0.55), { pick:'bateria', ex:[0, 1.55, 0] });
     parte('ecu', 'kit', [230,244,250], box(-0.78, -0.48, 0.70, 0.84, 0.12, 0.40), { pick:'ecu', ex:[0, 1.35, 0.3] });
     const naranja = [242,140,40];
-    parte('cable1', 'kit', naranja, tubo([1.05, 0.46, 0.2], [1.25, 0.40, 0.12], 0.028), { pick:'cables', ex:[0, 1.2, 0] });
-    parte('cable2', 'kit', naranja, tubo([1.05, 0.46, -0.2], [1.25, 0.40, -0.12], 0.028), { pick:'cables', ex:[0, 1.2, 0] });
+    parte('cable1', 'kit', naranja, tubo([1.05, 0.46, 0.28], [1.28, 0.38, 0.44], 0.028), { pick:'cables', ex:[0, 1.2, 0.15] });
+    parte('cable2', 'kit', naranja, tubo([1.05, 0.46, -0.28], [1.28, 0.38, -0.44], 0.028), { pick:'cables', ex:[0, 1.2, -0.15] });
     parte('senal', 'kit', [150,170,180], tubo([-0.48, 0.74, 0.26], [0.55, 0.55, 0.3], 0.016), { pick:'ecu', ex:[0, 1.25, 0.3] });
     parte('obd', 'base', [200,210,214], box(-1.05, -0.92, 0.66, 0.74, 0.30, 0.42), { pick:'obd', ex:[0, 0.9, 0] });
     for(const p of P){
@@ -4379,7 +4380,7 @@ const Lab3D = (() => {
     }
     return P;
   }
-  const ANCLAS = { motor:[1.36,0.32,0], regen:[1.36,0.32,0.66], bateria:[0.8,0.62,0], ecu:[-0.63,0.84,0.26], cables:[1.15,0.44,0.16], combustion:[-1.55,0.82,0], obd:[-0.98,0.74,0.36] };
+  const ANCLAS = { motor:[1.36,0.32,0.53], regen:[1.36,0.32,-0.66], bateria:[0.8,0.62,0], ecu:[-0.63,0.84,0.26], cables:[1.16,0.42,0.36], combustion:[-1.55,0.82,0], obd:[-0.98,0.74,0.36] };
 
   /* ---------- instancia ---------- */
   function crear(host, opts){
@@ -6465,10 +6466,10 @@ function heroEscena(){
 /* recorrido: el kit se arma en 3D mientras se baja por la página */
 const HISTORIA = [
   { k:'El punto de partida', t:'El auto llega tal como es.', d:'Motor a combustión y tracción delantera, sin cambios. El kit se suma: no reemplaza nada del auto original.', piezas:[], foco:'combustion', vista:[-1.2, 0.3, 7.4] },
-  { k:'Eje trasero', t:'Motor eléctrico y frenado regenerativo.', d:'Asisten al auto y recuperan energía al frenar. El freno, el ABS y el control de estabilidad originales siempre mandan.', piezas:['motor','regen'], foco:'motor' },
+  { k:'Eje trasero', t:'Dos motores eléctricos y frenado regenerativo.', d:'Asisten al auto y recuperan energía al frenar. El freno, el ABS y el control de estabilidad originales siempre mandan.', piezas:['motor','regen'], foco:'motor' },
   { k:'Energía', t:'El banco de baterías.', d:'Se monta con elevador, sin golpes. Una batería golpeada se aísla y se vigila, aunque se vea normal.', piezas:['bateria'], foco:'bateria' },
   { k:'Alta tensión', t:'El cableado naranja.', d:'Rutas, fijaciones y protecciones antes de conectar. Se mide la aislación con megóhmetro y se revisa con termografía al energizar.', piezas:['cables'], foco:'cables' },
-  { k:'El cerebro', t:'La unidad de control con IA.', d:'Decide cuándo asiste el motor eléctrico y corta el torque ante patinaje, falla o sobretemperatura.', piezas:['ecu'], foco:'ecu' },
+  { k:'El cerebro', t:'La unidad de control con IA.', d:'Decide cuándo asisten los motores eléctricos y corta el torque ante patinaje, falla o sobretemperatura.', piezas:['ecu'], foco:'ecu' },
   { k:'Sabe o no sabe', t:'Cada paso se aprende y se valida.', d:'39 competencias, cuatro niveles y una validación presencial por nivel. Lo online enseña; el nivel se gana en el taller.', piezas:[], foco:null, xray:true }
 ];
 function secHistoria(){
@@ -8722,7 +8723,7 @@ function verFuente(fid){
 function plano(o){
   o = o || {};
   const ns = (t, p, ...k) => s(t, p, ...k);
-  const svg = ns('svg', { viewBox:'86 104 1028 286', class:'plano' + (o.cls ? ' ' + o.cls : ''), role: o.tocar ? 'group' : 'img', 'aria-label':'Plano del kit: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y el motor eléctrico en el eje trasero' });
+  const svg = ns('svg', { viewBox:'86 104 1028 286', class:'plano' + (o.cls ? ' ' + o.cls : ''), role: o.tocar ? 'group' : 'img', 'aria-label':'Plano del kit: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y un motor eléctrico en cada rueda trasera' });
   addKids(svg, [
     ns('line', { x1:40, y1:372, x2:1160, y2:372, class:'pl-suelo' }),
     ns('path', { d:'M110 330 L100 285 Q100 255 130 245 L420 212 Q470 160 540 132 Q560 126 600 125 L850 125 Q880 126 905 140 L1040 205 Q1080 215 1090 240 L1096 290 Q1096 330 1080 330 L1002 330 A72 72 0 0 0 858 330 L322 330 A72 72 0 0 0 178 330 Z', class:'pl-car' }),
@@ -9167,7 +9168,7 @@ VIEWS.laboratorio = function(arg){
       panel.appendChild(frag(
         h('span', { class:'lab-k' }, 'Auto genérico · tracción delantera'),
         h('h2', { class:'h3' }, 'El kit se suma al auto. No reemplaza nada.'),
-        h('p', { class:'small ink2' }, 'El motor a combustión queda adelante, igual que siempre. Atrás, en el eje trasero, se instala la parte eléctrica: motor, frenado regenerativo, banco de baterías y su cableado, coordinados por la unidad de control.'),
+        h('p', { class:'small ink2' }, 'El motor a combustión queda adelante, igual que siempre. Atrás, en el eje trasero, se instala la parte eléctrica: un motor en cada rueda trasera, frenado regenerativo, banco de baterías y su cableado, coordinados por la unidad de control.'),
         h('p', { class:'hint' }, 'Toca un punto del auto o elige una pieza de la lista.')));
       return;
     }
@@ -9284,7 +9285,7 @@ const TALLER_PASOS = [
   { id:'t05', ta:'1.4', t:'Leer el OBD y registrar fallas previas', req:['t03'], foco:'obd' },
   { id:'t06', ta:'1.6', t:'Emitir el informe de diagnóstico', req:['t04','t05'] },
   { id:'t07', ta:'2.1', t:'Desmontar el tren trasero', req:['t06','t02'] },
-  { id:'t08', ta:'2.2', t:'Instalar motor eléctrico y regenerativo', req:['t07'], pone:['motor','regen'] },
+  { id:'t08', ta:'2.2', t:'Instalar motores eléctricos y regenerativo', req:['t07'], pone:['motor','regen'] },
   { id:'t09', ta:'2.3', t:'Montar el banco de baterías con elevador', req:['t07'], pone:['bateria'] },
   { id:'t10', ta:'2.4', t:'Tender cableado de alta tensión, sin conectar', req:['t08','t09'], pone:['cables'] },
   { id:'t11', ta:'2.5', t:'Pesar el auto: masa total y por eje', req:['t08','t09'] },

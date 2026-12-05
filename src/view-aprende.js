@@ -28,7 +28,7 @@ function verFuente(fid){
 function plano(o){
   o = o || {};
   const ns = (t, p, ...k) => s(t, p, ...k);
-  const svg = ns('svg', { viewBox:'86 104 1028 286', class:'plano' + (o.cls ? ' ' + o.cls : ''), role: o.tocar ? 'group' : 'img', 'aria-label':'Plano del kit: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y el motor eléctrico en el eje trasero' });
+  const svg = ns('svg', { viewBox:'86 104 1028 286', class:'plano' + (o.cls ? ' ' + o.cls : ''), role: o.tocar ? 'group' : 'img', 'aria-label':'Plano del kit: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y un motor eléctrico en cada rueda trasera' });
   addKids(svg, [
     ns('line', { x1:40, y1:372, x2:1160, y2:372, class:'pl-suelo' }),
     ns('path', { d:'M110 330 L100 285 Q100 255 130 245 L420 212 Q470 160 540 132 Q560 126 600 125 L850 125 Q880 126 905 140 L1040 205 Q1080 215 1090 240 L1096 290 Q1096 330 1080 330 L1002 330 A72 72 0 0 0 858 330 L322 330 A72 72 0 0 0 178 330 Z', class:'pl-car' }),

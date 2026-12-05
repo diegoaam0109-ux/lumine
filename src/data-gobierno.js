@@ -42,7 +42,7 @@ const TAREAS = {
   '1.5':'Revisar la estimación de ahorro del cliente: validarla, ajustarla dentro de los límites permitidos o desaconsejar la instalación con evidencia',
   '1.6':'Emitir el informe de diagnóstico',
   '2.1':'Desmontar parcialmente el tren trasero',
-  '2.2':'Instalar el motor eléctrico y el sistema de frenado regenerativo en el eje trasero',
+  '2.2':'Instalar los motores eléctricos (uno en cada rueda trasera) y el sistema de frenado regenerativo',
   '2.3':'Montar el banco de baterías con elevador',
   '2.4':'Tender el cableado de alta tensión sin conectar y el cableado de señales',
   '2.5':'Pesar el vehículo y registrar la masa total y la distribución entre ejes, para que el Responsable Técnico verifique los límites de 20% y 10%',
