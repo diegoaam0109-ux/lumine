@@ -70,10 +70,10 @@ export function Calculadora() {
   const co2Anio = litrosMes * AHORRO * 12 * C.co2
   const entero = (v: number) => Math.round(v).toLocaleString('es-CL')
   return (
-    <section id="ahorro" className="relative scroll-mt-20 border-t border-line bg-bg py-24 md:py-36" aria-labelledby="ah-t">
+    <section id="ahorro" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="ah-t">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Encabezado n="03" etiqueta="Ahorro" id="ah-t" titulo={<>Calcula lo que <span className="t-serif normal-case text-accent-text">dejas de gastar.</span></>} bajada={<>Con tus datos y el precio de hoy. Estimamos un <b className="font-semibold text-fg">{Math.round(AHORRO * 100)}% menos de combustible</b> con el kit; el cálculo es solo tuyo, no se guarda ni se envía.</>} />
-        <Aparecer className="escena-oscura mb-6 grid overflow-hidden border border-line bg-surface md:grid-cols-[1.2fr_1fr]">
+        <Aparecer className="mb-6 grid overflow-hidden border border-line bg-surface md:grid-cols-[1.2fr_1fr]">
           <div className="relative aspect-[16/7] overflow-hidden md:aspect-auto md:min-h-[200px]">
             <Imagen foto={FOTOS.bencinera} className="absolute inset-0 object-[60%_55%]" />
             <div className="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent md:bg-gradient-to-l md:from-surface md:via-surface/10" aria-hidden="true" />
@@ -87,6 +87,11 @@ export function Calculadora() {
         <div className="grid border border-line lg:grid-cols-[0.95fr_1.15fr]">
           {/* entrada */}
           <Aparecer className="flex flex-col gap-6 border-line bg-surface p-5 max-lg:border-b md:p-10 lg:border-r">
+            {/* en teléfono la lectura queda arriba mientras mueves los deslizadores */}
+            <div className="sticky top-[80px] z-10 -mx-5 -mt-5 flex items-baseline justify-between gap-3 border-b border-line bg-surface/90 px-5 py-3 backdrop-blur-md md:-mx-10 md:-mt-10 md:px-10 lg:hidden" aria-hidden="true">
+              <span className="t-label-sm text-muted">{flota ? 'Tu flota ahorra' : 'Ahorras'} al mes</span>
+              <span className="t-num text-[30px] leading-none text-accent-text"><AnimNum valor={ahorroMes} /></span>
+            </div>
             <Segmentos id="calc-seg" etiqueta="Tipo de uso" valor={tipo} set={cambiarTipo} ops={[['particular', 'Mi auto'], ['flota', 'Mi flota']]} />
             <fieldset className="flex flex-col gap-3 border-t border-line pt-5">
               <legend className="t-label mb-3 flex items-center gap-3 text-muted"><span className="text-dim">01</span>Combustible y precio de hoy</legend>
@@ -145,7 +150,7 @@ export function Calculadora() {
                   <div key={x.k} className={cn('grid min-w-0 grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-1 py-4 sm:flex sm:flex-col sm:gap-2 sm:py-5', i > 0 && 'border-line max-sm:border-t sm:border-l sm:pl-3 md:pl-5', i < 2 && 'sm:pr-3')}>
                     <dt className="t-label-sm text-muted">{x.k}</dt>
                     <dd className="t-num row-span-2 truncate text-right text-[clamp(24px,2.4vw,34px)] leading-none sm:text-left">{x.v}</dd>
-                    <span className="t-label-sm text-dim">{x.u}</span>
+                    <dd className="t-label-sm text-dim">{x.u}</dd>
                   </div>
                 ))}
               </dl>
@@ -214,7 +219,7 @@ export function Compatibilidad() {
   }
   const ops = paso !== 'auto' && paso !== 'fin' && !escribiendo ? PREGUNTAS[paso].ops : null
   return (
-    <section id="compatibilidad" className="relative scroll-mt-20 border-t border-line bg-bg py-24 md:py-36" aria-labelledby="co-t">
+    <section id="compatibilidad" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="co-t">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div>
           <Encabezado n="04" etiqueta="Compatibilidad" id="co-t" titulo={<>¿Tu auto <span className="t-serif normal-case text-accent-text">puede?</span></>} bajada="Tres preguntas y te decimos si tu auto es candidato. Sin registrarte." apilado />
@@ -267,7 +272,7 @@ export function Compatibilidad() {
                 <PromptInputActions className="justify-end px-1 pb-1">
                   <PromptInputAction tooltip="Enviar">
                     <PromptButton type="button" size="icon" aria-label="Enviar" onClick={enviarAuto} disabled={paso !== 'auto' || texto.trim().length < 2}
-                      className={cn('size-9 rounded-none transition-all', texto.trim().length >= 2 ? 'bg-accent text-accent-ink hover:bg-accent' : 'bg-control text-muted hover:bg-control')}>
+                      className={cn('size-11 rounded-none transition-all', texto.trim().length >= 2 ? 'bg-accent text-accent-ink hover:bg-accent' : 'bg-control text-muted hover:bg-control')}>
                       <ArrowUp className="size-4" />
                     </PromptButton>
                   </PromptInputAction>

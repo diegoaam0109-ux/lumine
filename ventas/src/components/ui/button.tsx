@@ -19,9 +19,9 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-12 px-6',
-        sm: 'h-9 px-4 text-[11px]',
+        sm: 'h-11 px-4 text-[12px]',
         lg: 'h-14 px-8 text-[12.5px]',
-        icon: 'size-10',
+        icon: 'size-11',
       },
     },
     defaultVariants: { variant: 'acento', size: 'default' },

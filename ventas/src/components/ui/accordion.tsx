@@ -24,7 +24,7 @@ const AccordionTrigger = React.forwardRef<
     >
       {n ? <span className="t-label-sm w-7 shrink-0 text-dim transition-colors group-data-[state=open]:text-accent-text" aria-hidden="true">{n}</span> : null}
       <span className="flex-1">{children}</span>
-      <span className="grid size-9 shrink-0 place-items-center border border-line-2 transition-all duration-300 group-data-[state=open]:rotate-45 group-data-[state=open]:border-accent group-data-[state=open]:bg-accent group-data-[state=open]:text-accent-ink">
+      <span className="grid size-11 shrink-0 place-items-center border border-line-2 transition-all duration-300 group-data-[state=open]:rotate-45 group-data-[state=open]:border-accent group-data-[state=open]:bg-accent group-data-[state=open]:text-accent-ink">
         <Plus className="size-4" aria-hidden="true" />
       </span>
     </AccordionPrimitive.Trigger>

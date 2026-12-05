@@ -173,6 +173,8 @@ const Lab3D = (() => {
     function dibujar(){
       ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
       ctx.clearRect(0, 0, st.w, st.h);
+      // en modo claro el auto se dibuja como ilustración técnica: vidrio claro, contornos finos y el kit en celeste
+      const claro = document.documentElement.dataset.tema === 'claro';
       // piso: grilla del taller
       ctx.lineWidth = 1;
       for(let i = -6; i <= 6; i++){
@@ -180,14 +182,14 @@ const Lab3D = (() => {
           const a = eje ? proyectar([i * 0.6, 0, -3.6]) : proyectar([-3.6, 0, i * 0.6]);
           const b = eje ? proyectar([i * 0.6, 0, 3.6]) : proyectar([3.6, 0, i * 0.6]);
           if(a[2] <= 0.2 || b[2] <= 0.2) continue;
-          ctx.strokeStyle = 'rgba(120,200,240,' + (i === 0 ? .14 : .06) + ')';
+          ctx.strokeStyle = claro ? 'rgba(10,111,158,' + (i === 0 ? .18 : .08) + ')' : 'rgba(120,200,240,' + (i === 0 ? .14 : .06) + ')';
           ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
         }
       }
       // sombra
       const s0 = proyectar([0, 0, 0]);
       const g = ctx.createRadialGradient(s0[0], s0[1], 4, s0[0], s0[1], Math.max(40, st.w * 0.32));
-      g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      g.addColorStop(0, claro ? 'rgba(30,45,55,.16)' : 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(s0[0], s0[1], st.w * 0.34, st.h * 0.09, 0, 0, Math.PI * 2); ctx.fill();
       // caras
       const lista = [];
@@ -198,7 +200,8 @@ const Lab3D = (() => {
         const ap = st.ap[p.pick || p.id];
         let alpha = p.alpha * (ap === undefined ? 1 : Math.max(0, Math.min(1, ap * 1.6)));
         const cuerpo = p.grupo === 'body' || p.grupo === 'glass';
-        if(st.xray && cuerpo) alpha = p.grupo === 'glass' ? .05 : .08;
+        if(claro && cuerpo && !st.xray) alpha = p.grupo === 'glass' ? .28 : .5;
+        if(st.xray && cuerpo) alpha = claro ? (p.grupo === 'glass' ? .1 : .16) : (p.grupo === 'glass' ? .05 : .08);
         if(st.ex > .01 && cuerpo) alpha = Math.min(alpha, 1 - st.ex * .86);
         if(alpha <= .01) continue;
         const elegido = st.sel && (p.pick === st.sel || p.id === st.sel);
@@ -218,16 +221,26 @@ const Lab3D = (() => {
       lista.sort((a, b) => b.z - a.z);
       const pulso = 0.5 + 0.5 * Math.sin(t * 4);
       for(const it of lista){
-        const c = it.p.color; let k = it.luz;
+        let c = it.p.color; let k = it.luz;
+        if(claro){
+          const g2 = it.p.grupo, id = it.p.id;
+          if(g2 === 'body') c = [222, 228, 233];
+          else if(g2 === 'glass') c = [196, 218, 232];
+          else if(id.startsWith('rueda')) c = [62, 68, 74];
+          else if(id === 'ecu') c = [120, 198, 232];
+          else if(g2 !== 'kit') c = [178, 186, 192];
+          k = 0.55 + 0.5 * k;
+        }
         if(it.elegido) k = Math.min(1.35, k + 0.25 + pulso * 0.15);
         const col = 'rgba(' + Math.min(255, c[0]*k|0) + ',' + Math.min(255, c[1]*k|0) + ',' + Math.min(255, c[2]*k|0) + ',' + (it.back ? it.alpha * .5 : it.alpha) + ')';
         ctx.beginPath(); ctx.moveTo(it.pr[0][0], it.pr[0][1]); for(let i = 1; i < it.pr.length; i++) ctx.lineTo(it.pr[i][0], it.pr[i][1]); ctx.closePath();
         ctx.fillStyle = col; ctx.fill();
         const cuerpo = it.p.grupo === 'body' || it.p.grupo === 'glass';
-        if(cuerpo && (st.xray || st.ex > .01)){ ctx.strokeStyle = 'rgba(160,215,240,.22)'; ctx.lineWidth = 1; ctx.stroke(); }
+        if(cuerpo && claro){ ctx.strokeStyle = 'rgba(30,50,62,' + (st.xray ? .32 : .26) + ')'; ctx.lineWidth = 1; ctx.stroke(); }
+        else if(cuerpo && (st.xray || st.ex > .01)){ ctx.strokeStyle = 'rgba(160,215,240,.22)'; ctx.lineWidth = 1; ctx.stroke(); }
         else if(it.elegido){ ctx.strokeStyle = 'rgba(120,225,255,.95)'; ctx.lineWidth = 1.4; ctx.stroke(); }
-        else if(it.p.grupo === 'kit'){ ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = .8; ctx.stroke(); }
-        else { ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = .6; ctx.stroke(); }
+        else if(it.p.grupo === 'kit'){ ctx.strokeStyle = claro ? 'rgba(4,60,90,.28)' : 'rgba(255,255,255,.10)'; ctx.lineWidth = .8; ctx.stroke(); }
+        else { ctx.strokeStyle = claro ? 'rgba(30,45,55,.3)' : 'rgba(0,0,0,.25)'; ctx.lineWidth = .6; ctx.stroke(); }
       }
       // marcadores (con separación mínima para que no se tapen entre sí)
       const pos = [];
@@ -262,6 +275,8 @@ const Lab3D = (() => {
       if(anim && enPantalla) pedir();
     }
     let enPantalla = true;
+    const mo = window.MutationObserver ? new MutationObserver(() => pedir()) : null;
+    if(mo) mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
     const io = window.IntersectionObserver ? new IntersectionObserver(es => { enPantalla = es[0].isIntersecting; if(enPantalla) pedir(); }) : null;
     if(io) io.observe(host);
     function pedir(){ if(!raf && st.vivo) raf = requestAnimationFrame(cuadro); }
@@ -280,7 +295,7 @@ const Lab3D = (() => {
         if(e.key === '-'){ st.tDist = Math.min(11, st.tDist + 0.5); pedir(); }
       });
     }
-    function destruir(){ st.vivo = false; if(raf) cancelAnimationFrame(raf); if(ro) ro.disconnect(); if(io) io.disconnect(); inst.delete(api); }
+    function destruir(){ st.vivo = false; if(raf) cancelAnimationFrame(raf); if(ro) ro.disconnect(); if(mo) mo.disconnect(); if(io) io.disconnect(); inst.delete(api); }
     const VISTAS = { motor:[0.55,0.35,6.2], regen:[0.9,0.3,6.2], bateria:[0.35,0.62,6.4], ecu:[-2.0,0.45,6.0], cables:[0.6,0.5,6.0], combustion:[-2.3,0.35,6.6], obd:[-1.9,0.3,6.0] };
     const api = {
       el: host,

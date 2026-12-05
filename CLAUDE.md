@@ -19,8 +19,10 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 ## Cómo trabajar con el equipo
 
 - Escribe siempre en **español** (Chile), directo y sin relleno.
-- **Nunca inventes datos.** Lo que no existe se muestra como **«Por confirmar»** (precio, % de ahorro, garantía, tiempo de
-  instalación, WhatsApp, correo: todos `null` en `ventas/src/lib/datos.ts`). Lo mismo con normas o cifras sin fuente.
+- **Nunca inventes datos.** En la página comercial lo que no existe **no se muestra** (precio, % de ahorro, garantía, tiempo
+  de instalación, WhatsApp, correo: todos `null` en `ventas/src/lib/datos.ts`); desde el 05-12-2026 el equipo pidió quitar
+  las marcas «Por confirmar» y el relleno. En presentaciones e informes, lo pendiente se sigue marcando. Normas o cifras sin
+  fuente: no van.
 - **Ninguna crítica u observación se da por cierta sin contrastarla** (Diego, 29-11), venga del equipo, de un compañero o de
   Claude: primero contra la guía de Brito, su retroalimentación y las decisiones ya tomadas (abajo). Si choca, se dice y se
   propone una salida antes de cambiar nada. Ejemplo: sacar la segmentación de la lámina 4 parecía correcto, pero la guía la pide ahí.
@@ -44,7 +46,10 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 | `.claude/skills/ui-ux-pro-max/` | Skill de diseño de interfaces (MIT). | `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<consulta>" --design-system` |
 | `.claude/skills/presentaciones/` | Skill con el método de presentaciones del equipo: lámina como apoyo y no como guion, tiempo según la rúbrica, anexo para la defensa y un plan aprobado antes de construir. | Úsala con `lumine-marca` para cualquier presentación nueva. |
 | `.claude/skills/lumine-marca/` | Skill con el sistema visual de Lumine (colores, tipografías, motivos, recursos). | Úsala para cualquier pieza nueva con la marca. |
+| `.claude/skills/tiktok-lumine/` | Skill con el método para videos verticales de la marca (guion, voz de Lukas, sincronización, escenas, render y control de calidad, ideas de próximos videos). | Úsala con `lumine-marca`; `videos/narracion/preparar.sh` instala las herramientas y la skill oficial `remotion-best-practices` (no se sube). |
 | `entrega3/`, `entrega4/` | **Trabajo final de IA aplicada** (UNAB, Grupo 1, NRC 4153): estimador de ahorro con IA, prototipo, informe técnico del modelo matemático y revisión cruzada con varias IA. | Pasos para reproducir en `entrega3/README.md`; resultados de la Entrega 4 en `entrega4/Resultados_mejoras_modelo_E4.md`. |
+| `material-ia/` | **Plan de material visual con IA**: imágenes y fotogramas en ChatGPT (blanco y negro) y cuatro tomas héroe en Higgsfield para un film de marca de 30 s, con referencias numeradas y paleta. | `python3 material-ia/construir.py` arma `plan-higgsfield.html` desde la plantilla. Lo que llegue se integra en página, láminas, pitch y TikTok. |
+| `videos/` | **Videos** (Remotion): comercial de 20 s (lámina 8), Lumine Habilita de 18 s (lámina 14) y «El kit, para el curioso» vertical con narración; MP4 y portadas en `salida/`. | `bash render.sh [Tiktok]`; `npm run studio`; narración en `narracion/`. Detalle en `NOTA_PRODUCCION.md`. |
 | `lumine-presentaciones/` | **Sitio de presentaciones** (GitHub Pages): motor propio `engine/` (orador, lupa, láser, anexos con P, sin red), Fase 3, Fase 4, IA aplicada y `defensa/` (defensa final publicada; contenido en `defensa/generador/armar.py`, conceptos descartados en `defensa/conceptos/`). | Pruebas en `engine/tests/` con un servidor en el puerto 8765. Ver `lumine-presentaciones/README.md`. |
 | `fase-3/` | **Presentación de la Fase 3** de Integrador II: Taller de Empresas (ICMA 1001, Grupo 1, profesor Roberto Brito): Capítulo III, Plan de Marketing, Operaciones y RR.HH. | Generador propio copiado del de Control de Gestión: `generador/deck.js` + `guion.js` + `render.sh` (también en Git Bash para Windows). El informe .docx no se sube. |
 
@@ -53,10 +58,13 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 
 | Qué | Link | Se publica desde |
 |---|---|---|
-| Página comercial | https://claude.ai/artifact/XGpgpuDtxJvtiAjbRDwJ2o | `ventas/dist-artefacto/index.html` |
+| **Página comercial (link oficial)** | https://diegoaam0109-ux.github.io/lumine/ventas/ | GitHub Pages: se publica sola al entrar a `main` (`.github/workflows/pages.yml`, `npm run build -- --base=./`). **Todo cambio de la página tiene que llegar a `main`**; el QR de la presentación apunta aquí. |
+| Página comercial (copia en Claude) | https://claude.ai/artifact/XGpgpuDtxJvtiAjbRDwJ2o | `ventas/dist-artefacto/index.html` |
 | Lumine Habilita (demo) | https://claude.ai/artifact/JpdUMVYztFtjQYkcAehELb | `dist/lumine-habilita-demo.html` |
 | Lumine Habilita (real) | https://claude.ai/artifact/KrYbLr84sVrfJoRT2wvhP9 | `dist/lumine-habilita.html` (capacidades `db` con `DB_RULES`, `user` con `profile`, `downloads`) |
 | Guion de la presentación | https://claude.ai/code/artifact/e0db2f29-05e7-42d1-b4a7-9cfcb5d1741b | documento editable |
+| Guion y teleprompter del video vertical (para Lukas) | https://claude.ai/artifact/S3GGUnRgjajA8U7Ya2yLLJ | `videos/narracion/guion-lukas.html` |
+| Plan de Higgsfield (prompts y referencias) | https://claude.ai/artifact/Nq6uqk9UnivYbTB97AaCAF | `material-ia/plan-higgsfield.html` |
 
 Para republicar en el mismo link hay que publicar el mismo archivo desde una sesión con permiso de edición sobre el
 artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la versión real.
@@ -78,7 +86,14 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - El recorrido 3D que se arma al bajar debe dejar el texto **legible en todo momento** (en PC y teléfono).
 - Rediseño con fotos (propuesta de ChatGPT integrada al código): portada con el auto en rayos X, explorador del kit pieza por pieza
   (después del recorrido 3D, que se mantiene), fotos en Para quién, Ahorro, Proceso y Confianza, y ayuda comercial sin IA.
-  Las fotos son conceptuales y la página lo dice.
+  Las fotos son conceptuales y la página lo dice (una sola nota, en el pie).
+- **Terminación fina para teléfono** (05-12-2026, antes de la presentación final): contraste AA en ambos temas (`--dim`
+  #7a8286 oscuro / #676b70 claro), nada bajo 12 px, toques de 44 px (botones, interruptor, deslizadores, acordeón, pie),
+  espacio bajo la barra fija, lectura del ahorro fija arriba de la calculadora, barra de avance bajo el menú. Auditoría con
+  axe-core: 0 fallas en claro y oscuro. El paso activo del recorrido 3D se marca con color y una barra, **nunca con
+  opacidad** (el texto siempre legible). Portada con escaneo (el auto entra en gris y una línea celeste lo revela en rayos X),
+  auto 3D con paleta propia en modo claro (ilustración técnica) y cambio de tema en círculo desde el interruptor; todo se
+  apaga con movimiento reducido. Se quitaron códigos de catálogo inventados («LM—001»).
 
 **Aprendizaje en Habilita (07-11-2026)**:
 - Lecciones cortas con ejercicios, repaso espaciado, racha y meta diaria; progreso **solo personal, sin rankings** (decisión del equipo).
@@ -133,6 +148,49 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   cuál es la **ventaja competitiva sostenible** (la biblioteca de calibraciones, activo intangible), sin confundirla con la
   estrategia; el FODA no va en la presentación final.
 
+**Videos de la Fase 3** (24-10-2026, `videos/`):
+- Hechos con Claude Code + Remotion a partir de un video de referencia (motion graphics programados) y de dos encargos del
+  equipo. Sin audio; el equipo narra encima. Fundido de 0,5 s entre escenas; tipografías y paleta de la página comercial.
+- Comercial **versión 2** (25-10-2026): la versión 1 (fotos con texto) «gusta pero no tanto»; Habilita sí convenció. La v2
+  recrea la página funcionando con el recorrido de la lámina 8 (Conoce → Calcula → Verifica → Agenda): escaneo que revela
+  el kit, deslizadores de la calculadora en movimiento, verificador guiado y agenda con el auto ya ingresado. Lección:
+  mostrar la herramienta en uso, no fotos con texto.
+- Comercial: escenario de 180 km/día, 6 días, 10 km/L y bencina 93 a $1.459 → ahorro $136.457 al mes y $1.637.488 al año,
+  siempre con «Escenario ilustrativo con 20% de ahorro supuesto». Fotos de la página en su versión de mayor resolución.
+- Habilita: visor recreado desde `src/engine3d.js` (`videos/src/kit3d.ts`); tres piezas con C14, C15 y C22; la marca de
+  brecha es una selección ilustrativa; la validación aparece como etapa aparte.
+- Rótulos neutros mientras siga abierta la inconsistencia con el informe: «Banco de baterías» (sin LFP) y «asistencia
+  eléctrica trasera» (sin número de motores).
+
+**Video vertical «El kit, para el curioso»** (29-10-2026, `videos/src/tiktok/`):
+- 1080 × 1920, ~63 s, estilo TikTok: narración con voz neuronal Piper `es_MX-claude-high` (sin conexión), subtítulos palabra
+  por palabra con la palabra hablada en celeste, música y efectos sintetizados (sin derechos de terceros), barra de 4 partes.
+- El guion vive en `narracion/guion.json` (con `|` para la pronunciación); `narrar.py` genera la voz y los tiempos de cada
+  palabra, y las escenas se sincronizan solas con la voz. Cierre: «Lumine Motors · proyecto en desarrollo».
+- Trampa: la red bloquea Hugging Face; las voces Piper y Whisper se bajan del espejo de sherpa-onnx en GitHub
+  (`k2-fsa/sherpa-onnx/releases`, `tts-models` y `asr-models`).
+- **La voz sintética no gustó** (Piper ni Kokoro). **Lukas grabará la narración** (o la hará o «tuneará» en ElevenLabs) con el
+  guion revisado de `guion.json`; instrucciones en `narracion/INSTRUCCIONES_NARRACION.md` y en la página con teleprompter.
+  Cuando llegue su audio: `alinear.py` (Parakeet, tiempos por palabra) → `musica.py` → `bash render.sh Tiktok`.
+- **Pronunciación de la marca**: ni «Lu-mi-ne» ni «Lumin» del todo convencen; el equipo aceptó la del segundo audio que
+  mandó (29-10-2026). En guiones para voz se escribe `Lumine|Lumin` hasta que se defina mejor. Pregunta antes de fijarla.
+- **Video vertical terminado** (29-10-2026) con ese audio: 56,8 s, sincronizado con `alinear.py --sin-limpieza`.
+- **Hacer más TikTok para la marca** es el plan (29-10-2026). El equipo manda el audio y **Claude hace toda la edición**.
+  Se pueden pedir skills o herramientas siempre que sean **gratis**. Método: skill `tiktok-lumine`.
+
+**Material visual con IA** (31-10-2026, `material-ia/`):
+- El equipo tiene una prueba de **Higgsfield** con pocos créditos. En modo claro la página comercial se siente vacía: las fotos
+  son todas de fondo negro y quedan como rectángulos oscuros, y «Para quién», «Preguntas» y «Agenda» no tienen imagen.
+- Plan (corregido por el equipo): **las imágenes se hacen en ChatGPT** (gratis, con referencia: C1–C7 en blanco y N1 portada
+  negra para el pitch, más los fotogramas F1–F3) y **los créditos de Higgsfield van a cuatro tomas héroe** que solo un modelo
+  de video hace: H1 transformación (auto negro → rayos X, primer y último fotograma), H2 ensamblaje (las piezas vuelan y
+  encajan), H3 viaje de la energía (cámara FPV de la rueda a la batería) y H4 Santiago de noche frenando y acelerando.
+  Con ellas Claude edita un **film de marca de 30 s** (16:9 para pitch y presentaciones, vertical para TikTok) y la portada
+  animada de la página. V1–V8 quedan como tomas de apoyo si sobran créditos. Todo en 16:9, máxima resolución, sin texto.
+- **C1–C7 recibidas e integradas** (01-11-2026): originales en `material-ia/recibido/`; en la página, `FOTOS.*.claro` y
+  `<Imagen>` muestran la versión clara solo en modo claro (CSS `.foto-clara`/`.foto-oscura`). Las secciones con foto clara ya no
+  usan `escena-oscura`; la foto de flotas no tiene versión clara y sigue oscura. Motor, baterías y control se recortaron de C3.
+- Pendientes de material: F1–F3, N1 y las tomas H1–H4 en Higgsfield. Revisar si la prueba permite uso comercial.
 **Defensa final de Integrador II (28-11-2026)**:
 - Concepto **Ruta 213** (elegido frente a «Plano vivo»): el colectivo de referencia avanza por una ruta de 213 km; sistema
   tipográfico de la Fase 4 (Michroma + acento en itálica); blanco para evidencia y análisis, negro para resultado y decisión.
