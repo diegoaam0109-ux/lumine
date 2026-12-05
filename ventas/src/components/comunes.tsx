@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
-import { ArrowUpRight, CircleDashed, Moon, Sun } from 'lucide-react'
+import { ArrowUpRight, Moon, Sun } from 'lucide-react'
 import { Lab3D, type Lab3DApi } from '@/lib/lab3d'
 import { cn } from '@/lib/utils'
 import { Emblema, Palabra } from '@/components/logo-vectorial'
@@ -22,15 +22,6 @@ export function Etiqueta({ children, n, className, punto }: { children: React.Re
       {n ? <span className="text-accent-text">{n}</span> : null}
       {n ? <i className="h-px w-6 bg-line-2" aria-hidden="true" /> : null}
       <span>{children}</span>
-    </span>
-  )
-}
-
-/** Dato comercial que todavía no existe: se muestra, nunca se inventa */
-export function PorConfirmar({ que }: { que?: string }) {
-  return (
-    <span className="por-confirmar" title={que ? que + ': dato comercial en preparación' : 'Dato comercial en preparación'}>
-      <CircleDashed className="size-3" aria-hidden="true" /> Por confirmar
     </span>
   )
 }
@@ -109,7 +100,16 @@ export function aplicarTema(t: Tema) {
 }
 export function useTema() {
   const [tema, setTema] = React.useState<Tema>(() => (document.documentElement.dataset.tema as Tema) || 'oscuro')
-  const cambiar = React.useCallback(() => setTema(t => { const n = t === 'oscuro' ? 'claro' : 'oscuro'; aplicarTema(n); return n }), [])
+  const cambiar = React.useCallback((e?: React.MouseEvent) => {
+    const n: Tema = document.documentElement.dataset.tema === 'claro' ? 'oscuro' : 'claro'
+    const raiz = document.documentElement
+    if (e) { raiz.style.setProperty('--tema-x', e.clientX + 'px'); raiz.style.setProperty('--tema-y', e.clientY + 'px') }
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (doc.startViewTransition && !quieto) doc.startViewTransition(() => aplicarTema(n))
+    else aplicarTema(n)
+    setTema(n)
+  }, [])
   return { tema, cambiar }
 }
 export function InterruptorTema({ className }: { className?: string }) {
@@ -117,8 +117,8 @@ export function InterruptorTema({ className }: { className?: string }) {
   const oscuro = tema === 'oscuro'
   return (
     <button type="button" onClick={cambiar} aria-label={oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'} title={oscuro ? 'Modo claro' : 'Modo oscuro'}
-      className={cn('relative flex h-9 w-[68px] items-center rounded-full bg-control p-1 transition-colors hover:bg-line-2', className)}>
-      <motion.span layout transition={{ type: 'spring', stiffness: 500, damping: 34 }} className={cn('grid size-7 place-items-center rounded-full bg-fg text-bg', oscuro ? 'ml-0' : 'ml-auto')}>
+      className={cn('relative flex h-11 w-[76px] items-center rounded-full bg-control p-1.5 transition-colors hover:bg-line-2', className)}>
+      <motion.span layout transition={{ type: 'spring', stiffness: 500, damping: 34 }} className={cn('grid size-8 place-items-center rounded-full bg-fg text-bg', oscuro ? 'ml-0' : 'ml-auto')}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={tema} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
             {oscuro ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}

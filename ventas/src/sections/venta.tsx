@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Aparecer, Encabezado, Escena3D, Etiqueta, Imagen, PorConfirmar } from '@/components/comunes'
+import { Aparecer, Encabezado, Escena3D, Etiqueta, Imagen } from '@/components/comunes'
 import type { Lab3DApi } from '@/lib/lab3d'
 import { DATOS } from '@/lib/datos'
 import { FOTOS, type Foto } from '@/lib/fotos'
@@ -32,7 +32,7 @@ const PERFILES = [
 
 export function ParaQuien() {
   return (
-    <section id="para-quien" className="relative scroll-mt-20 border-t border-line bg-bg py-24 md:py-36" aria-labelledby="pq-t">
+    <section id="para-quien" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="pq-t">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Encabezado n="02" etiqueta="Para quién" id="pq-t" titulo={<>Para quien maneja.<br /><span className="text-dim">Y para quien administra.</span></>} />
       </div>
@@ -57,7 +57,7 @@ export function ParaQuien() {
                     <b className="text-lg font-semibold">{x.t}</b>
                     <p className="max-w-md text-[15px] leading-relaxed text-muted">{x.d}</p>
                   </div>
-                  {'que' in x ? <div className="col-start-2 md:col-start-3 md:pt-1">{x.dato ? <span className="t-num text-2xl text-accent-text">{x.dato}</span> : <PorConfirmar que={x.que} />}</div> : null}
+                  {'que' in x && x.dato ? <div className="col-start-2 md:col-start-3 md:pt-1"><span className="t-num text-2xl text-accent-text">{x.dato}</span></div> : null}
                 </motion.li>
               ))}
             </ul>
@@ -102,6 +102,11 @@ export function ComoFunciona() {
           : -Math.abs((t.top + t.bottom) / 2 - centro)
         if (p > puntaje) { puntaje = p; mejor = i }
       })
+      // teléfono: si ningún texto se ve bajo el visor, queda el último paso que ya pasó (no vuelve al primero)
+      if (movil && puntaje <= 0) {
+        const pasados = refs.current.filter(el => { const t = el?.firstElementChild?.getBoundingClientRect(); return t && t.top < arriba }).length
+        mejor = Math.max(0, pasados - 1)
+      }
       setPaso(mejor)
     }
     const pedir = () => { if (!raf) raf = requestAnimationFrame(medir) }
@@ -120,7 +125,7 @@ export function ComoFunciona() {
   }, [paso])
   const nn = (i: number) => String(i + 1).padStart(2, '0')
   return (
-    <section id="como-funciona" className="relative scroll-mt-20 border-t border-line bg-bg py-24 md:py-36" aria-labelledby="cf-t">
+    <section id="como-funciona" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="cf-t">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Encabezado n="01" etiqueta="Cómo funciona" id="cf-t" titulo={<>Baja y míralo <span className="t-serif normal-case text-accent-text">armarse.</span></>} bajada="Esto es lo que instala un duo de técnicos Lumine en tu auto, en el mismo orden en que se hace en el taller." />
         <div className="grid gap-0 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -148,12 +153,13 @@ export function ComoFunciona() {
           </div>
           <div>
             {PASOS.map((x, i) => (
-              <div key={x.t} ref={el => { refs.current[i] = el }} data-i={i} className="flex min-h-[44svh] flex-col justify-start pt-[6svh] last:min-h-[62svh] lg:min-h-[64svh] lg:justify-center lg:pt-0 lg:last:min-h-[64svh]">
-                <motion.div data-activo={paso === i || undefined} animate={quieto ? undefined : { opacity: paso === i ? 1 : 0.38 }} transition={{ duration: 0.45 }} className="flex flex-col gap-5 border-t border-line pt-6">
-                  <span className="t-label flex items-center gap-3"><span className="text-accent-text">{nn(i)}</span><i className="h-px w-6 bg-line-2" /><span className="text-muted">{x.k}</span></span>
-                  <h3 className="t-titulo text-[clamp(28px,3.2vw,46px)]">{x.t}</h3>
+              <div key={x.t} ref={el => { refs.current[i] = el }} data-i={i} className="flex min-h-[38svh] flex-col justify-start pt-[5svh] last:min-h-[56svh] lg:min-h-[64svh] lg:justify-center lg:pt-0 lg:last:min-h-[64svh]">
+                <div data-activo={paso === i || undefined} className="paso-recorrido relative flex flex-col gap-5 border-t border-line pt-6">
+                  <i className="paso-barra absolute -top-px left-0 h-[2px] w-full origin-left bg-accent" aria-hidden="true" />
+                  <span className="t-label flex items-center gap-3"><span className="paso-num">{nn(i)}</span><i className="h-px w-6 bg-line-2" /><span className="text-muted">{x.k}</span></span>
+                  <h3 className="paso-titulo t-titulo text-[clamp(28px,3.2vw,46px)]">{x.t}</h3>
                   <p className="max-w-md text-lg leading-relaxed text-muted">{x.d}</p>
-                </motion.div>
+                </div>
               </div>
             ))}
           </div>
@@ -191,7 +197,6 @@ export function Explorador() {
         <i className="esq a" /><i className="esq b" /><i className="esq c" /><i className="esq d" />
         <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5 md:px-6">
           <span className="t-label-sm flex items-center gap-2 text-muted"><i className="parpadeo size-1.5 bg-accent" />Explorador de componentes</span>
-          <span className="t-label-sm text-dim max-sm:hidden">Reconversión híbrida aditiva · vista conceptual</span>
         </div>
         <div className="grid lg:grid-cols-[1.45fr_1fr]">
           <div className="relative aspect-[16/9] overflow-hidden border-line bg-bg max-lg:border-b lg:border-r" id="pz-panel" role="tabpanel" aria-labelledby={'pz-tab-' + i}>
@@ -217,12 +222,11 @@ export function Explorador() {
           {PIEZAS.map((x, k) => (
             <button key={x.k} id={'pz-tab-' + k} type="button" role="tab" aria-selected={i === k} aria-controls="pz-panel" tabIndex={i === k ? 0 : -1} onClick={() => setI(k)}
               className={cn('t-label flex min-h-14 flex-col items-center justify-center gap-1 border-line px-3 py-3 text-center transition-colors', k % 2 === 0 && 'border-r', k < 2 && 'max-sm:border-b', k === 1 && 'sm:border-r', k === 2 && 'sm:border-r', i === k ? 'bg-accent text-accent-ink' : 'text-muted hover:bg-surface hover:text-fg')}>
-              <span className="t-label-sm opacity-70">0{k + 1}</span>{x.k}
+              <span className="t-label-sm">0{k + 1}</span>{x.k}
             </button>
           ))}
         </div>
       </Aparecer>
-      <p className="mt-4 text-xs leading-relaxed text-dim">Las imágenes son visualizaciones conceptuales. La configuración definitiva de cada instalación se define para tu modelo en el diagnóstico.</p>
      </div>
     </section>
   )

@@ -11,7 +11,7 @@ const LINKS: [string, string][] = [['como-funciona', 'Cómo funciona'], ['para-q
 
 /* ---------- navegación: píldoras de instrumento (AWE) ---------- */
 export function Nav() {
-  const { scrollY } = useScroll()
+  const { scrollY, scrollYProgress } = useScroll()
   const [solido, setSolido] = React.useState(false)
   const [abierto, setAbierto] = React.useState(false)
   useMotionValueEvent(scrollY, 'change', v => setSolido(v > 40))
@@ -19,11 +19,12 @@ export function Nav() {
   const ir = (id: string) => { setAbierto(false); setTimeout(() => irA(id), abierto ? 250 : 0) }
   return (
     <header className={cn('nav-sitio fixed inset-x-0 top-0 z-50 transition-all duration-500', solido && !abierto ? 'border-b border-line bg-bg/80 backdrop-blur-xl' : 'border-b border-transparent')}>
+      <motion.i className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <nav aria-label="Principal" className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-4 px-5 md:px-10">
-        <button type="button" onClick={() => { setAbierto(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label="Lumine Motors, volver arriba" className="shrink-0"><Logo /></button>
+        <button type="button" onClick={() => { setAbierto(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label="Lumine Motors, volver arriba" className="flex h-11 shrink-0 items-center"><Logo /></button>
         <div className="mx-auto hidden items-center gap-2 lg:flex">
           {LINKS.map(([id, l], i) => (
-            <button key={id} type="button" onClick={() => ir(id)} className="t-label flex h-9 items-center gap-2 rounded-full bg-control/70 px-4 text-fg transition-colors hover:bg-line-2">
+            <button key={id} type="button" onClick={() => ir(id)} className="t-label flex h-11 items-center gap-2 rounded-full bg-control/70 px-4 text-fg transition-colors hover:bg-line-2">
               <span className="text-dim">0{i + 1}</span>{l}
             </button>
           ))}
@@ -71,14 +72,17 @@ export function Hero() {
     <section ref={ref} className="grano relative flex min-h-[100svh] flex-col overflow-hidden bg-bg pt-[72px]" aria-labelledby="hero-t">
       {/* foto: banda superior en teléfono, fondo completo desde tablet */}
       <div className="relative h-[46svh] min-h-[300px] overflow-hidden md:absolute md:inset-0 md:h-auto">
-        <motion.img src={FOTOS.portada.src} alt={FOTOS.portada.alt} decoding="async" fetchPriority="high"
-          initial={quieto ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-          style={quieto ? undefined : { scale: escala, y: yFoto }}
-          className="foto-oscura absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%] lg:left-[18%] lg:w-[82%]" />
-        <motion.img src={FOTOS.portada.claro} alt={FOTOS.portada.alt} decoding="async"
-          initial={quieto ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-          style={quieto ? undefined : { scale: escala, y: yFoto }}
-          className="foto-clara absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%] lg:left-[18%] lg:w-[82%]" />
+        {/* escaneo: el auto entra en gris y una línea celeste lo revela en rayos X (con movimiento reducido, ya revelado) */}
+        <motion.div initial={quieto ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          style={quieto ? undefined : { scale: escala, y: yFoto }} className="absolute inset-0 lg:left-[18%] lg:w-[82%]">
+          <img src={FOTOS.portada.src} alt="" aria-hidden="true" decoding="async" className="foto-oscura escaneo-gris absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%]" />
+          <img src={FOTOS.portada.claro} alt="" aria-hidden="true" decoding="async" className="foto-clara escaneo-gris absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%]" />
+          <div className="escaneo-revela absolute inset-0">
+            <img src={FOTOS.portada.src} alt={FOTOS.portada.alt} decoding="async" fetchPriority="high" className="foto-oscura absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%]" />
+            <img src={FOTOS.portada.claro} alt={FOTOS.portada.alt} decoding="async" className="foto-clara absolute inset-0 h-full w-full object-cover object-[64%_50%] md:object-[70%_55%]" />
+          </div>
+          <span className="escaneo-linea" aria-hidden="true" />
+        </motion.div>
         {/* velos para que el texto se lea siempre */}
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-bg via-bg/70 to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-bg/90 to-transparent" aria-hidden="true" />
@@ -88,7 +92,6 @@ export function Hero() {
       {/* encabezado del escenario */}
       <div className="absolute inset-x-0 top-[72px] z-20 mx-auto flex w-full max-w-[1440px] items-start justify-between px-5 pt-6 md:px-10">
         <Etiqueta punto>Kit de hibridación · Chile</Etiqueta>
-        <span className="t-label hidden text-muted sm:block">LM—001 / Particulares y flotas</span>
       </div>
       {/* titular */}
       <motion.div style={quieto ? undefined : { y: yTexto }} className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pb-8 max-md:-mt-16 md:justify-center md:px-10 md:pb-0">
@@ -139,7 +142,6 @@ export function Manifiesto() {
           <i className="esq a" /><i className="esq b" /><i className="esq c" /><i className="esq d" />
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5 md:px-6">
             <span className="t-label-sm flex items-center gap-2 text-muted"><i className="parpadeo size-1.5 bg-accent" />Plano · vista lateral</span>
-            <span className="t-label-sm text-dim max-sm:hidden">LM—001 · Kit eje trasero</span>
           </div>
           <div className="overflow-hidden px-2 py-6 md:px-8 md:py-10"><Plano className="mx-auto block h-auto w-full max-w-[1200px] max-sm:-mx-[6%] max-sm:w-[112%] max-sm:max-w-none" /></div>
           <ul className="grid grid-cols-2 border-t border-line lg:grid-cols-4">

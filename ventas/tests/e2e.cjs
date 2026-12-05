@@ -20,9 +20,9 @@ const chk = (v, m) => { if (v) ok++; else { mal++; console.log('FALLA:', m) } }
     await pg.addStyleTag({ content: 'body{background:#faf9f5;color:#141413}' })
     const fondo = () => pg.evaluate(() => getComputedStyle(document.body).backgroundColor)
     chk(await pg.evaluate(() => document.documentElement.dataset.tema) === 'oscuro' && await fondo() === 'rgb(2, 3, 4)', vp + ': parte en negro')
-    await pg.getByRole('button', { name: 'Cambiar a modo claro' }).click(); await pg.waitForTimeout(600)
+    await pg.getByRole('button', { name: 'Cambiar a modo claro' }).click(); await pg.waitForTimeout(1200)
     chk(await fondo() === 'rgb(245, 245, 247)' && await pg.evaluate(() => localStorage.getItem('lumine-tema')) === 'claro', vp + ': el interruptor pasa a claro y lo recuerda')
-    await pg.getByRole('button', { name: 'Cambiar a modo oscuro' }).click(); await pg.waitForTimeout(600)
+    await pg.getByRole('button', { name: 'Cambiar a modo oscuro' }).click(); await pg.waitForTimeout(1200)
     chk(await fondo() === 'rgb(2, 3, 4)', vp + ': vuelve a oscuro')
     for (const id of ['para-quien', 'como-funciona', 'kit', 'ahorro', 'compatibilidad', 'proceso', 'confianza', 'preguntas', 'agendar']) {
       await pg.evaluate(x => document.getElementById(x).scrollIntoView(), id); await pg.waitForTimeout(400)
@@ -80,9 +80,9 @@ const chk = (v, m) => { if (v) ok++; else { mal++; console.log('FALLA:', m) } }
     await pg.evaluate(() => document.getElementById('preguntas').scrollIntoView()); await pg.waitForTimeout(600)
     await pg.getByRole('button', { name: '¿Pierdo los frenos o el ABS de mi auto?' }).click(); await pg.waitForTimeout(500)
     chk((await pg.innerText('#preguntas')).includes('siempre mandan'), vp + ': el acordeón abre la respuesta')
-    // fotos: todas cargan, con texto alternativo
+    // fotos: todas cargan, con texto alternativo (las copias decorativas del escaneo van con aria-hidden)
     {
-      const fotos = await pg.evaluate(async () => { const im = [...document.querySelectorAll('main img')]; im.forEach(i => { i.loading = 'eager' }); await Promise.all(im.map(i => i.decode().catch(() => null))); return im.map(i => ({ ok: i.naturalWidth > 0, alt: i.alt.length > 10 })) })
+      const fotos = await pg.evaluate(async () => { const im = [...document.querySelectorAll('main img:not([aria-hidden="true"])')]; im.forEach(i => { i.loading = 'eager' }); await Promise.all(im.map(i => i.decode().catch(() => null))); return im.map(i => ({ ok: i.naturalWidth > 0, alt: i.alt.length > 10 })) })
       chk(fotos.length >= 7 && fotos.every(f => f.ok && f.alt), vp + ': las ' + fotos.length + ' fotos cargan y tienen texto alternativo')
     }
     // explorador de componentes
@@ -95,12 +95,12 @@ const chk = (v, m) => { if (v) ok++; else { mal++; console.log('FALLA:', m) } }
     const ayuda = pg.getByRole('dialog', { name: 'Ayuda Lumine' })
     chk(await ayuda.isVisible(), vp + ': la ayuda se abre')
     await ayuda.getByRole('button', { name: '¿Cuánto cuesta?' }).click(); await pg.waitForTimeout(400)
-    chk(/Por confirmar/i.test(await ayuda.innerText()), vp + ': la ayuda no inventa el precio')
+    { const t = await ayuda.innerText(); chk(/diagnóstico/i.test(t) && !/\$\s?\d/.test(t), vp + ': la ayuda no inventa el precio') }
     await pg.keyboard.press('Escape'); await pg.waitForTimeout(400)
     chk(!(await ayuda.isVisible()), vp + ': Escape cierra la ayuda')
-    // la portada sigue legible en modo claro (foto oscura, texto claro)
+    // la portada sigue legible en modo claro (foto clara, texto oscuro)
     await pg.evaluate(() => { document.documentElement.dataset.tema = 'claro'; scrollTo(0, 0) }); await pg.waitForTimeout(500)
-    chk(await pg.evaluate(() => getComputedStyle(document.querySelector('h1 .t-titulo')).color) === 'rgb(236, 236, 236)', vp + ': el titular se lee en modo claro')
+    chk(await pg.evaluate(() => getComputedStyle(document.querySelector('h1 .t-titulo')).color) === 'rgb(29, 29, 31)', vp + ': el titular se lee en modo claro')
     await pg.evaluate(() => { document.documentElement.dataset.tema = 'oscuro' })
     chk(new RegExp('© ' + new Date().getFullYear()).test(await pg.innerText('footer')), vp + ': el pie muestra el año actual')
     chk(!errs.length, vp + ': sin errores de página ' + errs.join(' | '))

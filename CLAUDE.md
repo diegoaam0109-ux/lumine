@@ -19,8 +19,10 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 ## Cómo trabajar con el equipo
 
 - Escribe siempre en **español** (Chile), directo y sin relleno.
-- **Nunca inventes datos.** Lo que no existe se muestra como **«Por confirmar»** (precio, % de ahorro, garantía, tiempo de
-  instalación, WhatsApp, correo: todos `null` en `ventas/src/lib/datos.ts`). Lo mismo con normas o cifras sin fuente.
+- **Nunca inventes datos.** En la página comercial lo que no existe **no se muestra** (precio, % de ahorro, garantía, tiempo
+  de instalación, WhatsApp, correo: todos `null` en `ventas/src/lib/datos.ts`); desde el 05-12-2026 el equipo pidió quitar
+  las marcas «Por confirmar» y el relleno. En presentaciones e informes, lo pendiente se sigue marcando. Normas o cifras sin
+  fuente: no van.
 - Tienes autorización amplia para mejorar diseño y experiencia ("te autorizo a hacer todo, mándate"), pero las decisiones
   de negocio abiertas (abajo) se preguntan.
 - **Al terminar un bloque de trabajo**: actualiza los artefactos publicados **y** entrega el código base actualizado
@@ -79,7 +81,14 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - El recorrido 3D que se arma al bajar debe dejar el texto **legible en todo momento** (en PC y teléfono).
 - Rediseño con fotos (propuesta de ChatGPT integrada al código): portada con el auto en rayos X, explorador del kit pieza por pieza
   (después del recorrido 3D, que se mantiene), fotos en Para quién, Ahorro, Proceso y Confianza, y ayuda comercial sin IA.
-  Las fotos son conceptuales y la página lo dice.
+  Las fotos son conceptuales y la página lo dice (una sola nota, en el pie).
+- **Terminación fina para teléfono** (05-12-2026, antes de la presentación final): contraste AA en ambos temas (`--dim`
+  #7a8286 oscuro / #676b70 claro), nada bajo 12 px, toques de 44 px (botones, interruptor, deslizadores, acordeón, pie),
+  espacio bajo la barra fija, lectura del ahorro fija arriba de la calculadora, barra de avance bajo el menú. Auditoría con
+  axe-core: 0 fallas en claro y oscuro. El paso activo del recorrido 3D se marca con color y una barra, **nunca con
+  opacidad** (el texto siempre legible). Portada con escaneo (el auto entra en gris y una línea celeste lo revela en rayos X),
+  auto 3D con paleta propia en modo claro (ilustración técnica) y cambio de tema en círculo desde el interruptor; todo se
+  apaga con movimiento reducido. Se quitaron códigos de catálogo inventados («LM—001»).
 
 **Presentación de Control de Gestión**:
 - Máximo 15 minutos: 16 diapositivas + 9 de anexo para preguntas. Los tres hablan lo mismo (~500 palabras, ~4 min c/u):

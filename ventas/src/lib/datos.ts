@@ -1,6 +1,6 @@
 /* =====================================================================
    Datos comerciales de Lumine Motors
-   Todo lo que está en null se muestra como "Por confirmar" en la página.
+   Lo que está en null no se muestra en la página: no se inventa ni se marca «Por confirmar».
    Cuando el equipo tenga los datos reales, se completan aquí y la página
    se actualiza sola: no hay que tocar las secciones.
    ===================================================================== */

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 import { CheckCircle2, Loader2, Mail, MessageCircle, MessageCircleQuestion, X } from 'lucide-react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
-import { Aparecer, Encabezado, Etiqueta, Flecha, Imagen, Logo, PorConfirmar, irA } from '@/components/comunes'
+import { Aparecer, Encabezado, Etiqueta, Flecha, Imagen, Logo, irA } from '@/components/comunes'
 import { FOTOS } from '@/lib/fotos'
 import { Palabra } from '@/components/logo-vectorial'
 import { DATOS, HECHOS } from '@/lib/datos'
@@ -19,7 +19,7 @@ const ETAPAS = [
 export function Proceso() {
   const quieto = useReducedMotion()
   return (
-    <section id="proceso" className="relative scroll-mt-20 border-t border-line bg-bg py-24 md:py-36" aria-labelledby="pr-t">
+    <section id="proceso" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="pr-t">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Encabezado n="05" etiqueta="El proceso" id="pr-t" titulo={<>De tu auto de siempre<br />a <span className="t-serif normal-case text-accent-text">tu auto híbrido.</span></>} />
         <Aparecer className="mb-10 grid overflow-hidden border border-line bg-surface md:mb-14 lg:grid-cols-[1.5fr_1fr]">
@@ -30,19 +30,18 @@ export function Proceso() {
             <span className="t-label-sm text-accent-text">Un recorrido · cuatro etapas</span>
             <p className="t-titulo text-[clamp(24px,2.6vw,38px)] text-fg">De la evaluación a la postventa.</p>
             <p className="text-[15px] leading-relaxed text-muted">Revisión, instalación y seguimiento en una secuencia clara, con controles antes de cualquier entrega.</p>
-            <span className="text-xs text-dim">Imagen conceptual del servicio.</span>
           </div>
         </Aparecer>
       </div>
       <ol className="mx-auto grid max-w-[1440px] border-y border-line sm:grid-cols-2 lg:grid-cols-4">
         {ETAPAS.map((e, i) => (
-          <Aparecer as="li" i={i} key={e.t} className={cn('group relative flex min-h-[340px] flex-col gap-5 border-line px-5 pb-10 pt-8 transition-colors duration-500 hover:bg-surface md:px-8', i < 3 && 'lg:border-r', i % 2 === 0 && 'sm:border-r', i < 2 && 'sm:max-lg:border-b', i < 3 && 'max-sm:border-b')}>
+          <Aparecer as="li" i={i} key={e.t} className={cn('group relative flex flex-col sm:min-h-[340px] gap-5 border-line px-5 pb-10 pt-8 transition-colors duration-500 hover:bg-surface md:px-8', i < 3 && 'lg:border-r', i % 2 === 0 && 'sm:border-r', i < 2 && 'sm:max-lg:border-b', i < 3 && 'max-sm:border-b')}>
             <motion.i className="absolute inset-x-0 top-0 h-[3px] origin-left bg-accent" initial={quieto ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: '-15% 0px' }} transition={{ duration: 1.1, delay: 0.2 + i * 0.18, ease: [0.76, 0, 0.24, 1] }} aria-hidden="true" />
             <span className="t-label-sm flex justify-between text-muted"><span>Paso</span><span className="text-dim">{i + 1} / 4</span></span>
             <span className="t-num text-[96px] leading-[0.8] text-fg transition-colors duration-500 group-hover:text-accent-text">0{i + 1}</span>
             <h3 className="t-titulo mt-auto text-[28px]">{e.t}</h3>
             <p className="text-[15px] leading-relaxed text-muted">{e.d}</p>
-            {'que' in e ? <div className="flex flex-wrap items-center gap-2">{e.dato ? <span className="t-label text-accent-text">{e.que}: {e.dato}</span> : <><span className="t-label-sm text-muted">{e.que}</span><PorConfirmar que={e.que} /></>}</div> : null}
+            {'que' in e && e.dato ? <span className="t-label text-accent-text">{e.que}: {e.dato}</span> : null}
           </Aparecer>
         ))}
       </ol>
@@ -60,7 +59,7 @@ export function Confianza() {
     { t: 'Todo queda registrado', d: 'Diagnóstico, montaje, mediciones y pruebas, en el informe técnico de tu auto.' },
   ]
   return (
-    <section id="confianza" className="grano relative scroll-mt-20 overflow-hidden border-t border-line bg-surface py-24 md:py-36" aria-labelledby="cn-t">
+    <section id="confianza" className="grano relative scroll-mt-20 overflow-hidden border-t border-line bg-surface py-16 md:py-36" aria-labelledby="cn-t">
       <div className="rejilla absolute inset-0 [mask-image:linear-gradient(90deg,transparent,#000_60%)]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-16 px-5 md:px-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
@@ -112,8 +111,8 @@ export function Confianza() {
 export function Preguntas() {
   const faq: [string, React.ReactNode][] = [
     ['¿Qué autos pueden llevar el kit?', <>{HECHOS.elegibilidad} Autos con ABS, airbags y control de estabilidad sí pueden. Usa el verificador de arriba y lo confirmamos en el diagnóstico.</>],
-    ['¿Cuánto voy a ahorrar?', <>Depende de cuánto y cómo manejas: el kit asiste sobre todo al partir y al acelerar. Te damos una estimación en el diagnóstico y después la telemetría mide el ahorro real. {DATOS.ahorroPct ? `Estimamos un ${DATOS.ahorroPct}% menos de combustible.` : <>Ahorro: <PorConfirmar que="Ahorro" /></>}</>],
-    ['¿Cuánto cuesta?', <>Depende del modelo y de la configuración. {DATOS.precio ? `Desde $${DATOS.precio.desde.toLocaleString('es-CL')}.` : <>Precio: <PorConfirmar que="Precio" /></>} El diagnóstico te deja el valor exacto para tu auto.</>],
+    ['¿Cuánto voy a ahorrar?', <>Depende de cuánto y cómo manejas: el kit asiste sobre todo al partir y al acelerar. Te damos una estimación en el diagnóstico y después la telemetría mide el ahorro real. {DATOS.ahorroPct ? `Estimamos hasta un ${DATOS.ahorroPct}% menos de combustible en ciudad.` : null}</>],
+    ['¿Cuánto cuesta?', <>Depende del modelo y de la configuración. {DATOS.precio ? `Desde $${DATOS.precio.desde.toLocaleString('es-CL')}. ` : null}El diagnóstico te deja el valor exacto para tu auto.</>],
     ['¿Pierdo los frenos o el ABS de mi auto?', <>No. {HECHOS.sistemasOriginales} {HECHOS.capaSeguridad}</>],
     ['¿Qué pasa con mi motor original?', HECHOS.ejeTrasero + ' Si el kit está apagado, tu auto anda como siempre.'],
     ['¿Es legal circular con el kit?', <>La instalación modifica tu auto, por eso pasa por pruebas previas a la certificación y el informe técnico para inscribir la alteración lo firma nuestro Responsable Técnico. El reglamento chileno para estos kits está en elaboración: te explicamos en el diagnóstico en qué etapa está.</>],
@@ -121,7 +120,7 @@ export function Preguntas() {
     ['¿Tienen planes para flotas?', <>Sí. Planificamos la instalación por etapas para no detener tu operación y medimos con telemetría el ahorro real de cada vehículo.</>],
   ]
   return (
-    <section id="preguntas" className="relative scroll-mt-20 border-t border-line bg-bg py-24 md:py-36" aria-labelledby="fq-t">
+    <section id="preguntas" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="fq-t">
       <div className="mx-auto grid max-w-[1440px] gap-6 px-5 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Encabezado n="07" etiqueta="Preguntas" id="fq-t" apilado titulo={<>Lo que todos <span className="t-serif normal-case text-accent-text">preguntan.</span></>} bajada="Y si no está aquí, pregúntalo en el diagnóstico: no tiene costo de compromiso." />
@@ -169,7 +168,7 @@ export function Agendar() {
     </div>
   )
   return (
-    <section id="agendar" className="grano relative scroll-mt-20 overflow-hidden border-t border-line bg-bg py-24 md:py-36" aria-labelledby="ag-t">
+    <section id="agendar" className="grano relative scroll-mt-20 overflow-hidden border-t border-line bg-bg py-16 md:py-36" aria-labelledby="ag-t">
       <div className="foco absolute inset-0 opacity-80 [background-position:50%_0]" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 md:px-10">
         <Aparecer><Etiqueta n="08" punto>Agenda</Etiqueta></Aparecer>
@@ -185,7 +184,7 @@ export function Agendar() {
               ))}
             </ol>
             <div className="flex flex-col gap-3">
-              {DATOS.whatsapp ? <a className="t-label inline-flex items-center gap-2 text-accent-text hover:underline" href={'https://wa.me/' + DATOS.whatsapp}><MessageCircle className="size-4" /> WhatsApp</a> : <span className="t-label-sm inline-flex flex-wrap items-center gap-2 text-muted"><MessageCircle className="size-4" /> WhatsApp <PorConfirmar que="WhatsApp de ventas" /></span>}
+              {DATOS.whatsapp ? <a className="t-label inline-flex items-center gap-2 text-accent-text hover:underline" href={'https://wa.me/' + DATOS.whatsapp}><MessageCircle className="size-4" /> WhatsApp</a> : null}
               {DATOS.correo ? <a className="t-label inline-flex items-center gap-2 text-accent-text hover:underline" href={'mailto:' + DATOS.correo}><Mail className="size-4" /> {DATOS.correo}</a> : null}
             </div>
           </div>
@@ -241,9 +240,9 @@ export function Pie() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-bg pt-16">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 md:grid-cols-[1fr_auto] md:px-10">
-        <div className="flex max-w-sm flex-col gap-4"><Logo /><p className="text-[15px] leading-relaxed text-muted">Kit de hibridación para autos de tracción delantera. Instalado por técnicos certificados en Chile.</p></div>
-        <nav aria-label="Pie" className="grid grid-cols-2 gap-x-14 gap-y-3">
-          {links.map(([id, l], i) => <button key={id} type="button" onClick={() => irA(id)} className="t-label flex gap-3 text-left text-muted transition-colors hover:text-fg"><span className="text-dim">0{i + 1}</span>{l}</button>)}
+        <div className="flex max-w-sm flex-col gap-4"><Logo /><p className="text-[15px] leading-relaxed text-muted">Kit de hibridación para autos de tracción delantera. Instalado por técnicos certificados en Chile.</p><p className="text-[13px] leading-relaxed text-muted">Las imágenes del kit y del servicio son conceptuales. El ahorro es una estimación de ingeniería: se confirma en el diagnóstico.</p></div>
+        <nav aria-label="Pie" className="grid grid-cols-2 gap-x-10 gap-y-0">
+          {links.map(([id, l], i) => <button key={id} type="button" onClick={() => irA(id)} className="t-label flex min-h-11 items-center gap-3 text-left text-muted transition-colors hover:text-fg"><span className="text-dim">0{i + 1}</span>{l}</button>)}
         </nav>
       </div>
       <div className="mx-auto mt-16 max-w-[1440px] px-5 md:px-10" aria-hidden="true">
@@ -251,7 +250,6 @@ export function Pie() {
       </div>
       <div className="mx-auto mt-10 flex max-w-[1440px] flex-col gap-2 border-t border-line px-5 py-6 md:flex-row md:justify-between md:px-10">
         <span className="t-label-sm text-dim">© {new Date().getFullYear()} Lumine Motors</span>
-        <span className="t-label-sm text-dim">Los datos marcados «Por confirmar» se publican cuando estén validados.</span>
       </div>
     </footer>
   )
@@ -273,8 +271,8 @@ export function BarraMovil() {
 /* ---------- Ayuda: respuestas cortas y honestas, sin IA (las mismas reglas que el resto de la página) ---------- */
 const TEMAS: { k: string; r: React.ReactNode; ir: [string, string] }[] = [
   { k: '¿Mi auto sirve?', r: <>{HECHOS.elegibilidad} Parte con el verificador y lo confirmamos en el diagnóstico.</>, ir: ['compatibilidad', 'Ir al verificador'] },
-  { k: '¿Cuánto ahorro?', r: <>{DATOS.ahorroPct ? `Estimamos hasta ${DATOS.ahorroPct}% menos combustible en ciudad.` : 'El ahorro está por confirmar.'} Es una estimación de ingeniería, no una garantía: después la telemetría mide tu ahorro real.</>, ir: ['ahorro', 'Calcular mi ahorro'] },
-  { k: '¿Cuánto cuesta?', r: <>Depende del modelo y de la configuración. {DATOS.precio ? `Desde $${DATOS.precio.desde.toLocaleString('es-CL')}.` : <>Precio: <PorConfirmar que="Precio" /></>} El diagnóstico te deja el valor exacto.</>, ir: ['agendar', 'Agendar diagnóstico'] },
+  { k: '¿Cuánto ahorro?', r: <>{DATOS.ahorroPct ? `Estimamos hasta ${DATOS.ahorroPct}% menos combustible en ciudad.` : ''} Es una estimación de ingeniería, no una garantía: después la telemetría mide tu ahorro real.</>, ir: ['ahorro', 'Calcular mi ahorro'] },
+  { k: '¿Cuánto cuesta?', r: <>Depende del modelo y de la configuración. {DATOS.precio ? `Desde $${DATOS.precio.desde.toLocaleString('es-CL')}. ` : null}El diagnóstico te deja el valor exacto.</>, ir: ['agendar', 'Agendar diagnóstico'] },
   { k: '¿Es seguro?', r: <>{HECHOS.sistemasOriginales} {HECHOS.capaSeguridad} Lo instala un duo de técnicos certificados.</>, ir: ['confianza', 'Ver cómo trabajamos'] },
   { k: '¿Es legal?', r: <>La instalación pasa por pruebas previas a la certificación y el informe técnico lo firma nuestro Responsable Técnico. El reglamento chileno para estos kits está en elaboración.</>, ir: ['preguntas', 'Leer las preguntas'] },
   { k: 'Tengo una flota', r: <>Planificamos la instalación por etapas para no detener tu operación y medimos con telemetría el ahorro real de cada vehículo.</>, ir: ['para-quien', 'Ver flotas'] },
