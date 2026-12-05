@@ -323,6 +323,7 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   Pulido (29-11): auto 10% más chico y más abajo, sin tocar el texto; barra superior solo con el logo y «Ruta 213 · 0 km»;
   «Defensa final · Taller Integrador II · Grupo 1» en la línea sobre el título e ICMA 1001 en el pie; leyenda en tipo oración;
   «Imagen ilustrativa» chica y discreta abajo a la derecha (se mantiene: es una decisión del equipo rotular las imágenes).
+  Pie de la portada con «Diciembre de 2026» en mayúscula (Diego, 05-12, aunque la RAE pide minúscula; se le advirtió).
 - Fotos de las láminas (Diego, 30-11; solo presentación, no anexos): marco con esquinas de 12 px, borde frío y sombra leve, color
   enfriado (menos saturación y veladura celeste) y «Imagen ilustrativa» como pie fuera de la foto (`foto()` y `.foto-l .marco`).
   Sin animaciones nuevas en láminas de datos: el protagonista es la cifra. Se descartó la etiqueta «Registro en terreno» (la foto es

@@ -153,7 +153,7 @@ lam('negro', f'''<img class="foto" src="img/rayos-oscuro.jpg" alt="">
 <p class="lema">Tu mismo auto, ahora híbrido.</p></div>
 <svg class="osc" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gAhorro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="230"><stop offset="0" stop-color="#22b8f0" stop-opacity=".18"/><stop offset="1" stop-color="#22b8f0" stop-opacity=".03"/></linearGradient></defs><g class="mueve m0"><path class="area" d="{ahorro_area()}"/></g><g class="mueve m1"><path class="t1" d="{onda(0, 58, 96, 44)}" pathLength="1"/></g><g class="mueve m2"><path class="t2" d="{onda(.02, 50, 158)}" pathLength="1"/></g></svg>
 <div class="osc-et"><span><i class="c1"></i>Consumo del auto original</span><span><i class="c2"></i>Consumo con el kit</span></div>
-<footer class="pie">Diego Alarcón · Benjamín Torres · Lukas Verdugo<span>Profesor guía Roberto Brito · ICMA 1001 · UNAB · diciembre de 2026</span></footer>
+<footer class="pie">Diego Alarcón · Benjamín Torres · Lukas Verdugo<span>Profesor guía Roberto Brito · ICMA 1001 · UNAB · Diciembre de 2026</span></footer>
 <p class="cred">Imagen ilustrativa</p>''',
     'Diego · Lukas · Torres', 20,
     ['<b>Diego:</b> Buenos días, profesor y comisión. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, y presentamos Lumine Motors.',
