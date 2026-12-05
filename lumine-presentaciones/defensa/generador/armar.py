@@ -182,18 +182,18 @@ lam('blanco', cab('01 · El problema', 'Contexto', 'La bencina subió $370 por l
      '[Clic] Chile importa casi todo el petróleo que consume, el transporte depende en más de 99% de sus derivados y en 2020 aportó el 24,7% de las emisiones de gases de efecto invernadero. [Clic] La respuesta del Estado mira al auto nuevo: la Estrategia Nacional de Electromovilidad fija que desde 2035 solo se vendan vehículos livianos cero emisiones. ¿Y qué pasa con el que ya circula?'],
     'La bencina subió $370 por litro en un solo día')
 
-lam('blanco', cab('01 · El problema', 'A quién afecta', 'Quien trabaja con su auto', 'paga cada alza sin alternativa') + f'''
+lam('blanco', cab('01 · El problema', 'El auto que ya circula', 'Quien usa su auto a diario', 'paga cada alza sin alternativa') + f'''
 <div class="zona"><div class="g2" style="grid-template-columns:1fr 780px;gap:64px">
- <div><p class="rot">Vehículos de uso laboral · Región Metropolitana</p><p class="prota">{cuenta(162780, esp=.3, dur=1.4)}</p>
-  <p class="leyenda">taxis, colectivos y autos de aplicación.</p>
-  {kpis([('$7.400', 'más por jornada con 200 km diarios <span class="marca">supuesto</span>', 1),
-        ('$13.990.000', 'el eléctrico más barato: unos 20 meses del ingreso mediano', 2)]).replace('<dl class="kpis">', '<dl class="kpis" style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:20px">')}</div>
+ <div><p class="rot">Cambiar de auto</p><p class="prota">{cuenta(20, esp=.3)} <small>meses</small></p>
+  <p class="leyenda">del ingreso mediano cuesta el eléctrico nuevo más barato.</p>
+  {kpis([('$13.990.000', 'el eléctrico más barato del mercado', 1),
+        ('9,4 a 11,9 años', 'edad promedio del parque: la mayoría compra usado', 2)]).replace('<dl class="kpis">', '<dl class="kpis" style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:20px">')}</div>
  {foto('aplicacion-dia')}
-</div></div>''' + fuente('Fuentes: INE (2025). Parque de vehículos en circulación 2024; INE (2026). Encuesta Suplementaria de Ingresos 2025; Autofact (2026). Los autos eléctricos más baratos en Chile en 2026. Autos de aplicación: estimación del equipo.'),
+</div></div>''' + fuente('Fuentes: INE (2026). Encuesta Suplementaria de Ingresos 2025; Autofact (2026). Los autos eléctricos más baratos en Chile en 2026; ANAC (2022). Informe parque automotriz en circulación 2021; Aladda (2025), citada en BioBioChile (2026).'),
     'Torres', 30,
     ['El alza pesa más sobre quien usa el auto para trabajar, porque para esa persona la bencina es un costo diario que no puede postergar. En la Región Metropolitana son unos 162.780 vehículos: taxis, colectivos y autos de aplicación.',
      '[Clic] Con 200 kilómetros al día, el alza de marzo significó unos $7.400 más por jornada. [Clic] Y cambiar de auto no está a su alcance: el eléctrico más barato cuesta $13.990.000, unos 20 meses del ingreso mediano.'],
-    'Quien trabaja con su auto paga cada alza sin alternativa')
+    'Quien usa su auto a diario paga cada alza sin alternativa')
 
 KM_GASTO = [(80, 319845), (120, 479767), (150, 599709), (200, 799612), (213, 851587), (250, 999515)]
 def gasto_km():
@@ -220,11 +220,12 @@ lam('blanco', cab('01 · El problema', 'Intensidad de uso', 'Cuanto más se mane
 <div class="zona"><div class="g2" style="grid-template-columns:1120px 1fr;gap:64px">
  <div><p class="rot">Gasto en bencina al mes, según kilómetros diarios</p><div style="margin-top:10px">{gasto_km()}</div>
   <div class="leyenda-g"><span><i class="lg-b"></i>Antes del alza</span><span><i class="lg-h"></i>Lo que sumó el alza de marzo</span></div></div>
- <div><p class="rot">Quién usa, quién decide</p>
-  <dl class="roles"><div data-f="1"><dt>Usa</dt><dd>El conductor: maneja y nota el gasto</dd></div>
-   <div data-f="1"><dt>Decide y paga</dt><dd>El dueño del auto, aunque no maneje: el 11,4% de los conductores de aplicación arrienda</dd></div></dl>
-  <p class="prio" data-f="2"><span>Prioridad</span>Colectiveros y conductores de aplicación dueños de su auto: pagan la bencina y se quedan con el ahorro</p></div>
-</div></div>''' + fuente('Fuentes: Garretón (2026b). Emol; Fielbaum y Tirachini (2021). The sharing economy and the job market. Seis días a la semana y 10 km por litro: supuesto del equipo.'),
+ <div><div data-f="1"><p class="rot">Quién maneja tanto</p><p class="cifra-seg">{cuenta(162780, esp=.1, dur=1.2)}</p>
+   <p class="leyenda" style="font-size:26px;margin-top:2px">taxis, colectivos y autos de aplicación en la RM</p></div>
+  <dl class="roles roles-c" style="margin-top:12px"><div data-f="2"><dt>Usa</dt><dd>El conductor: maneja y nota el gasto</dd></div>
+   <div data-f="2"><dt>Decide y paga</dt><dd>El dueño, aunque no maneje: el 11,4% de los conductores de aplicación arrienda</dd></div></dl>
+  <p class="prio" data-f="3"><span>Prioridad</span>Colectiveros y conductores de aplicación dueños de su auto</p></div>
+</div></div>''' + fuente('Fuentes: Garretón (2026b). Emol; INE (2025). Parque de vehículos en circulación 2024; Fielbaum y Tirachini (2021). The sharing economy and the job market. Autos de aplicación: estimación del equipo. Seis días a la semana y 10 km por litro: supuesto del equipo.'),
     'Torres', 25,
     ['(guion en guion.py)'],
     'Cuanto más se maneja, más pesa cada alza')
