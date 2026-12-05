@@ -183,6 +183,9 @@ export function Agendar() {
                 <li key={t} className="grid grid-cols-[44px_1fr] border-b border-line py-4 text-[15px]"><span className="t-label-sm pt-0.5 text-accent-text">0{i + 1}</span>{t}</li>
               ))}
             </ol>
+            <figure className="relative aspect-[16/10] overflow-hidden border border-line bg-bg">
+              <Imagen foto={FOTOS.agenda} className="absolute inset-0 object-[62%_50%]" />
+            </figure>
             <div className="flex flex-col gap-3">
               {DATOS.whatsapp ? <a className="t-label inline-flex items-center gap-2 text-accent-text hover:underline" href={'https://wa.me/' + DATOS.whatsapp}><MessageCircle className="size-4" /> WhatsApp</a> : null}
               {DATOS.correo ? <a className="t-label inline-flex items-center gap-2 text-accent-text hover:underline" href={'mailto:' + DATOS.correo}><Mail className="size-4" /> {DATOS.correo}</a> : null}
