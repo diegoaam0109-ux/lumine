@@ -18,7 +18,8 @@ export function Nav() {
   React.useEffect(() => { document.body.style.overflow = abierto ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [abierto])
   const ir = (id: string) => { setAbierto(false); setTimeout(() => irA(id), abierto ? 250 : 0) }
   return (
-    <header className={cn('nav-sitio fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500', solido && !abierto ? 'border-b border-line bg-bg/85 backdrop-blur-md' : 'border-b border-transparent')}>
+    <>
+    <header data-abierto={abierto || undefined} className={cn('nav-sitio fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500', abierto ? 'border-b border-line bg-bg' : solido ? 'border-b border-line bg-bg/85 backdrop-blur-md' : 'border-b border-transparent')}>
       <motion.i className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <nav aria-label="Principal" className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-4 px-5 md:px-10">
         <button type="button" onClick={() => { setAbierto(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label="Lumine Motors, volver arriba" className="flex h-11 shrink-0 items-center"><Logo /></button>
@@ -32,20 +33,22 @@ export function Nav() {
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <InterruptorTema />
           <Button size="sm" onClick={() => ir('agendar')} className="hidden sm:inline-flex">Agendar diagnóstico <Flecha /></Button>
-          <Button size="icon" variant="pildora" className="lg:hidden" aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} onClick={() => setAbierto(a => !a)}>
+          <Button size="icon" variant="pildora" className="lg:hidden" aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu-movil" onClick={() => setAbierto(a => !a)}>
             {abierto ? <X className="size-5" /> : <Menu className="size-5" />}
           </Button>
         </div>
       </nav>
+    </header>
+    {/* el panel va fuera del header: un header con desenfoque (modo claro) encierra a sus hijos «fixed» en sus 72 px */}
       <AnimatePresence>
         {abierto ? (
           <motion.div initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-x-0 bottom-0 top-[72px] flex flex-col justify-between bg-bg px-5 pb-8 pt-6 lg:hidden">
+            id="menu-movil" className="fixed inset-x-0 bottom-0 top-[72px] z-[45] flex flex-col justify-between overflow-y-auto bg-bg px-5 pb-8 pt-6 lg:hidden">
             <ul className="flex flex-col">
               {LINKS.map(([id, l], i) => (
                 <motion.li key={id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }} className="border-b border-line">
                   <button type="button" onClick={() => ir(id)} className="flex w-full items-baseline gap-4 py-4 text-left">
-                    <span className="t-label text-accent-text">0{i + 1}</span><span className="t-titulo text-[34px]">{l}</span>
+                    <span className="t-label text-accent-text">0{i + 1}</span><span className="t-titulo min-w-0 text-[clamp(24px,7.6vw,34px)]">{l}</span>
                   </button>
                 </motion.li>
               ))}
@@ -54,7 +57,7 @@ export function Nav() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   )
 }
 

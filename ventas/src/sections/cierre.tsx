@@ -19,7 +19,7 @@ const ETAPAS = [
 export function Proceso() {
   const quieto = useReducedMotion()
   return (
-    <section id="proceso" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="pr-t">
+    <section id="proceso" className="relative border-t border-line bg-bg py-16 md:py-36" aria-labelledby="pr-t">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Encabezado n="05" etiqueta="El proceso" id="pr-t" titulo={<>De tu auto de siempre<br />a <span className="t-serif normal-case text-accent-text">tu auto híbrido.</span></>} />
         <Aparecer className="mb-10 grid overflow-hidden border border-line bg-surface md:mb-14 lg:grid-cols-[1.5fr_1fr]">
@@ -59,7 +59,7 @@ export function Confianza() {
     { t: 'Todo queda registrado', d: 'Diagnóstico, montaje, mediciones y pruebas, en el informe técnico de tu auto.' },
   ]
   return (
-    <section id="confianza" className="grano relative scroll-mt-20 overflow-hidden border-t border-line bg-surface py-16 md:py-36" aria-labelledby="cn-t">
+    <section id="confianza" className="grano relative overflow-hidden border-t border-line bg-surface py-16 md:py-36" aria-labelledby="cn-t">
       <div className="rejilla absolute inset-0 [mask-image:linear-gradient(90deg,transparent,#000_60%)]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-16 px-5 md:px-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
@@ -120,7 +120,7 @@ export function Preguntas() {
     ['¿Tienen planes para flotas?', <>Sí. Planificamos la instalación por etapas para no detener tu operación y medimos con telemetría el ahorro real de cada vehículo.</>],
   ]
   return (
-    <section id="preguntas" className="relative scroll-mt-20 border-t border-line bg-bg py-16 md:py-36" aria-labelledby="fq-t">
+    <section id="preguntas" className="relative border-t border-line bg-bg py-16 md:py-36" aria-labelledby="fq-t">
       <div className="mx-auto grid max-w-[1440px] gap-6 px-5 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Encabezado n="07" etiqueta="Preguntas" id="fq-t" apilado titulo={<>Lo que todos <span className="t-serif normal-case text-accent-text">preguntan.</span></>} bajada="Y si no está aquí, pregúntalo en el diagnóstico: no tiene costo de compromiso." />
@@ -168,7 +168,7 @@ export function Agendar() {
     </div>
   )
   return (
-    <section id="agendar" className="grano relative scroll-mt-20 overflow-hidden border-t border-line bg-bg py-16 md:py-36" aria-labelledby="ag-t">
+    <section id="agendar" className="grano relative overflow-hidden border-t border-line bg-bg py-16 md:py-36" aria-labelledby="ag-t">
       <div className="foco absolute inset-0 opacity-80 [background-position:50%_0]" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-5 md:px-10">
         <Aparecer><Etiqueta n="08" punto>Agenda</Etiqueta></Aparecer>
