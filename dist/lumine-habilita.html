@@ -634,7 +634,12 @@ main{ display:block; min-height:60vh; }
 .track .tn{ display:flex; flex-direction:column; align-items:center; gap:6px; flex:none; width:44px; }
 .track .tc{ width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; border:1.5px solid var(--line-2); color:var(--muted); background:var(--card); position:relative; }
 .track .tn.done .tc{ background:var(--owner); border-color:var(--owner); color:var(--on-owner); }
-.track .tn.now .tc{ border-color:var(--action); color:var(--action); background:var(--ice); animation:pulse 2.4s infinite; }
+.track .tn.now{ isolation:isolate; }
+.track .tn.now .tc{ border-color:var(--action); color:var(--action); background:var(--ice); }
+/* anillo del paso actual: transform y opacity en vez de box-shadow (misma forma: crece 8 px y se desvanece) */
+.track .tn.now .tc::before{ content:""; position:absolute; inset:-1.5px; z-index:-1; border-radius:50%; pointer-events:none;
+  background:rgba(34,184,240,.45); animation:anillo 2.4s infinite; will-change:transform, opacity; }
+@keyframes anillo{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.533); opacity:0; } }
 .track .tn.skip .tc{ border-style:dashed; }
 .track .tl{ font-size:11px; color:var(--muted); font-weight:600; white-space:nowrap; }
 .track .tn.done .tl,.track .tn.now .tl{ color:var(--ink); }
@@ -1039,7 +1044,11 @@ body.fx-cursor .cursor-fx.down{ width:24px; height:24px; left:-12px; top:-12px; 
 .lab-hots{ position:absolute; inset:0; pointer-events:none; }
 .lab-hot{ position:absolute; left:0; top:0; pointer-events:auto; display:flex; align-items:center; gap:8px; padding:0; border:0; background:none; color:var(--ink); font:inherit; transition:opacity .3s; }
 .lab-hot .lh-dot{ width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:var(--action); border:3px solid color-mix(in srgb, var(--paper) 70%, transparent); flex:none;
-  box-shadow:0 0 0 0 color-mix(in srgb, var(--action) 50%, transparent); animation:hotPulse 2.4s ease-out infinite; }
+  position:relative; }
+/* anillo del punto: crece y se desvanece solo con transform y opacity (lo anima la GPU; antes era box-shadow).
+   .lab-hot ya es un contexto de apilamiento (lleva transform), así que el anillo queda detrás del punto y sobre el 3D. */
+.lab-hot .lh-dot::before{ content:""; position:absolute; inset:-3px; z-index:-1; border-radius:50%; pointer-events:none;
+  background:color-mix(in srgb, var(--action) 55%, transparent); animation:hotPulse 2.4s ease-out infinite; will-change:transform, opacity; }
 .lab-hot .lh-l{ margin-top:-9px; height:26px; padding:0 10px; border-radius:99px; display:inline-flex; align-items:center; font-size:12px; font-weight:600; white-space:nowrap;
   background:color-mix(in srgb, var(--card-solid) 78%, transparent); border:1px solid var(--line-2); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); opacity:0; transform:translateX(-4px); transition:opacity .2s, transform .2s; }
 .lab-hot:hover .lh-l,.lab-hot:focus-visible .lh-l,.lab-hot.on .lh-l{ opacity:1; transform:none; }
@@ -1051,7 +1060,7 @@ body.fx-cursor .cursor-fx.down{ width:24px; height:24px; left:-12px; top:-12px; 
 .lab-stage.quiz .lab-hot .lh-dot{ background:var(--ink-2); }
 .lab-stage.nope{ animation:nope .4s; }
 @keyframes nope{ 20%{ transform:translateX(-6px); } 40%{ transform:translateX(6px); } 60%{ transform:translateX(-3px); } 80%{ transform:translateX(3px); } }
-@keyframes hotPulse{ 0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--action) 55%, transparent); } 70%,100%{ box-shadow:0 0 0 12px transparent; } }
+@keyframes hotPulse{ 0%{ transform:scale(1); opacity:1; } 70%,100%{ transform:scale(2.333); opacity:0; } }
 @media (hover:none){ .lab-hot .lh-l{ opacity:.92; transform:none; } }
 @media (max-width:560px){ .lab-hot:not(.on) .lh-l{ display:none; } }
 
@@ -1251,6 +1260,16 @@ form.nope{ animation:nope .4s; }
 @media (max-width:1023px){ .lg-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:860px){ .lg-wrap{ grid-template-columns:minmax(0,1fr); } .lg-demo{ position:static; } }
 @media (max-width:520px){ .lg-grid{ grid-template-columns:minmax(0,1fr); } .lg-card{ --pad:16px; } }
+
+/* ---------- fluidez en teléfono ---------- */
+/* animaciones en bucle fuera de pantalla: en pausa (motion.js, pausarFuera) */
+.anim-fuera, .anim-fuera *, .anim-fuera *::before, .anim-fuera *::after{ animation-play-state:paused !important; }
+/* sobre el 3D, que se redibuja sin parar, el vidrio esmerilado obliga a recalcular el desenfoque en cada cuadro:
+   en teléfono las tarjetas flotantes van con fondo casi opaco y sin desenfoque (se ven igual) */
+@media (hover:none), (max-width:760px){
+  .float-ui, .hero-3d, .lab-tg, .lab-zoom-b, .lab-hot .lh-l, .lab-prompt{
+    -webkit-backdrop-filter:none; backdrop-filter:none; background:color-mix(in srgb, var(--card-solid) 93%, transparent); }
+}
 
 /* ============ Lumine Habilita · experiencia v2 ============
    Mi ruta con anillo y una sola acción principal, avisos, celebración
@@ -4242,7 +4261,7 @@ const Lab3D = (() => {
         b.classList.toggle('lejos', q[2] > st.dist + 0.9);
       }
     }
-    let raf = 0;
+    let raf = 0, pulsoT = 0;
     function cuadro(){
       raf = 0;
       if(!document.body.contains(host)){ destruir(); return; }
@@ -4251,9 +4270,10 @@ const Lab3D = (() => {
       let anim = Math.abs(st.tYaw - st.yaw) > 1e-3 || Math.abs(st.tPitch - st.pitch) > 1e-3 || Math.abs(st.tDist - st.dist) > 1e-3 || Math.abs(st.tEx - st.ex) > 1e-3;
       for(const id of Object.keys(st.ap)){ if(st.ap[id] < 1){ st.ap[id] = Math.min(1, st.ap[id] + 0.045); anim = true; } }
       if(opts.auto && !reduce() && !st.drag && performance.now() - st.idle > 2500){ st.tYaw += 0.0035; anim = true; }
-      if(st.sel) anim = true;
       dibujar();
       if(anim && enPantalla) pedir();
+      // el pulso de la pieza elegida es lento: basta redibujarlo a ~30 cuadros por segundo (el giro y el armado siguen a 60)
+      else if(st.sel && enPantalla && !pulsoT) pulsoT = setTimeout(() => { pulsoT = 0; pedir(); }, 33);
     }
     let enPantalla = true;
     const io = window.IntersectionObserver ? new IntersectionObserver(es => { enPantalla = es[0].isIntersecting; if(enPantalla) pedir(); }) : null;
@@ -4274,7 +4294,7 @@ const Lab3D = (() => {
         if(e.key === '-'){ st.tDist = Math.min(11, st.tDist + 0.5); pedir(); }
       });
     }
-    function destruir(){ st.vivo = false; if(raf) cancelAnimationFrame(raf); if(ro) ro.disconnect(); if(io) io.disconnect(); inst.delete(api); }
+    function destruir(){ st.vivo = false; if(raf) cancelAnimationFrame(raf); if(pulsoT) clearTimeout(pulsoT); if(ro) ro.disconnect(); if(io) io.disconnect(); inst.delete(api); }
     const VISTAS = { motor:[0.55,0.35,6.2], regen:[0.9,0.3,6.2], bateria:[0.35,0.62,6.4], ecu:[-2.0,0.45,6.0], cables:[0.6,0.5,6.0], combustion:[-2.3,0.35,6.6], obd:[-1.9,0.3,6.0] };
     const api = {
       el: host,
@@ -4391,12 +4411,25 @@ const Motion = (() => {
     moverPx();
   }
   function moverPx(){
+    // primero se leen todas las posiciones y después se escribe: intercalar lectura y escritura obligaba a
+    // recalcular el diseño una vez por elemento en cada cuadro del scroll
+    const lista = [];
     for(const el of PX){
       if(!document.body.contains(el)){ PX.delete(el); continue; }
       const r = el.getBoundingClientRect();
-      const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      el.style.setProperty('--py', (c * -Number(el.dataset.px) * 60).toFixed(1) + 'px');
+      lista.push([el, (r.top + r.height / 2 - innerHeight / 2) / innerHeight]);
     }
+    for(const [el, c] of lista) el.style.setProperty('--py', (c * -Number(el.dataset.px) * 60).toFixed(1) + 'px');
+  }
+
+  /* ---------- animaciones en bucle: en pausa fuera de pantalla ----------
+     No se ven, pero el navegador las sigue calculando en cada cuadro; en un teléfono eso le quita fluidez al scroll. */
+  const BUCLE = '.mq-track, .xp-node, .hero-ver .ic, .lab-hot, .track .tn.now, .sk';
+  let ioBucle = null;
+  function pausarFuera(root){
+    if(!window.IntersectionObserver) return;
+    if(!ioBucle) ioBucle = new IntersectionObserver(es => { for(const e of es) e.target.classList.toggle('anim-fuera', !e.isIntersecting); }, { rootMargin:'100px 0px' });
+    root.querySelectorAll(BUCLE).forEach(el => { if(!el.__bucle){ el.__bucle = 1; ioBucle.observe(el); } });
   }
 
   /* ---------- barra de lectura ---------- */
@@ -4460,6 +4493,7 @@ const Motion = (() => {
     inclinar(root);
     magnetizar(root);
     paralaje(root);
+    pausarFuera(root);
     cursor(PUBLICAS.has(ruta));
     progreso();
   }
@@ -5924,7 +5958,10 @@ function heroMock(){
   stop();
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce){
-    HERO_TIMER = setInterval(() => { if(manual || !document.body.contains(box)){ stop(); return; } pintar((idx + 1) % HERO_PERFILES.length); }, 4200);
+    // rota solo mientras la maqueta está a la vista (fuera de pantalla no gasta nada)
+    let visible = true;
+    if(window.IntersectionObserver){ const ioM = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); ioM.observe(box); }
+    HERO_TIMER = setInterval(() => { if(manual || !document.body.contains(box)){ stop(); return; } if(visible) pintar((idx + 1) % HERO_PERFILES.length); }, 4200);
     box.addEventListener('pointerenter', () => { manual = true; stop(); });
     box.addEventListener('focusin', () => { manual = true; stop(); });
   }

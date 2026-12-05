@@ -64,7 +64,10 @@ function heroMock(){
   stop();
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce){
-    HERO_TIMER = setInterval(() => { if(manual || !document.body.contains(box)){ stop(); return; } pintar((idx + 1) % HERO_PERFILES.length); }, 4200);
+    // rota solo mientras la maqueta está a la vista (fuera de pantalla no gasta nada)
+    let visible = true;
+    if(window.IntersectionObserver){ const ioM = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); ioM.observe(box); }
+    HERO_TIMER = setInterval(() => { if(manual || !document.body.contains(box)){ stop(); return; } if(visible) pintar((idx + 1) % HERO_PERFILES.length); }, 4200);
     box.addEventListener('pointerenter', () => { manual = true; stop(); });
     box.addEventListener('focusin', () => { manual = true; stop(); });
   }

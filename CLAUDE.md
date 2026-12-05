@@ -111,6 +111,12 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - Toda pieza de contenido cita su fuente con estado; la base es `reports/Fuentes para Lumine Habilita.md`.
 - La certificación sigue presencial; la práctica en línea es para aprender (dos carriles, como recomiendan TEQSA y la QAA).
 - Etapa 1 hecha en «Seguridad del kit · parte 1» (`src/data-lecciones.js`, `src/view-aprende.js`); faltan los otros 12 módulos.
+- **Fluidez en teléfono** (05-12-2026, mismas reglas que la página comercial): las animaciones en bucle se pausan fuera de pantalla
+  (`pausarFuera` en `motion.js`, clase `.anim-fuera`); los pulsos de los puntos del 3D y del paso actual de la ruta son anillos con
+  `transform`/`opacity` (antes `box-shadow`, que se repinta en cada cuadro); el paralaje lee todas las posiciones antes de escribir;
+  en teléfono las tarjetas de vidrio sobre el 3D van casi opacas y sin desenfoque; el pulso de la pieza elegida se redibuja a ~30
+  cuadros por segundo y la maqueta del plan personal no rota si no se ve. En reposo, las pantallas interiores pasaron de 35–60 ms/s
+  de CPU y 10–14 recálculos de diseño por segundo a cero. El auto 3D que gira en «taller» se mantiene (es la animación central).
 
 **Presentación de Control de Gestión**:
 - Máximo 15 minutos: 16 diapositivas + 9 de anexo para preguntas. Los tres hablan lo mismo (~500 palabras, ~4 min c/u):

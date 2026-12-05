@@ -233,7 +233,7 @@ const Lab3D = (() => {
         b.classList.toggle('lejos', q[2] > st.dist + 0.9);
       }
     }
-    let raf = 0;
+    let raf = 0, pulsoT = 0;
     function cuadro(){
       raf = 0;
       if(!document.body.contains(host)){ destruir(); return; }
@@ -242,9 +242,10 @@ const Lab3D = (() => {
       let anim = Math.abs(st.tYaw - st.yaw) > 1e-3 || Math.abs(st.tPitch - st.pitch) > 1e-3 || Math.abs(st.tDist - st.dist) > 1e-3 || Math.abs(st.tEx - st.ex) > 1e-3;
       for(const id of Object.keys(st.ap)){ if(st.ap[id] < 1){ st.ap[id] = Math.min(1, st.ap[id] + 0.045); anim = true; } }
       if(opts.auto && !reduce() && !st.drag && performance.now() - st.idle > 2500){ st.tYaw += 0.0035; anim = true; }
-      if(st.sel) anim = true;
       dibujar();
       if(anim && enPantalla) pedir();
+      // el pulso de la pieza elegida es lento: basta redibujarlo a ~30 cuadros por segundo (el giro y el armado siguen a 60)
+      else if(st.sel && enPantalla && !pulsoT) pulsoT = setTimeout(() => { pulsoT = 0; pedir(); }, 33);
     }
     let enPantalla = true;
     const io = window.IntersectionObserver ? new IntersectionObserver(es => { enPantalla = es[0].isIntersecting; if(enPantalla) pedir(); }) : null;
@@ -265,7 +266,7 @@ const Lab3D = (() => {
         if(e.key === '-'){ st.tDist = Math.min(11, st.tDist + 0.5); pedir(); }
       });
     }
-    function destruir(){ st.vivo = false; if(raf) cancelAnimationFrame(raf); if(ro) ro.disconnect(); if(io) io.disconnect(); inst.delete(api); }
+    function destruir(){ st.vivo = false; if(raf) cancelAnimationFrame(raf); if(pulsoT) clearTimeout(pulsoT); if(ro) ro.disconnect(); if(io) io.disconnect(); inst.delete(api); }
     const VISTAS = { motor:[0.55,0.35,6.2], regen:[0.9,0.3,6.2], bateria:[0.35,0.62,6.4], ecu:[-2.0,0.45,6.0], cables:[0.6,0.5,6.0], combustion:[-2.3,0.35,6.6], obd:[-1.9,0.3,6.0] };
     const api = {
       el: host,

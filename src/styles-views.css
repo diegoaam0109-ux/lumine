@@ -202,7 +202,12 @@
 .track .tn{ display:flex; flex-direction:column; align-items:center; gap:6px; flex:none; width:44px; }
 .track .tc{ width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; border:1.5px solid var(--line-2); color:var(--muted); background:var(--card); position:relative; }
 .track .tn.done .tc{ background:var(--owner); border-color:var(--owner); color:var(--on-owner); }
-.track .tn.now .tc{ border-color:var(--action); color:var(--action); background:var(--ice); animation:pulse 2.4s infinite; }
+.track .tn.now{ isolation:isolate; }
+.track .tn.now .tc{ border-color:var(--action); color:var(--action); background:var(--ice); }
+/* anillo del paso actual: transform y opacity en vez de box-shadow (misma forma: crece 8 px y se desvanece) */
+.track .tn.now .tc::before{ content:""; position:absolute; inset:-1.5px; z-index:-1; border-radius:50%; pointer-events:none;
+  background:rgba(34,184,240,.45); animation:anillo 2.4s infinite; will-change:transform, opacity; }
+@keyframes anillo{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.533); opacity:0; } }
 .track .tn.skip .tc{ border-style:dashed; }
 .track .tl{ font-size:11px; color:var(--muted); font-weight:600; white-space:nowrap; }
 .track .tn.done .tl,.track .tn.now .tl{ color:var(--ink); }
