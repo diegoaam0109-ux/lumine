@@ -99,7 +99,7 @@ html, html body {
   font-size: 16px !important;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  transition: background-color .4s ease, color .4s ease;
+  /* sin fundido de color: el cambio de tema lo anima el círculo (un fundido aparte se siente como retraso) */
 }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
 html body { overflow-x: hidden; }
@@ -156,9 +156,10 @@ html body { overflow-x: hidden; }
   box-shadow: 0 0 22px 6px rgba(34, 184, 240, .6), 0 0 80px 24px rgba(34, 184, 240, .18); animation: escaneo-linea 2.4s cubic-bezier(.65, 0, .35, 1) .6s both; }
 @keyframes escaneo-revela { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes escaneo-linea { 0% { left: 0; opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.cambiando-tema *, .cambiando-tema *::before, .cambiando-tema *::after { transition: none !important; }
 /* cambio de tema: el nuevo tema se abre en círculo desde el interruptor */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: tema-circulo .7s cubic-bezier(.65, 0, .35, 1); }
+::view-transition-new(root) { animation: tema-circulo .45s cubic-bezier(.22, 1, .36, 1); }
 @keyframes tema-circulo { from { clip-path: circle(0 at var(--tema-x, 92%) var(--tema-y, 36px)); } to { clip-path: circle(150vmax at var(--tema-x, 92%) var(--tema-y, 36px)); } }
 .parpadeo { animation: parpadeo 2.4s ease-in-out infinite; }
 @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }

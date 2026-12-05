@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 
 /* Plano técnico del kit (SVG propio, vectorial): un auto genérico en vista lateral,
-   con el kit Lumine en el eje trasero. Se dibuja al entrar en pantalla. */
+   con el kit Lumine en las ruedas traseras. Se dibuja al entrar en pantalla. */
 
 const CARROCERIA = 'M110 330 L100 285 Q100 255 130 245 L420 212 Q470 160 540 132 Q560 126 600 125 L850 125 Q880 126 905 140 L1040 205 Q1080 215 1090 240 L1096 290 Q1096 330 1080 330 L1002 330 A72 72 0 0 0 858 330 L322 330 A72 72 0 0 0 178 330 Z'
 const VENTANAS = ['M452 210 L548 145 Q560 138 590 137 L698 137 L698 210 Z', 'M714 137 L846 137 Q868 138 886 148 L980 208 L714 210 Z']
@@ -11,7 +11,7 @@ export const PIEZAS_PLANO = [
   { n: '01', t: 'Motor original', d: 'Intacto, con su tracción delantera.', x: 372, y: 262, lx: 150 },
   { n: '02', t: 'Unidad de control', d: 'Decide cuándo asistir y corta ante fallas.', x: 552, y: 268, lx: 470 },
   { n: '03', t: 'Banco de baterías', d: 'Guarda la energía del frenado.', x: 742, y: 298, lx: 720 },
-  { n: '04', t: 'Motor eléctrico', d: 'En el eje trasero, con freno regenerativo.', x: 930, y: 318, lx: 960 },
+  { n: '04', t: 'Motores en las ruedas', d: 'Uno en cada rueda trasera, con freno regenerativo.', x: 930, y: 318, lx: 960 },
 ]
 
 export function Plano({ className }: { className?: string }) {
@@ -23,7 +23,7 @@ export function Plano({ className }: { className?: string }) {
     ? {}
     : { initial: { opacity: 0, y: 8 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-15% 0px' }, transition: { duration: 0.6, delay } }
   return (
-    <svg viewBox="0 0 1200 430" className={className} role="img" aria-label="Plano del kit Lumine: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y el motor eléctrico en el eje trasero">
+    <svg viewBox="0 0 1200 430" className={className} role="img" aria-label="Plano del kit Lumine: auto en vista lateral con el motor original adelante, la unidad de control, el banco de baterías y un motor eléctrico en cada rueda trasera">
       <defs>
         <pattern id="plano-rejilla" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" strokeWidth="1" /></pattern>
         <linearGradient id="plano-suelo" x1="0" x2="1"><stop offset="0" stopColor="var(--line-2)" stopOpacity="0" /><stop offset=".5" stopColor="var(--line-2)" /><stop offset="1" stopColor="var(--line-2)" stopOpacity="0" /></linearGradient>
@@ -59,7 +59,7 @@ export function Plano({ className }: { className?: string }) {
       {/* kit Lumine */}
       <motion.g {...aparece(1.8)}>
         {/* cables de alta tensión */}
-        <path d="M842 300 C870 300 872 318 886 318" fill="none" stroke="#FF8A1F" strokeWidth="3" strokeLinecap="round" />
+        <path d="M842 300 C872 300 884 312 904 316" fill="none" stroke="#FF8A1F" strokeWidth="3" strokeLinecap="round" />
         <path d="M640 300 C606 300 604 270 582 270" fill="none" stroke="#FF8A1F" strokeWidth="3" strokeLinecap="round" />
         {/* unidad de control */}
         <rect x="522" y="254" width="60" height="32" rx="3" fill="var(--accent)" fillOpacity=".18" stroke="var(--accent)" strokeWidth="1.8" />
@@ -67,13 +67,13 @@ export function Plano({ className }: { className?: string }) {
         {/* banco de baterías */}
         <rect x="640" y="282" width="202" height="36" rx="3" fill="var(--accent)" fillOpacity=".14" stroke="var(--accent)" strokeWidth="1.8" />
         {Array.from({ length: 7 }, (_, k) => <line key={k} x1={665 + k * 25} y1="286" x2={665 + k * 25} y2="314" stroke="var(--accent)" strokeOpacity=".55" />)}
-        {/* motor eléctrico en el eje trasero */}
-        <rect x="884" y="302" width="92" height="36" rx="8" fill="var(--accent)" fillOpacity=".3" stroke="var(--accent)" strokeWidth="2" />
-        <path d="M896 312 H964 M896 320 H964 M896 328 H964" stroke="var(--accent)" strokeOpacity=".7" />
+        {/* motor eléctrico dentro de la rueda trasera (hay uno en cada rueda) */}
+        <circle cx="930" cy="320" r="27" fill="var(--accent)" fillOpacity=".3" stroke="var(--accent)" strokeWidth="2" />
+        <circle cx="930" cy="320" r="15" fill="none" stroke="var(--accent)" strokeOpacity=".7" strokeWidth="1.5" />
       </motion.g>
       {/* pulso de energía por el cable */}
       {quieto ? null : <circle r="4" fill="#FF8A1F"><animateMotion dur="2.4s" repeatCount="indefinite" path="M642 300 C606 300 604 270 582 270" keyPoints="1;0" keyTimes="0;1" calcMode="linear" /></circle>}
-      {quieto ? null : <circle r="4" fill="#FF8A1F"><animateMotion dur="1.6s" repeatCount="indefinite" path="M842 300 C870 300 872 318 886 318" /></circle>}
+      {quieto ? null : <circle r="4" fill="#FF8A1F"><animateMotion dur="1.6s" repeatCount="indefinite" path="M842 300 C872 300 884 312 904 316" /></circle>}
 
       {/* llamadas */}
       {PIEZAS_PLANO.map((p, i) => (

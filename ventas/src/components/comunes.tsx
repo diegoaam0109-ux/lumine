@@ -93,7 +93,11 @@ export function temaInicial(): Tema {
   return 'oscuro'
 }
 export function aplicarTema(t: Tema) {
-  document.documentElement.dataset.tema = t
+  const raiz = document.documentElement
+  // mientras cambia el tema no corre ningún fundido de color (si no, la barra y el fondo llegan tarde)
+  raiz.classList.add('cambiando-tema')
+  raiz.dataset.tema = t
+  window.setTimeout(() => raiz.classList.remove('cambiando-tema'), 120)
   const m = document.querySelector('meta[name="theme-color"]')
   if (m) m.setAttribute('content', t === 'claro' ? '#f5f5f7' : '#020304')
   try { localStorage.setItem('lumine-tema', t) } catch { /* sin almacenamiento */ }

@@ -190,11 +190,11 @@ Higgsfield; cada escena dice qué toma la reemplaza.
 | s | Escena | Imagen | Se reemplaza con |
 |---|---|---|---|
 | 0–5 | «Tu auto trabaja todo el día.» | colectivo de noche (Drive D04) | H4 Santiago de noche |
-| 4,5–11 | Escaneo: gris → rayos X, «No cambies de auto. Hazlo híbrido.» | portada de la página | H1 transformación |
-| 10,5–16,5 | «La tecnología se suma.»: tres piezas con rótulos neutros | motor, baterías y control de la página | H2 ensamblaje |
+| 4,5–11 | Escaneo: gris → rayos X, «No cambies de auto. Hazlo híbrido.» | rayos X de perfil (Drive D01) | H1 transformación |
+| 10,5–16,5 | «La tecnología se suma.»: «Dos motores en las ruedas», baterías y control | recortes del kit en piezas (Drive D03) | H2 ensamblaje |
 | 16–22,5 | «Para quien más maneja.»: colectiveros, conductores de aplicación, flotas | Drive D04, D06 y D05 de día | — |
-| 22–26,5 | «Técnicos certificados.» | taller y seguridad de la página | H3 viaje de la energía puede ir antes |
+| 22–26,5 | «Técnicos certificados.» | rueda con motor (Drive D02) y seguridad de la página | H3 viaje de la energía puede ir antes |
 | 26–30 | Logo, lema y «proyecto en desarrollo · imágenes ilustrativas» | — | — |
 
-No usa las imágenes del Drive con dos motores en las ruedas (D01, D02, D03, D07): siguen pendientes de la decisión sobre
-la configuración de motores. Regenerar: `bash render.sh Film FilmVertical`.
+Desde el 05-12-2026 usa las imágenes del Drive con dos motores en las ruedas (D01, D02, D03), como el informe final.
+Regenerar: `bash render.sh Film FilmVertical`.

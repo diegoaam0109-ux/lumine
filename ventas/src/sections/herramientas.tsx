@@ -224,7 +224,7 @@ export function Compatibilidad() {
         <div>
           <Encabezado n="04" etiqueta="Compatibilidad" id="co-t" titulo={<>¿Tu auto <span className="t-serif normal-case text-accent-text">puede?</span></>} bajada="Tres preguntas y te decimos si tu auto es candidato. Sin registrarte." apilado />
           <ol className="flex flex-col">
-            {['El kit va en el eje trasero de autos con tracción delantera.', 'El modelo tiene que estar en nuestra biblioteca de calibraciones: eso lo confirmamos en el diagnóstico.', 'Autos con ABS, airbags y control de estabilidad sí pueden: esos sistemas siguen mandando.'].map((t, i) => (
+            {['El kit va en las ruedas traseras de autos con tracción delantera.', 'El modelo tiene que estar en nuestra biblioteca de calibraciones: eso lo confirmamos en el diagnóstico.', 'Autos con ABS, airbags y control de estabilidad sí pueden: esos sistemas siguen mandando.'].map((t, i) => (
               <Aparecer as="li" i={i} key={t} className="grid grid-cols-[44px_1fr] gap-3 border-t border-line py-5 text-[15px] leading-relaxed text-muted">
                 <span className="t-label-sm pt-1 text-accent-text">R{i + 1}</span>{t}
               </Aparecer>
@@ -291,7 +291,7 @@ function Resultado({ r }: { r: Resp }) {
   if (r.traccion === 'no') return (
     <div className="flex flex-col gap-2">
       <span className="t-label inline-flex items-center gap-2 text-warn"><XCircle className="size-5" aria-hidden="true" /> Por ahora, no</span>
-      <span>El kit va en el eje trasero y necesita que {auto} sea de tracción delantera. Si te equivocaste, reinicia: en el diagnóstico lo revisamos igual.</span>
+      <span>El kit va en las ruedas traseras y necesita que {auto} sea de tracción delantera. Si te equivocaste, reinicia: en el diagnóstico lo revisamos igual.</span>
     </div>
   )
   const seguro = r.traccion === 'si'

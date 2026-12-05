@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 /* ---------- Proceso: cuatro columnas numeradas, la barra se llena al entrar ---------- */
 const ETAPAS = [
   { t: 'Diagnóstico', d: 'Revisamos tu auto: tracción, eje trasero, frenos, fallas previas y tu uso real. Si no te conviene, te lo decimos con evidencia y no instalamos.' },
-  { t: 'Instalación', d: 'Un duo de técnicos certificados monta el motor, el banco de baterías y la unidad de control, con los torques del fabricante.', dato: DATOS.instalacion, que: 'Tiempo de instalación' },
+  { t: 'Instalación', d: 'Un duo de técnicos certificados monta los motores de las ruedas, el banco de baterías y la unidad de control, con los torques del fabricante.', dato: DATOS.instalacion, que: 'Tiempo de instalación' },
   { t: 'Pruebas', d: 'Aislación, termografía, dinamómetro y pruebas previas a la certificación. El informe técnico lo firma nuestro Responsable Técnico.' },
   { t: 'Postventa', d: 'Mantención programada del kit y telemetría que compara tu ahorro real con el estimado.', dato: DATOS.garantia, que: 'Garantía' },
 ]

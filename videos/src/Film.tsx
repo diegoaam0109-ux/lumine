@@ -59,9 +59,9 @@ function Revelado({ dur }: { dur: number }) {
   const linea = r > 0 && r < 1 ? 1 : 0
   return (
     <Escena>
-      <Toma src="rayos-x.webp" dur={dur} de={1.0} a={1.08} pos="62% 50%" posV="64% 50%" filtro="grayscale(1) brightness(1.35) contrast(.9)" />
+      <Toma src="rayos-x.webp" dur={dur} de={1.0} a={1.08} pos="55% 60%" posV="80% 50%" filtro="grayscale(1) brightness(1.35) contrast(.9)" />
       <AbsoluteFill style={{ clipPath: corte }}>
-        <Toma src="rayos-x.webp" dur={dur} de={1.0} a={1.08} pos="62% 50%" posV="64% 50%" />
+        <Toma src="rayos-x.webp" dur={dur} de={1.0} a={1.08} pos="55% 60%" posV="80% 50%" />
       </AbsoluteFill>
       <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${r * 100}%`, width: 3, background: '#9be3ff', opacity: linea,
         boxShadow: '0 0 30px 8px rgba(34,184,240,.65), 0 0 120px 40px rgba(34,184,240,.2)' }} />
@@ -74,9 +74,9 @@ function Revelado({ dur }: { dur: number }) {
   )
 }
 
-/* 3 · El kit pieza por pieza (H2, el ensamblaje, lo reemplaza). Rótulos neutros mientras siga abierta la inconsistencia con el informe. */
+/* 3 · El kit pieza por pieza (H2, el ensamblaje, lo reemplaza). Dos motores en las ruedas traseras (decisión del equipo, 05-12-2026). */
 const PIEZAS = [
-  { src: 'motor.webp', l: 'Asistencia eléctrica trasera' },
+  { src: 'motor.webp', l: 'Dos motores en las ruedas' },
   { src: 'baterias.webp', l: 'Banco de baterías' },
   { src: 'control.webp', l: 'Unidad de control' },
 ]

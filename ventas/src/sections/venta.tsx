@@ -12,7 +12,7 @@ const PERFILES = [
     k: 'A', l: 'Particulares', foto: FOTOS.particulares, pie: 'Conductores · uso intensivo',
     titulo: <>Gasta menos en bencina <span className="t-serif normal-case text-accent-text">sin cambiar de auto.</span></>,
     puntos: [
-      { t: 'Menos combustible', d: 'El motor eléctrico asiste cuando más consume el auto: al partir y al acelerar.', dato: DATOS.ahorroPct ? `${DATOS.ahorroPct}% menos` : null, que: 'Ahorro esperado' },
+      { t: 'Menos combustible', d: 'Los motores eléctricos asisten cuando más consume el auto: al partir y al acelerar.', dato: DATOS.ahorroPct ? `${DATOS.ahorroPct}% menos` : null, que: 'Ahorro esperado' },
       { t: 'Tu mismo auto', d: 'Sin vender ni endeudarte. El motor original y la tracción delantera quedan como están.' },
       { t: 'Menos emisiones', d: 'Cada litro que no quemas es CO₂ que no sale por el escape.' },
       { t: 'Seguridad intacta', d: 'El freno, el ABS y el control de estabilidad originales siempre mandan sobre el kit.' },
@@ -71,8 +71,8 @@ export function ParaQuien() {
 /* ---------- Cómo funciona: el kit se arma en 3D al bajar, dentro de un visor ---------- */
 const PASOS = [
   { k: 'Tu auto', t: 'Llega tal como es.', d: 'Motor a combustión y tracción delantera, sin cambios. El kit se suma: no reemplaza nada.', piezas: [] as string[], foco: 'combustion' },
-  { k: 'Eje trasero', t: 'Motor eléctrico y frenado regenerativo.', d: 'Asiste al partir y al acelerar, y recupera energía cada vez que frenas.', piezas: ['motor', 'regen'], foco: 'motor' },
-  { k: 'Energía', t: 'Banco de baterías.', d: 'Guarda la energía que recupera el frenado y la entrega al motor eléctrico.', piezas: ['bateria'], foco: 'bateria' },
+  { k: 'Ruedas traseras', t: 'Dos motores en las ruedas.', d: 'Uno en cada rueda trasera. Asisten al partir y al acelerar, y recuperan energía cada vez que frenas.', piezas: ['motor', 'regen'], foco: 'motor' },
+  { k: 'Energía', t: 'Banco de baterías.', d: 'Guarda la energía que recupera el frenado y la entrega a los motores.', piezas: ['bateria'], foco: 'bateria' },
   { k: 'Alta tensión', t: 'Cableado protegido.', d: 'Rutas, fijaciones y protecciones. Se mide la aislación y se revisa con termografía antes de entregar.', piezas: ['cables'], foco: 'cables' },
   { k: 'Inteligencia', t: 'Unidad de control con IA.', d: 'Decide cuándo asistir y corta el torque ante patinaje, falla o sobretemperatura. El freno y el ABS originales siempre mandan.', piezas: ['ecu'], foco: 'ecu' },
   { k: 'Resultado', t: 'Tu auto, ahora híbrido.', d: 'Pruebas previas a la certificación, informe técnico firmado y telemetría para medir el ahorro real.', piezas: [], foco: null },
@@ -171,9 +171,9 @@ export function ComoFunciona() {
 
 /* ---------- Explorador: las piezas del kit en imágenes, una por pestaña ---------- */
 const PIEZAS: { k: string; t: string; d: string; foto: Foto; ajuste: 'cubrir' | 'contener' }[] = [
-  { k: 'Kit completo', t: 'La tecnología se suma.', d: 'Asistencia eléctrica en el eje trasero, banco de baterías bajo el piso y unidad de control. El motor original sigue adelante, como siempre.', foto: FOTOS.kit, ajuste: 'cubrir' },
-  { k: 'Motor trasero', t: 'Tracción eléctrica atrás.', d: 'Un motor eléctrico compacto en el eje trasero. Asiste al partir y al acelerar, y recupera energía cada vez que frenas. No reemplaza al motor delantero.', foto: FOTOS.motor, ajuste: 'contener' },
-  { k: 'Banco de baterías', t: 'Energía bajo el piso.', d: 'Un banco plano de baterías LFP entre ambos ejes. Guarda la energía del frenado; su integración final depende del modelo evaluado en el diagnóstico.', foto: FOTOS.baterias, ajuste: 'contener' },
+  { k: 'Kit completo', t: 'La tecnología se suma.', d: 'Dos motores eléctricos en las ruedas traseras, banco de baterías bajo el piso y unidad de control. El motor original sigue adelante, como siempre.', foto: FOTOS.kit, ajuste: 'cubrir' },
+  { k: 'Motores en las ruedas', t: 'Tracción eléctrica atrás.', d: 'Un motor eléctrico dentro de cada rueda trasera. Asisten al partir y al acelerar, y recuperan energía cada vez que frenas. No reemplazan al motor delantero.', foto: FOTOS.motor, ajuste: 'contener' },
+  { k: 'Banco de baterías', t: 'Energía bajo el piso.', d: 'Un banco plano de baterías de litio-titanato entre ambos ejes. Guarda la energía del frenado; su integración final depende del modelo evaluado en el diagnóstico.', foto: FOTOS.baterias, ajuste: 'contener' },
   { k: 'Unidad de control', t: 'La coordinación del sistema.', d: 'Decide cuándo asistir y corta el torque ante patinaje, falla o sobretemperatura. El freno y el ABS originales siempre mandan.', foto: FOTOS.control, ajuste: 'contener' },
 ]
 export function Explorador() {
