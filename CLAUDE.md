@@ -96,6 +96,14 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   auto 3D con paleta propia en modo claro (ilustración técnica) y cambio de tema en círculo desde el interruptor; todo se
   apaga con movimiento reducido. **El cambio de tema no puede sentirse lento** (Diego, 05-12): círculo de 0,45 s, sin fundidos
   de color en `body` y la clase `.cambiando-tema` apaga toda transición mientras cambia (`aplicarTema` en `comunes.tsx`). Se quitaron códigos de catálogo inventados («LM—001»).
+- **Fluidez en teléfono** (Diego, 05-12: «que sea fluida la experiencia es una de las máximas», sin quitar nada): animaciones en
+  bucle solo con `transform`/`opacity` (nunca `top`, `left`, SMIL ni trazos animados) y en pausa fuera de pantalla
+  (`src/lib/pausar-fuera.ts`, clase `.anim-fuera`); sin `mix-blend-mode` en capas grandes (el grano va sin fusión); desenfoque de
+  fondo solo donde no hay nada moviéndose debajo (en teléfono, la portada y el visor van sin él); lectores de scroll limitados a un
+  cálculo por cuadro y solo cerca de su sección; el pulso de la pieza elegida en 3D se redibuja a unos 20–30 cuadros por segundo.
+  Medido en un teléfono simulado con la CPU 4× más lenta: de ~715 a ~130 recálculos de diseño al recorrer la página, y en reposo la
+  página pasó de 120 recálculos por segundo a casi cero. En iPhone, `whileInView` no funciona en elementos internos de un SVG:
+  se observa el `<svg>` completo (ver `components/plano.tsx`).
 
 **Aprendizaje en Habilita (07-11-2026)**:
 - Lecciones cortas con ejercicios, repaso espaciado, racha y meta diaria; progreso **solo personal, sin rankings** (decisión del equipo).
