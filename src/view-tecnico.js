@@ -81,7 +81,7 @@ VIEWS.ruta = function(){
     h('div', { class:'card', style:'--pad:18px;margin:18px 0' }, trackNiveles(n, e.fechasNivel)),
     h('div', { class:'grid g4 keep2', style:'--g:12px' },
       h('div', { class:'card stack tile-card', style:'--g:8px' }, h('span', { class:'label' }, 'Tu duo', ayuda('Todo el trabajo técnico se hace en pareja: uno ejecuta y el otro es encargado de seguridad.')), e.duo ? frag(h('div', { class:'row nw', style:'gap:10px' }, avatar(e.duo.companero), h('div', { style:'min-width:0' }, h('b', { class:'small' }, e.duo.companero), h('div', { class:'hint' }, 'Nivel ' + e.duo.companeroNivel + ' · desde ' + fechaCorta(e.duo.desde)))), bloqueRotacion(e)) : frag(h('p', { class:'small muted' }, n >= 1 ? 'Sin duo asignado.' : 'Entras a un duo al validar el nivel 1.'), bloqueRotacion(e))),
-      h('div', { class:'card stack tile-card', style:'--g:8px' }, h('span', { class:'label' }, 'Revalidación de seguridad', ayuda('Cada ' + params().revalidacionMeses + ' meses vuelves a demostrar lo esencial de seguridad. El resto de tu nivel no vence.')), rv.estado === 'na' ? h('p', { class:'small muted' }, 'Aplica desde el nivel 1.') : frag(h('b', { class:'h3' }, fechaCorta(rv.vence)), badge(rv.estado === 'vencida' ? 'Vencida' : rv.estado === 'pronto' ? 'Vence ' + relDias(rv.dias) : 'Vigente', rv.estado === 'vencida' ? 'crit' : rv.estado === 'pronto' ? 'warn' : 'ok'))),
+      h('div', { class:'card stack tile-card', style:'--g:8px' }, h('span', { class:'label' }, 'Revalidación de seguridad', ayuda('Cada ' + params().revalidacionMeses + ' meses vuelves a demostrar lo esencial de seguridad. El resto de tu nivel no vence.')), rv.estado === 'na' ? h('p', { class:'small muted' }, 'Aplica desde el nivel 1.') : frag(h('b', { class:'h3' }, fechaCorta(rv.vence)), badge(rv.estado === 'vencida' ? (rv.reprobada ? 'Reprobada' : 'Vencida') : rv.estado === 'pronto' ? 'Vence ' + relDias(rv.dias) : 'Vigente', rv.estado === 'vencida' ? 'crit' : rv.estado === 'pronto' ? 'warn' : 'ok'))),
       credMini,
       h('div', { class:'card stack tile-card', style:'--g:8px' }, h('span', { class:'label' }, 'Bono por avance', ayuda('Se paga por cada nivel que validas en el taller, nunca por la nota de la práctica online.')), (e.bono || []).length ? e.bono.map(b => h('div', { class:'row sb small' }, h('span', null, 'Nivel ' + b.n), h('b', null, b.monto === null ? 'Por definir' : clp(b.monto)))) : h('p', { class:'small muted' }, 'Se gana por nivel validado.'))),
     h('section', { class:'section' }, h('div', { class:'section-h' }, h('h2', { class:'h3' }, 'Lo que vas aprendiendo'), h('span', { class:'hint' }, hecho + ' de ' + COMP.length + ' listas')), niveles),
@@ -97,7 +97,7 @@ function avisosTecnico(){
   if(n >= 1 && e.fechasNivel && e.fechasNivel[n] && diffDays(e.fechasNivel[n], S.hoy) <= 30) out.push({ id:'nivel-' + n, ic:'grad', k:'ok', t:'Validaste el nivel ' + n + ': ' + NIVEL[n].nombre, d:'Tu credencial ya muestra el nivel nuevo.', cred:true });
   if(e.rotacion && e.rotacion.fecha && diffDays(e.rotacion.fecha, S.hoy) <= 30) out.push({ id:'rot-' + e.rotacion.id + '-' + e.rotacion.estado, ic:'duo', k: e.rotacion.estado === 'aprobada' ? 'ok' : 'warn', t:'Tu solicitud de rotación fue ' + (e.rotacion.estado === 'aprobada' ? 'aprobada' : 'rechazada'), d: e.rotacion.respuesta || (e.rotacion.estado === 'aprobada' ? 'El Responsable Técnico te asignará tu nuevo duo.' : 'Sin comentario.'), go:'ruta' });
   const rv = e.revalidacion || {};
-  if(rv.estado === 'vencida' || rv.estado === 'pronto') out.push({ id:'rev-' + rv.vence + '-' + rv.estado, ic:'shield', k: rv.estado === 'vencida' ? 'crit' : 'warn', t: rv.estado === 'vencida' ? 'Tu revalidación de seguridad venció' : 'Tu revalidación de seguridad vence ' + relDias(rv.dias), d:'Fecha: ' + fechaLarga(rv.vence) + '. Repasa los módulos de seguridad.', go:'modulo-N1-1' });
+  if(rv.estado === 'vencida' || rv.estado === 'pronto') out.push({ id:'rev-' + rv.vence + '-' + rv.estado, ic:'shield', k: rv.estado === 'vencida' ? 'crit' : 'warn', t: rv.estado === 'vencida' ? (rv.reprobada ? 'Tu revalidación de seguridad no se aprobó' : 'Tu revalidación de seguridad venció') : 'Tu revalidación de seguridad vence ' + relDias(rv.dias), d:'Fecha: ' + fechaLarga(rv.vence) + '. Repasa los módulos de seguridad.', go:'modulo-N1-1' });
   if(e.suspendidoAT) out.push({ id:'susp', ic:'shieldX', k:'crit', t:'Estás suspendido de alta tensión', d:'Vuelves cuando apruebes la revalidación de seguridad.', go:'ruta' });
   if(e.repetir && e.repetir.length) out.push({ id:'rep-' + e.repetir.join('.'), ic:'refresh', k:'warn', t:'Tienes ' + (e.repetir.length === 1 ? 'un tema' : e.repetir.length + ' temas') + ' por repasar', d: e.repetir.map(temaCorto).join(' · '), go:'modulos' });
   return out;
@@ -129,10 +129,19 @@ function revisarCelebracion(e){
   if(n < 1 || !S.me.id || S.preview) return;
   const key = 'lh-nivel-visto-' + S.me.id;
   let visto;
-  try { if(localStorage.getItem('lh-sin-celebrar')) return; visto = localStorage.getItem(key); localStorage.setItem(key, String(n)); } catch(x){ return; }
+  try { if(localStorage.getItem('lh-sin-celebrar')) return; visto = localStorage.getItem(key); } catch(x){ return; }
   const reciente = e.fechasNivel && e.fechasNivel[n] && diffDays(e.fechasNivel[n], S.hoy) <= 60;
-  if(visto === null ? reciente : Number(visto) < n) setTimeout(() => celebrarNivel(n), 450);
+  if(!(visto === null ? reciente : Number(visto) < n)) return;
+  const quien = S.me.id;
+  /* se muestra medio segundo después: si en ese tiempo cambió la cuenta o la pantalla, no se muestra
+     (antes quedaba encima del inicio de sesión de la demo y tapaba los botones) */
+  setTimeout(() => {
+    if(S.role !== 'tecnico' || S.me.id !== quien || !['ruta','hoy'].includes(parseHash().id)) return;
+    try { localStorage.setItem(key, String(n)); } catch(x){}
+    celebrarNivel(n);
+  }, 450);
 }
+function cerrarCelebracion(){ const c = document.querySelector('.celebra'); if(c){ c.remove(); document.body.style.overflow = ''; } }
 function celebrarNivel(n){
   if(document.querySelector('.celebra')) return;
   const N = NIVEL[n];
@@ -174,7 +183,7 @@ function confeti(canvas){
 
 /* ---------- credencial digital con QR ---------- */
 function payloadCredencial(e){ return 'LUMINE HABILITA|' + e.credencial + '|N' + (e.nivel || 0) + '|' + String(e.nombre || '').slice(0, 40) + '|' + ((e.revalidacion || {}).vence || ''); }
-function estadoCredencial(e){ const rv = e.revalidacion || {}; return e.suspendidoAT ? ['Alta tensión suspendida','crit'] : rv.estado === 'vencida' ? ['Revalidación vencida','crit'] : ['Vigente','ok']; }
+function estadoCredencial(e){ const rv = e.revalidacion || {}; return e.suspendidoAT ? ['Alta tensión suspendida','crit'] : rv.estado === 'vencida' ? [rv.reprobada ? 'Revalidación reprobada' : 'Revalidación vencida','crit'] : ['Vigente','ok']; }
 function abrirCredencial(){
   const e = miExp(); if(!e) return;
   openSheet('Tu credencial', () => credencialCard(e));
@@ -414,8 +423,9 @@ VIEWS.modulo = function(mid){
     return page(head, comps.length ? h('div', { class:'stack', style:'--g:6px;margin-bottom:22px' }, h('span', { class:'label' }, 'Lo que aprendes aquí'), comps) : null,
       h('div', { class:'stack', style:'--g:12px' }, emptyState('file', 'Contenido en preparación', 'El Responsable Técnico puede cargarlo desde Ajustes › Contenido. Mientras, repásalo con tu formador y márcalo como revisado.'), h('div', { class:'row', style:'justify-content:center' }, revisar)), navMod);
   }
-  const tienePractica = !!(ct.reglas || ct.escenarios);
-  const pasos = [['aprende', 'Aprende', 'book']].concat(tienePractica ? [['practica', 'Practica', 'play']] : []).concat(ct.practica && ct.practica.length ? [['rinde', 'Rinde la práctica', 'list']] : []);
+  const conLecciones = !!(LECCIONES[mid] && LECCIONES[mid].length);
+  const tienePractica = !conLecciones && !!(ct.reglas || ct.escenarios);
+  const pasos = [['aprende', conLecciones ? 'Lecciones' : 'Aprende', 'book']].concat(tienePractica ? [['practica', 'Practica', 'play']] : []).concat(ct.practica && ct.practica.length ? [['rinde', 'Rinde la práctica', 'list']] : []);
   const st = ui('mod-' + mid, { paso:'aprende' });
   if(!pasos.some(x => x[0] === st.paso)) st.paso = 'aprende';
   const pst = UI['prac-' + mid];
@@ -433,7 +443,17 @@ VIEWS.modulo = function(mid){
     const b = h('button', { type:'button', role:'tab', class:'modstep' + (st.paso === v ? ' on' : ''), 'aria-selected': st.paso === v ? 'true' : 'false' }, h('i', null, String(i + 1)), icon(ic, 's16'), l);
     b.addEventListener('click', () => irA(v)); return b; }));
   let cuerpo;
-  if(st.paso === 'aprende'){
+  if(st.paso === 'aprende' && conLecciones){
+    const sig = pasos[1];
+    const hechas = LECCIONES[mid].filter(l => leccionHecha(l.id)).length;
+    cuerpo = h('div', { class:'stack', style:'--g:20px' },
+      h('div', { class:'mod-avance' }, h('div', { class:'row sb' }, h('span', { class:'lbl' }, 'Tu avance en el módulo'), h('span', { class:'small num' }, hechas + ' de ' + LECCIONES[mid].length + ' lecciones')), h('div', { class:'barra' }, h('i', { style:'width:' + Math.round(100 * hechas / LECCIONES[mid].length) + '%' }))),
+      caminoLecciones(mid),
+      comps.length ? h('details', { class:'mod-comps' }, h('summary', null, 'Competencias que trabaja este módulo (' + comps.length + ')'), h('div', { class:'stack', style:'--g:6px;margin-top:10px' }, comps)) : null,
+      modPiezas(mid).length ? h('div', { class:'lab-link' }, h('span', { class:'ll-ic' }, icon('cube', 's20')), h('div', { class:'stack', style:'--g:6px' }, h('b', { class:'small' }, 'Míralo en el laboratorio 3D'), h('div', { class:'tag-row' }, modPiezas(mid).map(p => h('a', { class:'badge info', href:'#laboratorio-' + p.id }, p.n))))) : null,
+      fuentesModulo(mid),
+      sig ? h('div', { class:'row sb' }, h('span', { class:'small ink2' }, 'Cuando termines las lecciones, rinde la práctica: te da derecho a presentarte a la validación.'), btn('Seguir: ' + sig[1], { kind:'ghost', icon:'arrowRight', onClick: () => irA(sig[0]) })) : null);
+  } else if(st.paso === 'aprende'){
     const sig = pasos[1];
     cuerpo = h('div', { class:'stack', style:'--g:16px' },
       m.ic ? notice('info', 'lock', h('b', null, 'La biblioteca de calibraciones no se guarda en la plataforma. '), 'Este módulo enseña a cargarlas y registrarlas; lo enseña y lo valida Ingeniería de Calibración.') : null,

@@ -70,7 +70,7 @@ function nivelacionPorJornada(jornada){
   return Object.keys(jornada.basico).filter(a => jornada.basico[a] === 'nivelar');
 }
 function nivelacionFinal(persona, params){
-  const u = (params && params.umbralFund) || PARAMS_DEF.umbralFund;
+  const u = numParam(params && params.umbralFund, PARAMS_DEF.umbralFund);
   const areas = uniq([...nivelacionPorFundamentos(persona.fundamentos, u), ...nivelacionPorJornada(persona.jornada)]);
   return ['electrica','mecanica','electronica'].filter(a => areas.includes(a)).map(a => AREA_NIV[a]);
 }
@@ -207,9 +207,17 @@ function moduloDesbloqueado(m, persona){
 
 /* ---------- revalidación del core de seguridad ---------- */
 function revalidacion(persona, params, hoy){
-  const meses = Number((params && params.revalidacionMeses) || PARAMS_DEF.revalidacionMeses);
+  const meses = numParam(params && params.revalidacionMeses, PARAMS_DEF.revalidacionMeses);
   if(!persona || (persona.nivel || 0) < 1 || persona.etapa !== 'tecnico') return { estado:'na', vence:null, dias:null };
   const p = persona.pauta || {};
+  /* Una revalidación reprobada deja al técnico sin vigencia hasta que apruebe otra, aunque el plazo no se haya
+     cumplido: sus ítems reprobados ya no cuentan y los aprobados no pueden renovar el reloj por sí solos. */
+  const revs = Object.values(persona.historial || {}).filter(h => h && h.tipo === 'REV' && fechaValida(h.fecha))
+    .sort((a, b) => byCode(a.fecha, b.fecha) || ((a.intento || 0) - (b.intento || 0)));
+  const ultima = revs[revs.length - 1];
+  if(ultima && !ultima.aprobado){
+    return { estado:'vencida', reprobada:true, vence: ultima.fecha, dias: diffDays(hoy || hoyISO(), ultima.fecha), base: ultima.fecha };
+  }
   const fechas = CORE_SEG.filter(c => C[c].n <= persona.nivel && p[c] && p[c].r === 's' && p[c].t).map(c => p[c].t).sort();
   if(!fechas.length) return { estado:'na', vence:null, dias:null };
   const vence = addMonths(fechas[0], meses);
@@ -301,7 +309,7 @@ function alertas(ctx){
   for(const p of activos(personas)){
     if(!duoActivoDe(p.id, duos) && (p.nivel || 0) >= 1) out.push({ s:'warn', t: p.nombre + ' no tiene duo', d:'Todo el trabajo técnico se hace en duos fijos (D12).', ref:{ tipo:'persona', id:p.id } });
     const rv = revalidacion(p, params, hoy);
-    if(rv.estado === 'vencida') out.push({ s:'crit', t:'Revalidación de seguridad vencida: ' + p.nombre, d:'Venció el ' + fechaLarga(rv.vence) + '. Solo el core de seguridad se revalida.', ref:{ tipo:'persona', id:p.id }, accion:'REV' });
+    if(rv.estado === 'vencida') out.push({ s:'crit', t:(rv.reprobada ? 'Revalidación de seguridad reprobada: ' : 'Revalidación de seguridad vencida: ') + p.nombre, d:(rv.reprobada ? 'Reprobó el ' + fechaLarga(rv.vence) + ' y no tiene vigencia hasta aprobar otra.' : 'Venció el ' + fechaLarga(rv.vence) + '.') + ' Solo el core de seguridad se revalida.', ref:{ tipo:'persona', id:p.id }, accion:'REV' });
     else if(rv.estado === 'pronto') out.push({ s:'warn', t:'Revalidación de seguridad por vencer: ' + p.nombre, d:'Vence el ' + fechaLarga(rv.vence) + ' (en ' + rv.dias + ' días).', ref:{ tipo:'persona', id:p.id }, accion:'REV' });
     if(p.suspendidoAT) out.push({ s:'crit', t: p.nombre + ' suspendido de alta tensión', d:'Tuvo un incidente grave. Vuelve a trabajar con alta tensión cuando apruebe la revalidación del core de seguridad.', ref:{ tipo:'persona', id:p.id }, accion:'REV' });
   }
@@ -435,7 +443,15 @@ function indicadores(ctx){
   res.fallas = { total: gar.filter(r => r.atribuible).length, casos: gar.length, porTecnico: tecnicos.map(p => ({ id:p.id, l:p.nombre, v: porTec[p.id] || 0 })).sort((a,b) => b.v - a.v || byCode(a.l, b.l)) };
 
   // 8. Rotación de técnicos habilitados (nivel 3 o 4)
-  const hab = personas.filter(p => (p.etapa === 'tecnico' && (p.nivel || 0) >= 3) || (p.etapa === 'salio' && p.salida && (p.salida.nivel || 0) >= 3));
+  /* Denominador: habilitados (nivel 3 o 4) que estaban en la empresa durante el período. Quien salió antes
+     de 'desde' ya no cuenta; quien se habilitó después de 'hasta' todavía no. */
+  const hab = personas.filter(p => {
+    const f3 = p.fechasNivel && (p.fechasNivel[3] || p.fechasNivel[4]);
+    if(f3 && hasta && f3 > hasta) return false;
+    if(p.etapa === 'tecnico') return (p.nivel || 0) >= 3;
+    if(p.etapa === 'salio') return !!(p.salida && (p.salida.nivel || 0) >= 3 && !(desde && p.salida.fecha && p.salida.fecha < desde));
+    return false;
+  });
   const salidos = hab.filter(p => p.etapa === 'salio' && inP(p.salida.fecha));
   res.rotacion = { salidos: salidos.length, total: hab.length, pct: hab.length ? Math.round(100 * salidos.length / hab.length) : null };
 
@@ -478,6 +494,68 @@ function barajar(arr, seed){ const a = arr.slice(); const r = rng(seed); for(let
 function armarIntento(banco, n, seed){
   const idx = barajar(banco.map((_, i) => i), seed).slice(0, Math.min(n || banco.length, banco.length));
   return idx.map((qi, k) => ({ qi, orden: barajar(banco[qi].o.map((_, j) => j), seed + 7919 * (k + 1)) }));
+}
+
+/* ---------- aprendizaje: dominio, repaso espaciado, racha y puntos ----------
+   Cada ejercicio con 'id' es un ítem de repaso con una caja de Leitner (1 a 5). Acertar con seguridad
+   sube una caja; acertar dudando la mantiene (se sabe, pero no firme); fallar la devuelve a la 1.
+   La caja fija cuándo vuelve: así se repasa justo antes de olvidar (práctica espaciada). */
+const CAJAS_DIAS = [0, 1, 3, 7, 16, 35];
+const META_DIARIA_DEF = 20;
+function repasarItem(it, correcto, seguro, hoy){
+  const prev = it || {};
+  const cajaPrev = prev.caja || 0;
+  let caja;
+  if(!correcto) caja = 1;
+  else if(seguro === false) caja = Math.max(1, cajaPrev);
+  else caja = Math.min(5, cajaPrev + 1);
+  const out = { caja, prox: addDays(hoy, CAJAS_DIAS[caja]), ok: (prev.ok || 0) + (correcto ? 1 : 0), mal: (prev.mal || 0) + (correcto ? 0 : 1), ult: hoy };
+  // un error dicho con seguridad es el más peligroso en seguridad: queda marcado hasta acertarlo con seguridad
+  if(!correcto && seguro === true) out.errorSeguro = true;
+  else if(correcto && seguro !== false) out.errorSeguro = false;
+  else if(prev.errorSeguro) out.errorSeguro = true;
+  return out;
+}
+/* Dominio de una competencia de 0 a 100: promedio de las cajas de sus ítems vistos.
+   Un ítem vencido pesa la mitad: el dominio se desgasta si no se repasa. */
+function dominioCompetencia(c, items, catalogo, hoy){
+  const ids = Object.keys(catalogo || {}).filter(id => catalogo[id] === c);
+  if(!ids.length) return { pct:null, vistos:0, total:0, vencidos:0 };
+  let suma = 0, vistos = 0, vencidos = 0;
+  for(const id of ids){
+    const it = items && items[id]; if(!it) continue;
+    vistos++;
+    const venc = it.prox && it.prox <= hoy;
+    if(venc) vencidos++;
+    suma += (it.caja || 0) / 5 * (venc ? 0.5 : 1);
+  }
+  return { pct: Math.round(100 * suma / ids.length), vistos, total: ids.length, vencidos };
+}
+function itemsPorRepasar(items, hoy, max){
+  return Object.keys(items || {}).filter(id => items[id].prox && items[id].prox <= hoy)
+    .sort((a, b) => (items[b].errorSeguro ? 1 : 0) - (items[a].errorSeguro ? 1 : 0) || (items[a].caja || 0) - (items[b].caja || 0) || byCode(items[a].prox, items[b].prox) || byCode(a, b))
+    .slice(0, max || 8);
+}
+/* Racha: días seguidos con práctica, terminando hoy o ayer (si hoy aún no practica, la racha sigue viva). */
+function racha(dias, hoy){
+  const d = dias || {};
+  const activo = f => (d[f] || 0) > 0;
+  let cur = activo(hoy) ? hoy : addDays(hoy, -1);
+  if(!activo(cur)) return { n:0, hoy:false };
+  let n = 0;
+  while(activo(cur)){ n++; cur = addDays(cur, -1); }
+  return { n, hoy: activo(hoy) };
+}
+/* Puntos de una lección: 10 por terminarla, 2 por cada acierto al primer intento y 5 si no hubo errores. */
+function puntosLeccion(res){
+  const r = res || {};
+  return 10 + 2 * (r.aciertos || 0) + ((r.total || 0) > 0 && r.aciertos === r.total ? 5 : 0);
+}
+function metaDelDia(aprende, hoy){
+  const a = aprende || {};
+  const meta = Number(a.meta) > 0 ? Number(a.meta) : META_DIARIA_DEF;
+  const hecho = (a.dias && a.dias[hoy]) || 0;
+  return { meta, hecho, pct: clamp(Math.round(100 * hecho / meta), 0, 100), cumplida: hecho >= meta };
 }
 
 /* ---------- módulos: contenido efectivo y navegación ---------- */
@@ -534,15 +612,18 @@ function revisarConsistencia(c){
   const P = Object.fromEntries(personas.map(p => [p.id, p]));
   const out = [];
   for(const d of duos.filter(x => x.activo)){
-    for(const pid of [d.a, d.b]){
-      const p = P[pid];
-      if(!p) out.push({ id:'duo-huerfano-' + d.id, t:'Duo activo con un integrante que ya no existe', ref:d.id, fix:{ tipo:'cerrarDuo', did:d.id } });
-      else if(p.etapa !== 'tecnico') out.push({ id:'duo-salio-' + d.id, t:'Duo activo con ' + p.nombre + ', que ya no es técnico activo', ref:d.id, fix:{ tipo:'cerrarDuo', did:d.id } });
-    }
+    /* un solo aviso por duo: los dos integrantes pueden fallar a la vez y el arreglo es el mismo (cerrarlo) */
+    const fuera = [d.a, d.b].map(pid => P[pid]).find(p => p && p.etapa !== 'tecnico');
+    if([d.a, d.b].some(pid => !P[pid])) out.push({ id:'duo-huerfano-' + d.id, t:'Duo activo con un integrante que ya no existe', ref:d.id, fix:{ tipo:'cerrarDuo', did:d.id } });
+    else if(fuera) out.push({ id:'duo-salio-' + d.id, t:'Duo activo con ' + fuera.nombre + ', que ya no es técnico activo', ref:d.id, fix:{ tipo:'cerrarDuo', did:d.id } });
   }
   const vistos = {};
   for(const d of duos.filter(x => x.activo)) for(const pid of [d.a, d.b]){ if(vistos[pid]) out.push({ id:'duo-doble-' + pid, t:((P[pid] || {}).nombre || pid) + ' aparece en dos duos activos', ref:pid, fix:null }); vistos[pid] = true; }
   for(const s of sesiones){
+    if(s.estado === 'abierta' && s.tipo !== 'JT'){
+      const p = P[s.pid];
+      if(p && p.etapa !== 'tecnico') out.push({ id:'ses-no-tec-' + s.id, t:'Validación abierta de ' + p.nombre + ', que ya no es técnico activo', ref:s.id, fix:{ tipo:'anularSesion', sid:s.id } });
+    }
     if(s.estado === 'cerrada' && s.tipo !== 'JT'){
       const p = P[s.pid];
       if(p && !Object.values(p.historial || {}).some(h => h.sid === s.id)) out.push({ id:'ses-sin-hist-' + s.id, t:'Validación cerrada sin registro en el historial de ' + p.nombre, ref:s.id, fix:{ tipo:'reabrirSesion', sid:s.id } });

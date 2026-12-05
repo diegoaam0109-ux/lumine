@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumine Motors · Defensa final · Guion</title>
+<style>
+@font-face{font-family:'Archivo';font-weight:400;src:url(fuentes/Archivo-Regular.ttf) format('truetype')}
+@font-face{font-family:'Archivo';font-weight:700;src:url(fuentes/Archivo-Bold.ttf) format('truetype')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff !important;color:#111}
+body{font:400 19px/1.7 Archivo,Arial,sans-serif;padding:32px 18px 80px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:26px;line-height:1.3}
+.resumen{margin-top:8px;color:#333}
+.resumen p+p{margin-top:4px}
+.como{margin-top:14px;padding:12px 14px;border:1px solid #bbb;font-size:16px;line-height:1.5}
+.cambio{margin-top:34px;padding:8px 12px;background:#111;color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:17px}
+.lam{padding:16px 0 18px;border-bottom:1px solid #ccc}
+.cab{display:flex;gap:10px;align-items:baseline;font-size:16px;color:#444}
+.cab .n{font-weight:700;color:#111;min-width:34px}
+.cab .tit{flex:1}
+.cab .t{white-space:nowrap}
+.lam p{margin-top:8px}
+.clic{font-weight:700;white-space:nowrap}
+.pausa,.escena{font-style:italic;color:#555}
+.voz{font-weight:700}
+h2{margin-top:44px;font-size:22px;padding-bottom:6px;border-bottom:2px solid #111}
+.lista li{list-style:none;padding:10px 0;border-bottom:1px solid #ccc}
+.lista .q{font-weight:700}
+.lista small{display:block;color:#555;font-size:15px}
+@media (max-width:600px){body{font-size:18px}.cab{flex-wrap:wrap}}
+@media print{
+  @page{size:A4;margin:16mm 17mm 18mm}
+  body{padding:0;font-size:13.5pt;line-height:1.6}
+  main{max-width:none}
+  .cab{break-after:avoid}
+  .lam p{orphans:3;widows:3}
+  .cambio{break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}.lista li{break-inside:avoid}
+}
+</style></head>
+<body><main id="guion"></main>
+<script src="deck-data.js"></script>
+<script>
+/* Guion para ensayar: se lee de arriba abajo. Sale de deck-data.js, que arma generador/guion.py. */
+(function () {
+  const D = window.DECK, m = document.getElementById('guion');
+  const main = D.slides.slice(0, D.mainSlides);
+  const mmss = x => Math.floor(x / 60) + ':' + String(Math.round(x % 60)).padStart(2, '0');
+  const t = {}; let total = 0;
+  main.forEach(s => { const tu = s.turnos || {[s.who]: s.sec || 0}; for (const k in tu) t[k] = (t[k] || 0) + tu[k]; total += s.sec || 0; });
+  const quien = w => /·/.test(w) ? 'Los tres' : w;
+  const tramos = {};
+  main.forEach((s, i) => { const q = quien(s.who); if (q === 'Los tres') return; (tramos[q] = tramos[q] || []).push(i + 1); });
+  const rangos = arr => { const r = []; arr.forEach(n => { const u = r[r.length - 1]; if (u && u[1] === n - 1) u[1] = n; else r.push([n, n]); });
+    return r.map(([a, b]) => a === b ? a : (b === a + 1 ? a + ' y ' + b : a + ' a ' + b)).join(', '); };
+  // Texto simple: sin subrayados ni barras; el clic y la pausa a la vista.
+  const limpio = p => p
+    .replace(/<b>(\w+):<\/b>\s*/g, (x, n) => '<span class="voz">' + n.toUpperCase() + ':</span> ')
+    .replace(/<\/?u>/g, '')
+    .replace(/\[PAUSA[^\]]*\]/g, '<span class="pausa">(pausa)</span>')
+    .replace(/\[Clic[^\]]*\]/g, '<span class="clic">▶ CLIC</span>')
+    .replace(/\[([^\]]+)\]\s*/g, '<span class="escena">($1)</span> ')
+    .replace(/ \/ /g, ' ');
+
+  let h = '<h1>Guion · Defensa final de Lumine Motors</h1><div class="resumen"><p>Total estimado a 130 palabras por minuto: <b>' + mmss(total) + '</b> (máximo 20 minutos).</p>' +
+    ['Diego', 'Torres', 'Lukas'].map(o => '<p>' + o + ': ' + mmss(t[o] || 0) + ' (láminas ' + rangos(tramos[o] || []) + ' y la conclusión)</p>').join('') + '</div>' +
+    '<p class="como">Cómo leerlo: cada bloque es una lámina. <span class="clic">▶ CLIC</span> marca cuándo avanzar dentro de la lámina. ' +
+    '<span class="pausa">(pausa)</span> es un silencio corto después de un dato. Las cifras exactas están en pantalla; se dicen redondeadas.</p>';
+  let antes = '';
+  main.forEach((s, i) => {
+    const q = quien(s.who);
+    if (q !== antes) { h += '<div class="cambio">Habla ' + (q === 'Los tres' ? 'cada uno su parte' : q) + '</div>'; antes = q; }
+    const g = s.guion && s.guion.length ? s.guion : [s.notes];
+    h += '<div class="lam"><div class="cab"><span class="n">' + (i + 1) + '</span><span class="tit">' + s.title.replace(/^(Portada|Cierre): /, '') + '</span><span class="t">' + mmss(s.sec) + '</span></div>' +
+      g.map(p => '<p>' + limpio(p) + '</p>').join('') + '</div>';
+  });
+  if (D.recorte) {
+    let ac = 0;
+    h += '<h2>Si nos piden acortar</h2><p class="resumen">Saltar estas láminas, en este orden:</p><ul class="lista">' +
+      D.recorte.map(x => { ac += x.sec; return '<li>Lámina ' + x.n + ': ' + x.title + '<small>Ahorra ' + x.sec + ' s (total ' + mmss(ac) + '). ' + x.motivo + '.</small></li>'; }).join('') + '</ul>';
+  }
+  if (D.preguntas) h += '<h2>Preguntas difíciles</h2><ul class="lista">' +
+    D.preguntas.map(x => '<li><p class="q">' + x.pregunta + '</p><p><b>' + x.quien + ':</b> ' + x.respuesta + '</p><small>Respaldo: anexo ' + x.anexo + ' (tecla P).</small></li>').join('') + '</ul>';
+  if (D.tipo) {
+    h += '<h2>Preguntas tipo de la comisión: qué anexo abrir</h2><p class="resumen">Números del cuestionario de preguntas tipo de Integrador II. Con la tecla P se busca el anexo por palabra.</p><ul class="lista">';
+    let area = '';
+    D.tipo.forEach(x => { if (x.area !== area) { h += '<li class="q" style="border-bottom:2px solid #111;padding-top:18px">' + x.area + '</li>'; area = x.area; }
+      h += '<li>Preguntas ' + x.n + ': ' + x.tema + ' <b>→ ' + x.anexo + '</b></li>'; });
+    h += '</ul>';
+  }
+  m.innerHTML = h;
+})();
+</script>
+</body></html>

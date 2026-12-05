@@ -23,6 +23,9 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
   de instalación, WhatsApp, correo: todos `null` en `ventas/src/lib/datos.ts`); desde el 05-12-2026 el equipo pidió quitar
   las marcas «Por confirmar» y el relleno. En presentaciones e informes, lo pendiente se sigue marcando. Normas o cifras sin
   fuente: no van.
+- **Ninguna crítica u observación se da por cierta sin contrastarla** (Diego, 29-11), venga del equipo, de un compañero o de
+  Claude: primero contra la guía de Brito, su retroalimentación y las decisiones ya tomadas (abajo). Si choca, se dice y se
+  propone una salida antes de cambiar nada. Ejemplo: sacar la segmentación de la lámina 4 parecía correcto, pero la guía la pide ahí.
 - Tienes autorización amplia para mejorar diseño y experiencia ("te autorizo a hacer todo, mándate"), pero las decisiones
   de negocio abiertas (abajo) se preguntan.
 - **Al terminar un bloque de trabajo**: actualiza los artefactos publicados **y** entrega el código base actualizado
@@ -47,6 +50,7 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 | `entrega3/`, `entrega4/` | **Trabajo final de IA aplicada** (UNAB, Grupo 1, NRC 4153): estimador de ahorro con IA, prototipo, informe técnico del modelo matemático y revisión cruzada con varias IA. | Pasos para reproducir en `entrega3/README.md`; resultados de la Entrega 4 en `entrega4/Resultados_mejoras_modelo_E4.md`. |
 | `material-ia/` | **Plan de material visual con IA**: imágenes y fotogramas en ChatGPT (blanco y negro) y cuatro tomas héroe en Higgsfield para un film de marca de 30 s, con referencias numeradas y paleta. | `python3 material-ia/construir.py` arma `plan-higgsfield.html` desde la plantilla. Lo que llegue se integra en página, láminas, pitch y TikTok. |
 | `videos/` | **Videos** (Remotion): comercial de 20 s (lámina 8), Lumine Habilita de 18 s (lámina 14) y «El kit, para el curioso» vertical con narración; MP4 y portadas en `salida/`. | `bash render.sh [Tiktok]`; `npm run studio`; narración en `narracion/`. Detalle en `NOTA_PRODUCCION.md`. |
+| `lumine-presentaciones/` | **Sitio de presentaciones** (GitHub Pages): motor propio `engine/` (orador, lupa, láser, anexos con P, sin red), Fase 3, Fase 4, IA aplicada y `defensa/` (defensa final publicada; contenido en `defensa/generador/armar.py`, conceptos descartados en `defensa/conceptos/`). | Pruebas en `engine/tests/` con un servidor en el puerto 8765. Ver `lumine-presentaciones/README.md`. |
 | `fase-3/` | **Presentación de la Fase 3** de Integrador II: Taller de Empresas (ICMA 1001, Grupo 1, profesor Roberto Brito): Capítulo III, Plan de Marketing, Operaciones y RR.HH. | Generador propio copiado del de Control de Gestión: `generador/deck.js` + `guion.js` + `render.sh` (también en Git Bash para Windows). El informe .docx no se sube. |
 
 
@@ -54,7 +58,8 @@ la app de capacitación y la página comercial (chat "A") y la presentación de 
 
 | Qué | Link | Se publica desde |
 |---|---|---|
-| Página comercial | https://claude.ai/artifact/XGpgpuDtxJvtiAjbRDwJ2o | `ventas/dist-artefacto/index.html` |
+| **Página comercial (link oficial)** | https://diegoaam0109-ux.github.io/lumine/ventas/ | GitHub Pages: se publica sola al entrar a `main` (`.github/workflows/pages.yml`, `npm run build -- --base=./`). **Todo cambio de la página tiene que llegar a `main`**; el QR de la presentación apunta aquí. |
+| Página comercial (copia en Claude) | https://claude.ai/artifact/XGpgpuDtxJvtiAjbRDwJ2o | `ventas/dist-artefacto/index.html` |
 | Lumine Habilita (demo) | https://claude.ai/artifact/JpdUMVYztFtjQYkcAehELb | `dist/lumine-habilita-demo.html` |
 | Lumine Habilita (real) | https://claude.ai/artifact/KrYbLr84sVrfJoRT2wvhP9 | `dist/lumine-habilita.html` (capacidades `db` con `DB_RULES`, `user` con `profile`, `downloads`) |
 | Guion de la presentación | https://claude.ai/code/artifact/e0db2f29-05e7-42d1-b4a7-9cfcb5d1741b | documento editable |
@@ -89,6 +94,13 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   opacidad** (el texto siempre legible). Portada con escaneo (el auto entra en gris y una línea celeste lo revela en rayos X),
   auto 3D con paleta propia en modo claro (ilustración técnica) y cambio de tema en círculo desde el interruptor; todo se
   apaga con movimiento reducido. Se quitaron códigos de catálogo inventados («LM—001»).
+
+**Aprendizaje en Habilita (07-11-2026)**:
+- Lecciones cortas con ejercicios, repaso espaciado, racha y meta diaria; progreso **solo personal, sin rankings** (decisión del equipo).
+- Modo claro **«papel académico»** (elegido frente a «blanco técnico»); el oscuro sigue siendo el de la marca.
+- Toda pieza de contenido cita su fuente con estado; la base es `reports/Fuentes para Lumine Habilita.md`.
+- La certificación sigue presencial; la práctica en línea es para aprender (dos carriles, como recomiendan TEQSA y la QAA).
+- Etapa 1 hecha en «Seguridad del kit · parte 1» (`src/data-lecciones.js`, `src/view-aprende.js`); faltan los otros 12 módulos.
 
 **Presentación de Control de Gestión**:
 - Máximo 15 minutos: 16 diapositivas + 9 de anexo para preguntas. Los tres hablan lo mismo (~500 palabras, ~4 min c/u):
@@ -179,6 +191,119 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   `<Imagen>` muestran la versión clara solo en modo claro (CSS `.foto-clara`/`.foto-oscura`). Las secciones con foto clara ya no
   usan `escena-oscura`; la foto de flotas no tiene versión clara y sigue oscura. Motor, baterías y control se recortaron de C3.
 - Pendientes de material: F1–F3, N1 y las tomas H1–H4 en Higgsfield. Revisar si la prueba permite uso comercial.
+**Defensa final de Integrador II (28-11-2026)**:
+- Concepto **Ruta 213** (elegido frente a «Plano vivo»): el colectivo de referencia avanza por una ruta de 213 km; sistema
+  tipográfico de la Fase 4 (Michroma + acento en itálica); blanco para evidencia y análisis, negro para resultado y decisión.
+- 20 minutos: abre Diego, sigue Lukas y pasa a Torres; Torres Fases 1–2 e inicio de Fase 3; Diego núcleo de Fase 3; Lukas
+  cierre de Fase 3 y Fase 4; concluyen Lukas, Torres y Diego; cierre «Lumine Motors · Tu mismo auto, ahora híbrido».
+- Fuente única: el informe final (no se sube). El kit lleva **dos motores en las ruedas traseras** y batería de
+  **litio-titanato de 2,14 kWh** (prevalece sobre la identidad anterior). Los cinco expertos van con foto, nombre y cargo,
+  también en el repositorio (`defensa/expertos/`): autorizaron su identificación y las fotos son públicas (Diego, 28-11).
+  Gómez Sotta (30-11) va con dos logos, UNAB y Santo Tomás, como única excepción: tiene ambos cargos vigentes (docente UNAB desde
+  2022, coordinador nacional de innovación y emprendimiento en Santo Tomás desde 2025); el informe lo nombra como académico UNAB.
+  En las fichas, la UNAB va con su emblema solo (`unab-emblema.png`), sin el texto que se cortaba en el círculo.
+- Pulido visual (28-11): portada del concepto «Banco de pruebas» (auto en rayos X y curva de consumo que se dibuja), fondo con
+  rejilla como la Fase 4 y una cifra o un gráfico que llena cada lámina. Imágenes del socio en `defensa/img/` (seis de trece).
+- Fuentes al pie (Diego, 28-11): solo la cita, como en las tablas del informe (autores, instituciones, «elaboración propia»,
+  «libro de cálculo del proyecto»), más la marca de supuesto o simulación si corresponde. **Nunca «informe final» como fuente** ni
+  explicaciones de método en el pie. El FODA cierra con los tres temas del cruce (Tabla 2.6), no con «fijar el precio».
+- Guía del profesor (Orientaciones académicas Fases 1, 2 y 3): fuentes con su formato, «Fuente: INE (2025). Título.»,
+  «Fuente: Elaboración propia con base en…», «Fuente: Encuesta del equipo, n = 196, 2026», «Fuente: Entrevistas a expertos, 2026»;
+  siglas explicadas la primera vez; beneficios y no características en la propuesta de valor; competidores con 3 a 5 atributos y una
+  frase de diferenciación; el contexto cierra con una frase que interpreta los datos.
+- La plataforma comercial y Lumine Habilita van en la defensa (aunque la guía no las pida, funcionaron en la Fase 3) como
+  **resultado** de la estrategia comercial (lámina 25, la dice Diego) y de la estrategia de personas (lámina 29, la dice Lukas),
+  con los videos de la Fase 3 (`fase3/video/pagina.mp4`, `habilita.mp4`) sobre la lámina y un QR a cada demo publicada.
+- Sensibilidad en barras (cuánto mueve el VAN cada variable); la tabla de colores quedó en el anexo A16. Sin nombres de los
+  expositores en la conclusión. Cierre centrado con el logo, «ahora híbrido.» con resplandor y los autos del segmento.
+- Guion oral en `defensa/generador/guion.py` (fuente única de las notas), con la skill `guion-defensa-grupal` como referencia:
+  apertura con gancho (dato del colectivo) antes del saludo, relevos sin «te paso la palabra», cifras habladas como magnitud
+  (la exacta va en pantalla), marcas «/», [PAUSA 1.5s], [Clic: …] y subrayado para el énfasis (sin negritas), versión recortable y
+  preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
+  Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
+  de la 29 a la 41, conclusión de los tres y cierre: 20:02 calculado (Diego 7:00, Torres 6:38, Lukas 6:24); en el ensayo con Brito duró unos 17 minutos, así que el equipo decidió no recortar (01-12). Pasada con `revisar-tics-ia`.
+  Apertura (Diego, 29-11; ajustada el 05-12): gancho de pregunta y respuesta, «¿Qué puede hacer quien depende de su auto cuando la
+  bencina sube 370 pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
+  Arranque amplio (Brito, práctica del 05-12: «arrancamos de golpe con el uso laboral» y parecía decidido antes de la investigación):
+  la portada y la lámina 3 hablan de quien usa su auto a diario («Quien usa su auto a diario paga cada alza sin alternativa»:
+  20 meses de ingreso por el eléctrico más barato y parque de 9,4 a 11,9 años); el uso laboral (162.780) aparece recién en la
+  lámina 4 como respuesta a «¿quién maneja tanto?», igual que en el informe («por kilometraje, el segmento de entrada es el uso
+  laboral») y donde la guía (slide 4) pide el segmento. Torres pasa a 6:53 y Lukas a 6:26 (total 20:19).
+  Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
+  («Cuanto más se maneja, más pesa cada alza») muestra el gasto según km diarios (Tabla A8.1) con la parte que sumó el alza, y el
+  ahorro de la lámina 6 va como rango (120 a 213 km). La tabla completa está en el anexo A42.
+  El guion (`guion.html` y su PDF) es para ensayar, no para lucir (Diego, 29-11): una columna en blanco y negro, letra grande, un
+  bloque por lámina con quién habla, «▶ CLIC» y «(pausa)» a la vista, sin subrayados ni colores; al final, qué saltar si piden
+  acortar, las preguntas difíciles y qué anexo abrir para cada pregunta tipo.
+- Anexos de apoyo (29-11): 25 nuevos (A17 a A41) para el «Cuestionario de preguntas tipo» de Integrador II, en
+  `defensa/generador/anexos_extra.py`, solo con tablas del informe; índice por área (Estrategia e investigación, Plan comercial,
+  Operación y personas, Números) y `PREGUNTAS_TIPO` dice qué anexo responde cada pregunta.
+- Figuras del informe (29-11, zip del equipo en Full HD): organigrama, operación año a año, kit en vista superior, mapa
+  estratégico, puesta en marcha, flujo operacional (dividido en dos mitades), Ansoff, posicionamiento y Canvas, en
+  `defensa/img/anexos/`, como anexos A43 a A51 a pantalla completa. El organigrama también va en la lámina 28 de recursos
+  humanos, porque la guía del profesor lo pide en esa lámina.
+- Control contra la guía (29-11): la lámina 13 dice las tres conclusiones de las Fases 1 y 2 («ya concluimos») antes de las
+  preguntas abiertas; la Carta Gantt (30) muestra el presupuesto de operación y personas y cierra con el puente a la Fase 4; el
+  guion de la meta nombra el segmento; la sensibilidad cruza las dos variables al hablar (con el kit 5% más caro, ninguna
+  conversión salva el VAN); la conclusión sigue el modelo de Brito del 19-11 (entorno, factor crítico, financiamiento mixto,
+  riesgo del kit y su mitigación).
+- Lámina 4 (29-11): según la guía (slide 4, «Cliente/usuario»), lleva el segmento prioritario y los roles separados: usa el
+  conductor, decide y paga el dueño aunque no maneje (11,4% de los conductores de aplicación arrienda; Fielbaum y Tirachini, 2021).
+  Sin datos de la encuesta antes de presentarla: el «114 de 196» pasó a la lámina 19 como el hallazgo de la regresión (el uso
+  laboral deja de ser significativo al controlar por kilometraje; razón de probabilidades 2,59; anexo A26).
+- Revisión técnica (29-11, cotejada con el informe): cada VAN va con la TIR de su mismo flujo, **nunca mezclados**: proyecto (puro)
+  $140,2 M y 16,13%; socio con financiamiento mixto $144,6 M y 18,41%.
+  Orden de los números según Brito (19-11), **primero el puro y después el inversionista**: 31 inversión, 32 capital de trabajo,
+  33 ingresos y costos, 34 flujo puro, 35 Ku, 36 resultado del puro (TIR 16,13%, VAN $140,2 M, equilibrio), 37 financiamiento como
+  los comparables, 38 flujo del inversionista con su resultado (Ke 8,22%, TIR 18,41%, VAN $144,6 M); luego escenarios y sensibilidad. La mitigación del kit se nombra completa: precio fijo, forward y la regla de $3,31 M.
+  «El VAN puro sería −$14,4 M»; «según nuestra estimación» antes de las 24 de 39 competencias; en la operación diaria el límite
+  lo ponen las horas de los dúos y la llegada de los kits (no solo los kits); las ventas las limita la captación.
+- Retroalimentación de Brito en la presentación de las Fases 1 y 2 (transcripción entregada por Diego el 30-11), aplicada solo al guion
+  de Torres sin recortar a los demás: PESTEL (7) contado como «¿el entorno respalda la propuesta?» con tres hechos que la habilitan
+  (vía de los proyectos experimentales, D.S. 67 de 2020, en vez de la Ley 21.793, que dejó de ser relevante; tecnología a escala;
+  el conductor conserva su auto) y la amenaza «sin norma se puede probar, pero no vender»; Porter (8) con su frase («atractivo medio,
+  lo determinan…»); competidores (9) reconociendo que el gas conserva el auto y cuesta menos; FODA (10) más corto, pero se queda porque
+  la guía de la presentación final lo pide; modelo (12) contado como historia, con la estrategia (diferenciación enfocada) y las dos
+  ventajas del informe. Versión final (Diego, 30-11): el Canvas (12) se cuenta como un sistema, sin recorrer bloque por bloque ni
+  adelantar cuotas, plataforma o técnicos: «el modelo es un círculo… la pieza que une los nueve bloques es la biblioteca… es nuestra
+  ventaja sostenible y la base de la diferenciación enfocada». Lámina 11 sin el techo de adopción (dato de la encuesta antes de
+  presentarla; queda en A27) y la meta explicada por lo que el taller puede atender; lámina 9 sin «fijémonos». Siempre se cuida el
+  relato: cada lámina retoma la anterior. No se recorta a los otros oradores para cuadrar el tiempo de uno.
+- Lámina 2 (01-12, audio de Brito): el contexto va más allá del alza: «nos golpea doble» (el transporte depende del petróleo y
+  aporta un cuarto de las emisiones; 24,7% en pantalla, Ministerio del Medio Ambiente, 2022) y «más allá del precio, crece la presión
+  por contaminar menos», para no leer el proyecto solo desde quien sufre el alza. Sin la restricción vehicular (el kit no tiene
+  asegurada la exención). Control de clics (01-12): cada [Clic] del guion coincide con lo que aparece; en la 25 estaban corridos uno.
+- Navegación (29-11, pedido del equipo para ensayar de pie): clic izquierdo avanza y clic derecho retrocede (paso o lámina), en el
+  motor común, así que vale también para la Fase 3, la Fase 4 e IA aplicada.
+- Clics rápidos (29-11, falla vista en un ensayo: el doble clic ponía pantalla completa y pintaba la lámina de azul): el doble clic
+  ya no hace nada, un segundo clic a menos de 300 ms no navega y nada se selecciona; `engine/tests/estres.cjs` lo prueba en las cuatro.
+  Reloj de la exposición: T lo muestra u oculta y R lo reinicia a 00:00 (la vista del orador tiene su propio botón).
+  Láminas de QR a pantalla completa (Diego, 30-11), después de los anexos y fuera del índice: «qr» abre Lumine Habilita y «qr2» la
+  plataforma comercial (atajos de texto del motor, `D.atajos`; se escriben como los números, se ven en pantalla y se confirman con Enter); también aparecen con P y Esc vuelve a la lámina de origen. Los QR
+  se verificaron con un lector (llevan a /lumine/habilita/ y /lumine/ventas/).
+  En la defensa (`videoNavega`), el clic sobre los videos de las láminas 25 y 29 también avanza, en vez de pausarlos.
+- Pulido (01-12, la frase de cierre de la lámina 2 quedó montada sobre el 2035): `engine/tests/solapes.cjs` revisa las 97 láminas con
+  todos los pasos visibles y falla si dos textos se tapan; se corre antes de cada publicación. En la misma pasada: grilla de la
+  encuesta (18) de 14 × 14 (las 5 descartadas solo en la leyenda, sin un cuadro suelto), etiquetas de una línea en 6, 24 y 27, rótulo
+  del eje con aire en 23 y la cifra del año 0 separada de su rótulo en 34 y 38 (misma escala en ambos flujos).
+- Ansoff (lámina 23, 30-11): «relacionada» y «Red Lumine, año 3» en dos líneas dentro de su casilla; la flecha termina antes del rótulo.
+- Portada (Diego, 29-11): título LUMINE MOTORS y «Tu mismo auto, ahora híbrido.» de subtítulo, sin la frase descriptiva. Se le
+  advirtió que la guía (slide 1) pide una frase de 15 a 20 palabras con el tipo de solución y el problema; el equipo prefirió la
+  portada limpia y la idea se dice en la apertura oral.
+  Pulido (29-11): auto 10% más chico y más abajo, sin tocar el texto; barra superior solo con el logo y «Ruta 213 · 0 km»;
+  «Defensa final · Taller Integrador II · Grupo 1» en la línea sobre el título e ICMA 1001 en el pie; leyenda en tipo oración;
+  «Imagen ilustrativa» chica y discreta abajo a la derecha (se mantiene: es una decisión del equipo rotular las imágenes).
+- Fotos de las láminas (Diego, 30-11; solo presentación, no anexos): marco con esquinas de 12 px, borde frío y sombra leve, color
+  enfriado (menos saturación y veladura celeste) y «Imagen ilustrativa» como pie fuera de la foto (`foto()` y `.foto-l .marco`).
+  Sin animaciones nuevas en láminas de datos: el protagonista es la cifra. Se descartó la etiqueta «Registro en terreno» (la foto es
+  ilustrativa) y el pin «~250 km/día» (no está en el informe).
+- Portada: las curvas de consumo se mueven sin parar mientras la portada está en pantalla y sin la nota «trazo ilustrativo»
+  (pedido del equipo). Desde el 30-11 (pedido del equipo, que cambia la regla de «única animación en bucle»): la onda del auto
+  original tiene picos de aceleración, el espacio entre las dos ondas va sombreado en celeste (el ahorro, sin cifras ni escala),
+  resplandor celeste sutil tras el auto, un barrido de escaneo que ilumina el chasis una vez al entrar y pulsos de energía en
+  bucle por los cables del kit (naranjo de la batería a la rueda, celeste de vuelta). En el PDF y con movimiento reducido no hay
+  pulsos ni barrido. Se descartaron, por no estar en el informe o duplicar la lámina 6, las métricas tipo HUD
+  («−35%», «48 h», «100% reversible») y la etiqueta «Modo híbrido activo».
 
 ## Pendientes y preguntas abiertas
 
@@ -187,6 +312,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
 - ¿Exigir 12 meses en nivel 2 antes de validar el nivel 3 (DGUV)? No implementar sin confirmación.
 - Licencia SEC del instalador: según el D.S. 92 sería clase C hasta 50 kW o B sobre eso; falta confirmarlo con la SEC.
 - Guion: decidir si la frase "Dos observaciones críticas…" (diapositiva 14) se deja, se reformula o se quita.
+- Tutor o corrector con IA en Habilita: el equipo preguntó si conviene (costo y aporte); sin decisión.
+- Hallazgo del informe de fuentes (según un extracto del borrador; el PDF completo no se pudo leer): el borrador del MTT (2021)
+  solo permitiría transformar vehículos **sin ABS, ESP ni airbag**,
+  lo que dejaría fuera al auto típico del segmento; la Ley 21.793 habla de transformación «a sistema eléctrico» y ningún marco
+  contempla la hibridación aditiva. Revisarlo con el equipo antes de afirmar nada sobre homologación.
 - Fase 3: inconsistencias abiertas para revisar con el informe: química de la batería (informe: litio-titanato;
   identidad: LFP) y motores (informe: dos en las ruedas; render: uno central). Ver `fase-3/REDISENO_PREMIUM.md`.
 

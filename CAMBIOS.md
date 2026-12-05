@@ -1,5 +1,61 @@
 # Cambios de esta versión
 
+## Demo pública guiada (09-11-2026)
+
+- Cada inicio de «Ver como participante» vuelve a mostrar la celebración de nivel para ensayar o presentar a otra persona, conservando el avance. Restablecer los datos prepara también las celebraciones; retroceder dentro del recorrido no las repite.
+
+- Entrada propia con recorridos de participante y administrador, cinco pasos cada uno. Incluye avance, retroceso, salida libre y restablecimiento confirmado de los ejemplos.
+- Usa la actualización interactiva de Claude del 07-11 y su corrección del 08-11. La guía no cambia reglas de negocio ni aprueba competencias.
+- Constructor público con fuentes locales; Pages incorpora `/habilita/` y conserva estimador, presentación y ventas.
+- Guion de siete minutos, revisión de errores y operación del retiro en `docs/demo-habilita/`. Retiro solo cuando Diego lo indique.
+- Pruebas del recorrido con Chromium en escritorio y teléfono, antes y después del despliegue. Hallazgos del código previo documentados sin corregirlos sin autorización.
+
+## Novena ronda: aprender haciendo, etapa 1 (07-11-2026)
+
+Prototipo vertical en el módulo «Seguridad del kit · parte 1». Lo pidió el equipo: aprendizaje dinámico al estilo de Duolingo,
+pero con rigor universitario y de capacitación, modo claro académico y fuentes citadas.
+
+- **Lecciones de 4 a 5 minutos** (`src/data-lecciones.js`): cada una declara un resultado medible y sigue el ciclo
+  problema → concepto → hacerlo tú → cierre (alineamiento constructivo de Biggs y primeros principios de Merrill).
+- **Motor de ejercicios** (`src/view-aprende.js`), una pantalla a la vez y con respuesta inmediata:
+  situación, tarjetas por descubrir, concepto, elegir, ordenar arrastrando (o con flechas), unir pares, tocar la pieza en el
+  plano del kit, caso de taller con decisiones encadenadas y respuesta rápida. Lo que se falla vuelve al final de la lección.
+- **«¿Qué tan seguro estás?»** en las preguntas: «Lo sé» o «Creo que sí». Un error dicho con seguridad queda marcado y vuelve
+  primero al repaso (es el error más peligroso en alta tensión).
+- **Repaso espaciado** (cajas de Leitner: 1, 3, 7, 16 y 35 días), **dominio por tema** que se desgasta si no se repasa,
+  **racha**, **meta diaria** y puntos. Todo personal: **sin rankings entre técnicos** (decisión del equipo).
+- **Hoy**: nueva portada del técnico (siguiente lección, racha de la semana, meta, repaso y dominio). La navegación del técnico
+  queda Hoy · Mi ruta · Módulos · Laboratorio · Diccionario.
+- **Fuentes**: cada concepto y ejercicio cita su fuente con estado (verificada, edición confirmada en catálogo, por confirmar),
+  y el módulo lista sus fuentes. Base: `reports/Fuentes para Lumine Habilita.md` (investigación con 5 frentes; notas en
+  `research_notes/`).
+- **Modo claro «papel académico»**: papel cálido, tinta casi negra, filetes y sombras de papel; titulares con remate en serif
+  itálica (Instrument Serif), como la marca.
+- Terminar todas las lecciones de un módulo lo deja como revisado (derecho a presentarse, D8). La práctica evaluada se mantiene.
+- Pruebas: lógica de repaso, racha, dominio y puntos, e integridad del contenido (ids, respuestas, fuentes, casos sin caminos rotos).
+
+- **Corrección (inicio de sesión de la demo):** la celebración de nivel se programaba medio segundo después de abrir la vista
+  del técnico y aparecía aunque ya se hubiera cambiado de cuenta, tapando los botones del inicio de sesión. Ahora solo se
+  muestra si sigues en Hoy o Mi ruta con la misma cuenta, y se cierra al cambiar de cuenta. El técnico entra siempre a Hoy.
+  Los datos guardados de la demo pasan a `lh-demo-v6`, para que la versión nueva parta con los datos de ejemplo completos.
+
+## Octava ronda: revisión de errores (07-11-2026)
+
+Revisión del código sin cambios previos; cada corrección trae una prueba que falla con el código anterior.
+
+- **Revalidación reprobada (grave).** Al cerrar una revalidación, los ítems reprobados quedaban fuera del cálculo y los aprobados
+  renovaban el reloj: reprobar todo dejaba al técnico «sin dato» y reprobar uno lo dejaba vigente 24 meses más, sin alerta.
+  Ahora la última revalidación reprobada deja al técnico sin vigencia hasta aprobar otra, aunque el plazo no se haya cumplido.
+  El panel, la ficha, la credencial y los avisos dicen «reprobada» en vez de «vencida».
+- **Salida con validaciones abiertas.** Registrar la salida de un técnico ahora anula sus validaciones abiertas y las saca de la
+  agenda de los formadores. Cerrar una validación de nivel o una revalidación exige que la persona siga siendo técnico activo,
+  y Ajustes › Consistencia detecta (y anula) validaciones abiertas de quien ya no lo es.
+- **Indicador de rotación.** El denominador son los habilitados presentes en el período; antes contaba también a quienes salieron
+  antes, y el porcentaje salía más bajo de lo real.
+- **Garantías:** la fecha se valida igual que en incidentes y salidas.
+- **Parámetros en 0:** el umbral de fundamentos y los meses de revalidación aceptan 0 (antes se ignoraba y se usaba el de fábrica).
+- **Consistencia:** un duo que perdió a sus dos integrantes da un solo aviso, no dos con el mismo identificador.
+
 ## Séptima ronda: recorrido 3D legible
 
 - El paso activo del recorrido "Baja y míralo armarse" ya no depende de una franja delgada de la pantalla: en PC es el texto más cercano al centro y en teléfono el más visible bajo el visor 3D. Ningún texto se apaga mientras se está leyendo.

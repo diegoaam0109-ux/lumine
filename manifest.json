@@ -5,12 +5,15 @@
     "styles-shell.css",
     "styles-views.css",
     "styles-fx.css",
-    "styles-xp.css"
+    "styles-xp.css",
+    "styles-aprende.css",
+    "styles-demo.css"
   ],
   "js": [
     "data.js",
     "data-contenido.js",
     "data-gobierno.js",
+    "data-lecciones.js",
     "logic.js",
     "store.js",
     "seed.js",
@@ -27,15 +30,18 @@
     "view-duos-ind.js",
     "view-dic-ajustes.js",
     "view-tecnico.js",
+    "view-aprende.js",
     "view-lab.js",
     "view-login.js",
     "ui-buscar.js",
+    "view-demo.js",
     "app.js"
   ],
   "logic": [
     "data.js",
     "data-contenido.js",
     "data-gobierno.js",
+    "data-lecciones.js",
     "logic.js"
   ]
 }
