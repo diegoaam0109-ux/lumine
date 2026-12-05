@@ -191,6 +191,12 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   `<Imagen>` muestran la versión clara solo en modo claro (CSS `.foto-clara`/`.foto-oscura`). Las secciones con foto clara ya no
   usan `escena-oscura`; la foto de flotas no tiene versión clara y sigue oscura. Motor, baterías y control se recortaron de C3.
 - Pendientes de material: F1–F3, N1 y las tomas H1–H4 en Higgsfield. Revisar si la prueba permite uso comercial.
+- **Imágenes del Drive** (carpeta de marca del 28-11, bajadas el 05-12-2026 con el conector de Google Drive, que sí funciona: guarda
+  la imagen como archivo): 6 pares noche/día + 1 suelta, en WebP en `material-ia/recibido/drive/` (D01 rayos X de perfil, D02 rueda
+  con motor, D03 kit en piezas, D04 colectivo, D05 flota, D06 conductor de aplicación, D07 instalación). En la página: D05 en
+  Flotas (ya tiene versión clara), D06 en Agenda y D04 en Particulares. **D01, D02, D03 y D07 muestran dos motores en las ruedas
+  traseras**, distinto del motor central de la página: no se usan hasta que el equipo cierre esa inconsistencia. No usar las
+  fotos de personas reales del Drive.
 **Defensa final de Integrador II (28-11-2026)**:
 - Concepto **Ruta 213** (elegido frente a «Plano vivo»): el colectivo de referencia avanza por una ruta de 213 km; sistema
   tipográfico de la Fase 4 (Michroma + acento en itálica); blanco para evidencia y análisis, negro para resultado y decisión.
