@@ -328,10 +328,10 @@ function heroEscena(){
 /* recorrido: el kit se arma en 3D mientras se baja por la página */
 const HISTORIA = [
   { k:'El punto de partida', t:'El auto llega tal como es.', d:'Motor a combustión y tracción delantera, sin cambios. El kit se suma: no reemplaza nada del auto original.', piezas:[], foco:'combustion', vista:[-1.2, 0.3, 7.4] },
-  { k:'Eje trasero', t:'Motor eléctrico y frenado regenerativo.', d:'Asisten al auto y recuperan energía al frenar. El freno, el ABS y el control de estabilidad originales siempre mandan.', piezas:['motor','regen'], foco:'motor' },
+  { k:'Eje trasero', t:'Dos motores eléctricos y frenado regenerativo.', d:'Asisten al auto y recuperan energía al frenar. El freno, el ABS y el control de estabilidad originales siempre mandan.', piezas:['motor','regen'], foco:'motor' },
   { k:'Energía', t:'El banco de baterías.', d:'Se monta con elevador, sin golpes. Una batería golpeada se aísla y se vigila, aunque se vea normal.', piezas:['bateria'], foco:'bateria' },
   { k:'Alta tensión', t:'El cableado naranja.', d:'Rutas, fijaciones y protecciones antes de conectar. Se mide la aislación con megóhmetro y se revisa con termografía al energizar.', piezas:['cables'], foco:'cables' },
-  { k:'El cerebro', t:'La unidad de control con IA.', d:'Decide cuándo asiste el motor eléctrico y corta el torque ante patinaje, falla o sobretemperatura.', piezas:['ecu'], foco:'ecu' },
+  { k:'El cerebro', t:'La unidad de control con IA.', d:'Decide cuándo asisten los motores eléctricos y corta el torque ante patinaje, falla o sobretemperatura.', piezas:['ecu'], foco:'ecu' },
   { k:'Sabe o no sabe', t:'Cada paso se aprende y se valida.', d:'39 competencias, cuatro niveles y una validación presencial por nivel. Lo online enseña; el nivel se gana en el taller.', piezas:[], foco:null, xray:true }
 ];
 function secHistoria(){

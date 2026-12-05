@@ -42,7 +42,7 @@ const PLANO_ZONAS = {
   control: { l:'Unidad de control', d:'Decide cuándo asistir y corta ante fallas.', x:516, y:248, w:72, h:44 },
   bateria: { l:'Banco de baterías', d:'Guarda la energía de alta tensión.', x:636, y:276, w:210, h:48 },
   cable:   { l:'Cable de alta tensión', d:'Naranjo: siempre alta tensión.', x:844, y:292, w:44, h:34 },
-  electrico: { l:'Motor eléctrico', d:'En el eje trasero.', x:880, y:296, w:100, h:48 }
+  electrico: { l:'Motores eléctricos', d:'Uno en cada rueda trasera.', x:880, y:296, w:100, h:48 }
 };
 
 const LECCIONES = {

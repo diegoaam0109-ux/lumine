@@ -348,7 +348,9 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   lo que dejaría fuera al auto típico del segmento; la Ley 21.793 habla de transformación «a sistema eléctrico» y ningún marco
   contempla la hibridación aditiva. Revisarlo con el equipo antes de afirmar nada sobre homologación.
 - Motores y batería: resuelto el 05-12-2026 a favor del informe (dos motores en las ruedas traseras, litio-titanato) en la
-  página, el plano, el 3D y el film. Siguen con la versión anterior la presentación de la Fase 3, sus videos y el TikTok.
+  página, el plano, el 3D y el film, y en Lumine Habilita (3D del laboratorio, del taller y del recorrido: un motor por rueda
+  trasera en `src/engine3d.js`; plano de las lecciones y textos de C14, la tarea 2.2 y el módulo N2-2). Siguen con la versión
+  anterior la presentación de la Fase 3, sus videos y el TikTok.
 
 ## Trampas técnicas conocidas
 

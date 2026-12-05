@@ -41,7 +41,7 @@ VIEWS.laboratorio = function(arg){
       panel.appendChild(frag(
         h('span', { class:'lab-k' }, 'Auto genérico · tracción delantera'),
         h('h2', { class:'h3' }, 'El kit se suma al auto. No reemplaza nada.'),
-        h('p', { class:'small ink2' }, 'El motor a combustión queda adelante, igual que siempre. Atrás, en el eje trasero, se instala la parte eléctrica: motor, frenado regenerativo, banco de baterías y su cableado, coordinados por la unidad de control.'),
+        h('p', { class:'small ink2' }, 'El motor a combustión queda adelante, igual que siempre. Atrás, en el eje trasero, se instala la parte eléctrica: un motor en cada rueda trasera, frenado regenerativo, banco de baterías y su cableado, coordinados por la unidad de control.'),
         h('p', { class:'hint' }, 'Toca un punto del auto o elige una pieza de la lista.')));
       return;
     }
@@ -158,7 +158,7 @@ const TALLER_PASOS = [
   { id:'t05', ta:'1.4', t:'Leer el OBD y registrar fallas previas', req:['t03'], foco:'obd' },
   { id:'t06', ta:'1.6', t:'Emitir el informe de diagnóstico', req:['t04','t05'] },
   { id:'t07', ta:'2.1', t:'Desmontar el tren trasero', req:['t06','t02'] },
-  { id:'t08', ta:'2.2', t:'Instalar motor eléctrico y regenerativo', req:['t07'], pone:['motor','regen'] },
+  { id:'t08', ta:'2.2', t:'Instalar motores eléctricos y regenerativo', req:['t07'], pone:['motor','regen'] },
   { id:'t09', ta:'2.3', t:'Montar el banco de baterías con elevador', req:['t07'], pone:['bateria'] },
   { id:'t10', ta:'2.4', t:'Tender cableado de alta tensión, sin conectar', req:['t08','t09'], pone:['cables'] },
   { id:'t11', ta:'2.5', t:'Pesar el auto: masa total y por eje', req:['t08','t09'] },

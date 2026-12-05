@@ -1,6 +1,6 @@
 /* =====================================================================
    Lumine Habilita · motor 3D propio (canvas 2D, sin librerías)
-   Auto genérico de baja poligonización con el kit en el eje trasero.
+   Auto genérico de baja poligonización con el kit atrás: un motor en cada rueda trasera.
    Sin dependencias externas: funciona sin red y no agrega superficie
    de ataque. Respeta prefers-reduced-motion (sin giro automático).
    ===================================================================== */
@@ -9,20 +9,20 @@
 /* Piezas del laboratorio. Textos tomados de los informes y de la ficha
    técnica del kit; sin especificaciones numéricas que no existen. */
 const PIEZAS = [
-  { id:'motor',    n:'Motor eléctrico',            sub:'Eje trasero · kit', comp:['C14','C13','C24'],
-    d:'Agrega asistencia eléctrica en el eje trasero sin tocar el motor original. Se instala según el procedimiento Lumine.',
+  { id:'motor',    n:'Motores eléctricos',         sub:'Uno en cada rueda trasera · kit', comp:['C14','C13','C24'],
+    d:'Dos motores, uno en cada rueda trasera, agregan asistencia eléctrica sin tocar el motor original. Se instalan según el procedimiento Lumine.',
     cuida:['El tren trasero se desmonta y monta con los torques del fabricante.','Freno, ABS y control de estabilidad originales siempre mandan.'] },
-  { id:'regen',    n:'Frenado regenerativo',       sub:'Eje trasero · kit', comp:['C14','C24'],
+  { id:'regen',    n:'Frenado regenerativo',       sub:'Ruedas traseras · kit', comp:['C14','C24'],
     d:'Recupera energía al frenar y la envía al banco de baterías.',
     cuida:['El freno original manda: el kit nunca lo reemplaza.','Se mide en dinamómetro junto con la asistencia (C27).'] },
-  { id:'bateria',  n:'Banco de baterías',          sub:'Almacena la energía regenerada', comp:['C15','C34','C35'],
-    d:'Guarda la energía que recupera el frenado y la entrega al motor eléctrico.',
+  { id:'bateria',  n:'Banco de baterías',          sub:'Litio-titanato · guarda la energía', comp:['C15','C34','C35'],
+    d:'Banco de litio-titanato: guarda la energía que recupera el frenado y la entrega a los dos motores eléctricos.',
     cuida:['Se manipula y monta con elevador, sin golpes.','Una batería golpeada se aísla en un lugar abierto y se vigila.'] },
   { id:'ecu',      n:'Unidad de control con IA',   sub:'Decide combustión o asistencia', comp:['C22','C23','C25'],
-    d:'Decide en tiempo real cuándo asiste el motor eléctrico. Lee velocidad, freno, acelerador, OBD y batería.',
+    d:'Decide en tiempo real cuándo asisten los motores eléctricos. Lee velocidad, freno, acelerador, OBD y batería.',
     cuida:['Su capa de seguridad corta el torque ante patinaje, falla o sobretemperatura.','Las calibraciones vienen de la biblioteca de Ingeniería de Calibración.'] },
   { id:'cables',   n:'Cableado de alta tensión',   sub:'Naranja por convención', comp:['C16','C19','C21','C20'],
-    d:'Une el banco de baterías con el motor. Por convención de la industria, el cable de alta tensión es naranja.',
+    d:'Une el banco de baterías con cada motor. Por convención de la industria, el cable de alta tensión es naranja.',
     cuida:['Rutas, fijaciones y protecciones antes de conectar.','Se mide la aislación con megóhmetro y se revisa con termografía al energizar.'] },
   { id:'combustion', n:'Motor a combustión original', sub:'Eje delantero · sin cambios', comp:['C07'],
     d:'El auto conserva su motor y su tracción delantera. El kit se suma, no reemplaza.',
@@ -89,16 +89,17 @@ const Lab3D = (() => {
     rueda(-1.36, -0.80); rueda(-1.36, 0.80); rueda(1.36, -0.80, 1); rueda(1.36, 0.80, 1);
     // motor original (adelante)
     parte('combustion', 'base', [96,106,112], box(-1.95, -1.15, 0.42, 0.82, -0.42, 0.42), { pick:'combustion', ex:[-0.25, 0.75, 0] });
-    // eje trasero y kit
-    parte('eje', 'rear', [70,80,86], cylZ(1.36, 0.32, 0, 0.05, 1.44, 8), { ex:[0, 0.55, 0] });
-    parte('motor', 'kit', [34,184,240], cylZ(1.36, 0.32, 0, 0.17, 0.42, 16), { pick:'motor', ex:[0, 0.95, 0] });
+    // eje trasero y kit: un motor en cada rueda trasera (por dentro de la llanta)
+    parte('eje', 'rear', [70,80,86], cylZ(1.36, 0.32, 0, 0.05, 0.84, 8), { ex:[0, 0.55, 0] });
+    parte('motor1', 'kit', [34,184,240], cylZ(1.36, 0.32, 0.53, 0.19, 0.18, 18), { pick:'motor', ex:[0, 0.95, 0.3] });
+    parte('motor2', 'kit', [34,184,240], cylZ(1.36, 0.32, -0.53, 0.19, 0.18, 18), { pick:'motor', ex:[0, 0.95, -0.3] });
     parte('regen1', 'kit', [120,214,247], cylZ(1.36, 0.32, -0.66, 0.22, 0.05, 16), { pick:'regen', ex:[0, 0.75, -0.25] });
     parte('regen2', 'kit', [120,214,247], cylZ(1.36, 0.32, 0.66, 0.22, 0.05, 16), { pick:'regen', ex:[0, 0.75, 0.25] });
     parte('bateria', 'kit', [24,150,205], box(0.55, 1.05, 0.40, 0.62, -0.55, 0.55), { pick:'bateria', ex:[0, 1.55, 0] });
     parte('ecu', 'kit', [230,244,250], box(-0.78, -0.48, 0.70, 0.84, 0.12, 0.40), { pick:'ecu', ex:[0, 1.35, 0.3] });
     const naranja = [242,140,40];
-    parte('cable1', 'kit', naranja, tubo([1.05, 0.46, 0.2], [1.25, 0.40, 0.12], 0.028), { pick:'cables', ex:[0, 1.2, 0] });
-    parte('cable2', 'kit', naranja, tubo([1.05, 0.46, -0.2], [1.25, 0.40, -0.12], 0.028), { pick:'cables', ex:[0, 1.2, 0] });
+    parte('cable1', 'kit', naranja, tubo([1.05, 0.46, 0.28], [1.28, 0.38, 0.44], 0.028), { pick:'cables', ex:[0, 1.2, 0.15] });
+    parte('cable2', 'kit', naranja, tubo([1.05, 0.46, -0.28], [1.28, 0.38, -0.44], 0.028), { pick:'cables', ex:[0, 1.2, -0.15] });
     parte('senal', 'kit', [150,170,180], tubo([-0.48, 0.74, 0.26], [0.55, 0.55, 0.3], 0.016), { pick:'ecu', ex:[0, 1.25, 0.3] });
     parte('obd', 'base', [200,210,214], box(-1.05, -0.92, 0.66, 0.74, 0.30, 0.42), { pick:'obd', ex:[0, 0.9, 0] });
     for(const p of P){
@@ -108,7 +109,7 @@ const Lab3D = (() => {
     }
     return P;
   }
-  const ANCLAS = { motor:[1.36,0.32,0], regen:[1.36,0.32,0.66], bateria:[0.8,0.62,0], ecu:[-0.63,0.84,0.26], cables:[1.15,0.44,0.16], combustion:[-1.55,0.82,0], obd:[-0.98,0.74,0.36] };
+  const ANCLAS = { motor:[1.36,0.32,0.53], regen:[1.36,0.32,-0.66], bateria:[0.8,0.62,0], ecu:[-0.63,0.84,0.26], cables:[1.16,0.42,0.36], combustion:[-1.55,0.82,0], obd:[-0.98,0.74,0.36] };
 
   /* ---------- instancia ---------- */
   function crear(host, opts){
