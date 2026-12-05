@@ -164,8 +164,13 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   preguntas difíciles. El tiempo de cada lámina se calcula desde las palabras (130 por minuto, más 1 s por clic y 1,5 s por pausa).
   Orden de oradores (Diego, 29-11): Diego portada y lámina 2, Lukas la 3, Torres de la 4 a la 17, Diego de la 18 a la 28, Lukas
   de la 29 a la 41, conclusión de los tres y cierre: 20:02 calculado (Diego 7:00, Torres 6:38, Lukas 6:24); en el ensayo con Brito duró unos 17 minutos, así que el equipo decidió no recortar (01-12). Pasada con `revisar-tics-ia`.
-  Apertura (Diego, 29-11): gancho de pregunta y respuesta, «¿Qué puede hacer quien trabaja con su auto cuando la bencina sube 370
-  pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
+  Apertura (Diego, 29-11; ajustada el 05-12): gancho de pregunta y respuesta, «¿Qué puede hacer quien depende de su auto cuando la
+  bencina sube 370 pesos por litro de un día para otro? Hoy, solo pagar», y saludo «Buenos días, estimada comisión»; el 213 no va en la apertura.
+  Arranque amplio (Brito, práctica del 05-12: «arrancamos de golpe con el uso laboral» y parecía decidido antes de la investigación):
+  la portada y la lámina 3 hablan de quien usa su auto a diario («Quien usa su auto a diario paga cada alza sin alternativa»:
+  20 meses de ingreso por el eléctrico más barato y parque de 9,4 a 11,9 años); el uso laboral (162.780) aparece recién en la
+  lámina 4 como respuesta a «¿quién maneja tanto?», igual que en el informe («por kilometraje, el segmento de entrada es el uso
+  laboral») y donde la guía (slide 4) pide el segmento. Torres pasa a 6:53 y Lukas a 6:26 (total 20:19).
   Gasto en bencina como rango (Diego, 29-11): la apertura no da un total mensual; la lámina 4
   («Cuanto más se maneja, más pesa cada alza») muestra el gasto según km diarios (Tabla A8.1) con la parte que sumó el alza, y el
   ahorro de la lámina 6 va como rango (120 a 213 km). La tabla completa está en el anexo A42.

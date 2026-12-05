@@ -583,3 +583,6 @@ body{font-family:Archivo,sans-serif}
 .cierre-ctx{position:absolute;left:0;right:0;bottom:0;font-size:32px !important}
 /* Pulido (01-12): las cuatro etapas de operaciones en una línea cada una. */
 .t-una .tarjeta h3{letter-spacing:.07em}
+/* Lámina 4 (05-12): el uso laboral aparece aquí, como quien más maneja. */
+.cifra-seg{font:700 64px/1 ArchivoC,sans-serif;color:var(--fg);margin-top:6px}
+.roles-c>div{padding:12px 0 14px}

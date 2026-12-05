@@ -12,20 +12,21 @@ informe final; las aproximaciones van con «unos», «casi», «más de» o «ce
 G = {
 # ------------------------------------------------------------------ apertura (Diego y Lukas)
 'Portada: Tu mismo auto, ahora híbrido': [
- '[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] ¿Qué puede hacer quien trabaja con su auto cuando la bencina sube <u>370 pesos</u> por litro de un día para otro? [PAUSA 1.5s] Hoy, solo pagar. [PAUSA 1.5s] Buenos días, estimada comisión. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.',
+ '[Posición central, manos a la altura del abdomen, silencio de 2 segundos mirando a la comisión] ¿Qué puede hacer quien depende de su auto cuando la bencina sube <u>370 pesos</u> por litro de un día para otro? [PAUSA 1.5s] Hoy, solo pagar. [PAUSA 1.5s] Buenos días, estimada comisión. Somos Diego Alarcón, Benjamín Torres y Lukas Verdugo, de Lumine Motors.',
  'Venimos a demostrar que hay otra respuesta: que ese mismo auto puede <u>gastar menos sin cambiarlo</u>, / y que el taller que lo haría <u>crea valor</u>. Lo recorremos en tres pasos: el problema, la evidencia y los números.'],
 'La bencina subió $370 por litro en un solo día': [
  'Esa alza ocurrió el 26 de marzo: / la mayor de los combustibles desde que existen registros.',
  '[Clic: doble golpe] Y nos golpea doble: el transporte depende casi por completo del petróleo y aporta un cuarto de las emisiones del país. / Más allá del precio, crece la presión por contaminar menos. [Clic: meta 2035] La respuesta del Estado <u>mira al auto nuevo</u>: la meta es que, desde 2035, solo se vendan autos cero emisiones. [PAUSA 1.5s] ¿Y qué pasa con el que ya circula?'],
 
 # ------------------------------------------------------------------ Lukas: lámina 3
-'Quien trabaja con su auto paga cada alza sin alternativa': [
- 'Ese auto lo usa, sobre todo, quien trabaja con él: taxis, colectivos y autos de aplicación, <u>más de 160 mil</u> en la Región Metropolitana.',
- '[Clic: costo por jornada] Con 200 kilómetros al día, el alza significó unos $7.400 más por jornada. [Clic: eléctrico más barato] Y cambiar de auto no es opción: el eléctrico más barato equivale a unos <u>20 meses</u> de ingreso. / Y cuánto le pesa el alza depende de cuánto maneje.'],
+'Quien usa su auto a diario paga cada alza sin alternativa': [
+ 'Lo paga quien lo usa todos los días: para esa persona, la bencina es un gasto que no controla. Y cambiar de auto no es opción: el eléctrico más barato exige unos <u>20 meses</u> de ingreso.',
+ '[Clic: precio del eléctrico] Cuesta casi 14 millones de pesos. [Clic: edad del parque] Por eso la mayoría compra usado, y el auto promedio ya tiene <u>entre 9 y 12 años</u>. / Y cuánto le pesa el alza depende de cuánto maneje.'],
 
 # ------------------------------------------------------------------ Torres: láminas 4 a 17 (Fases 1 y 2 e inicio de la Fase 3)
 'Cuanto más se maneja, más pesa cada alza': [
- 'Con 120 kilómetros al día, la bencina ronda los <u>480 mil pesos</u> al mes; con 213, nuestro colectivo de referencia, <u>supera los 850 mil</u>. Lo rayado es lo que sumó el alza.',
+ 'Con 120 kilómetros al día, la bencina ronda los <u>480 mil pesos</u> al mes; con 213, <u>supera los 850 mil</u>. Lo rayado es lo que sumó el alza.',
+ '[Clic: quién maneja tanto] ¿Quién maneja tanto? Sobre todo quien trabaja con su auto: taxis, colectivos y autos de aplicación, <u>más de 160 mil</u> en la Región Metropolitana. Los 213 kilómetros son los de nuestro colectivo de referencia.',
  '[Clic: roles] Pero usa el conductor y decide el dueño, aunque no maneje: más de uno de cada diez conductores de aplicación arrienda su auto.',
  '[Clic: prioridad] Por eso priorizamos al <u>dueño</u>: paga la bencina y se queda con el ahorro.'],
 'Las salidas actuales excluyen al auto con años o exigen cambiarlo': [
@@ -151,7 +152,7 @@ G = {
 
 # Quién dice cada lámina cuando cambia respecto de armar.py (orden acordado por el equipo, 28-11).
 QUIEN = {'Portada: Tu mismo auto, ahora híbrido': 'Diego', 'La bencina subió $370 por litro en un solo día': 'Diego',
-         'Quien trabaja con su auto paga cada alza sin alternativa': 'Lukas',
+         'Quien usa su auto a diario paga cada alza sin alternativa': 'Lukas',
          'Los cinco coincidieron: probar en autos reales antes de vender': 'Torres', 'De lo que escuchamos salieron seis hipótesis medibles': 'Torres'}
 
 # Qué cortar primero si la comisión reduce el tiempo (las láminas pasan al anexo; el guion de las siguientes no cambia).
