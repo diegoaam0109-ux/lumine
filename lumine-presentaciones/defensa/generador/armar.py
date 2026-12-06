@@ -857,7 +857,7 @@ lam('negro', cab('06 · La decisión', 'Mitigación del riesgo del kit', 'Si el 
 lam('negro', cab('06 · La decisión', 'Conclusión integrada', 'Invertir por etapas:', 'probar, normar y recién vender') + '''
 <div class="zona"><div class="conc" style="height:330px">
  <div class="col" data-f="1"><h3>Entorno</h3><p class="cifra">+1,85</p><p>Necesidad real, sin oferta que la cubra. El obstáculo es el plazo de la norma.</p></div>
- <div class="col" data-f="2"><h3>Mercado y plan</h3><p class="cifra">69,4<span class="pc">%</span></p><p>de intención en el uso laboral. 2.850 instalaciones, con Lumine Habilita.</p></div>
+ <div class="col" data-f="2"><h3>Mercado y plan</h3><p class="cifra">69,4<span class="pc">%</span></p><p>de intención en el uso laboral.<br><b>La operación cabe en un taller:</b> 2.850&nbsp;instalaciones, con Lumine&nbsp;Habilita.</p></div>
  <div class="col" data-f="3"><h3>Números y riesgo</h3><p class="cifra" style="color:var(--celeste)">$140,2 M</p><p>de VAN del proyecto, con TIR de 16,13%. Con financiamiento mixto, el socio obtiene $144,6 M y 18,41%. El riesgo es el kit: regla de $3,31 M.</p></div></div>
  <div class="etapas-f" data-f="3"><div class="l"></div>
   <div class="p" style="left:0"><i></i><b>2027</b><span>Proyecto experimental, 3 autos</span></div>
