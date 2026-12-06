@@ -4,7 +4,7 @@ Cada anexo responde un grupo de preguntas del cuestionario y usa solo tablas y c
 agrega después del A16. GRUPOS ordena el índice por área y PREGUNTAS_TIPO dice qué anexo abrir para cada pregunta.
 """
 
-def T(cab, filas, num=(), anchos=None):
+def T(cab, filas, num=(), anchos=None, grande=False):
     """Tabla compacta de 24 px. num: índices de columnas numéricas (alineadas a la derecha)."""
     th = ''.join(f'<th class="{"r" if i in num else ""}"{f" style={chr(34)}width:{anchos[i]}{chr(34)}" if anchos and anchos[i] else ""}>{c}</th>' for i, c in enumerate(cab))
     tr = ''
@@ -14,7 +14,7 @@ def T(cab, filas, num=(), anchos=None):
             continue
         clase = ' class="total"' if f[0].startswith('Total') or f[0].startswith('Inversión total') or f[0].startswith('Flujo de caja') else ''
         tr += f'<tr{clase}>' + ''.join(f'<td class="{"r" if i in num else ""}">{c}</td>' for i, c in enumerate(f)) + '</tr>'
-    return f'<table class="tabla t24{" t28" if len(filas) <= 8 else ""}"><tr>{th}</tr>{tr}</table>'
+    return f'<table class="tabla t24{" t28" if grande or len(filas) <= 8 else ""}"><tr>{th}</tr>{tr}</table>'
 
 def NOTA(t):
     return f'<p class="leyenda" style="margin-top:16px;max-width:none;font-size:26px">{t}</p>'
@@ -70,7 +70,7 @@ ax('A20', 'Ventaja competitiva sostenible', '¿Cuál es su ventaja competitiva y
        ('Reputación por ahorro medido y Red Lumine', 'Sí', 'Sí', 'No', 'Temporal'),
        ('Biblioteca de calibraciones y base de consumo medido', 'Sí', 'Sí', 'Sí', '<b>Sostenible</b>'),
        ('Método Lumine (diagnóstico, calibración, informe, formación y red)', 'Sí', 'Sí', 'Sí', '<b>Sostenible</b>')], anchos=['52%', '11%', '9%', '14%', '14%']) +
-   NOTA('Estrategia: diferenciación enfocada. La ventaja es la biblioteca; la estrategia es cómo se usa.'),
+   NOTA('Estrategia: diferenciación enfocada · Inimitable por: trayectoria (modelo a modelo) y encaje de actividades · Protección: Ley N° 19.039, art. 86 · cifrado en la unidad de control · licencia sin archivos · confidencialidad'),
    'Fuente: Elaboración propia con base en Barney (1995) y Grant (2010). Todos los recursos están organizados para aprovecharse.')
 
 ax('A21', 'Cuadro de Mando Integral', '¿Cómo se controla la estrategia?', ['Balanced Scorecard', 'BSC', 'Cuadro de Mando', 'control estratégico', 'indicadores', 'Kaplan'],
@@ -129,12 +129,12 @@ ax('A25', 'Muestra y trabajo de campo', '¿Cómo se hizo la encuesta y cuánto v
        ('Aplicación', 'Formulario en línea, 15 de octubre al 12 de noviembre de 2026'),
        ('Difusión', 'Redes sociales, gremios, plataformas de transporte, escuelas de conductores y universidades'),
        ('Respuestas', '201 recibidas, 5 excluidas, 196 válidas: 111 de uso laboral y 85 particulares'),
-       ('Error y confianza', 'Una muestra aleatoria con 95% de confianza y 5% de error habría exigido 385 casos; sin marco muestral, los resultados son indicativos')], anchos=['22%', '78%']),
+       ('Error y confianza', 'Aleatoria con 95% y 5%: n = 1,96² × 0,5 × 0,5 / 0,05² = 384,2 → 385 · sin marco muestral: indicativos')], anchos=['22%', '78%']),
    'Fuente: Encuesta del equipo, n = 196, 2026.')
 
 ax('A26', 'Hipótesis y pruebas', '¿Qué hipótesis plantearon y cuáles se cumplieron?', ['hipótesis', 'pruebas', 'chi-cuadrado', 'significancia', 'encuesta', 'resultados'],
    T(['Hipótesis', 'Prueba', 'Resultado'], [
-       ('H1. Más intención en el uso laboral', 'z de dos proporciones', 'Se confirmó: 69,4% frente a 41,2% (p < 0,001)'),
+       ('H1. Más intención en el uso laboral', 'z de dos proporciones', 'Se confirmó: 69,4% frente a 41,2% (z&nbsp;=&nbsp;3,95; p&nbsp;<&nbsp;0,001)'),
        ('H1 con kilometraje', 'Regresión logística', 'El uso laboral deja de ser significativo; 4.000 km o más al mes: razón de probabilidades 2,59'),
        ('H2. Edad y género no cambian la intención', 'Chi-cuadrado', 'Sin diferencia (p = 0,278 y 0,709)'),
        ('H3. Predomina el ahorro, con otro motivo', 'Binomial exacta', 'Se confirmó: ahorro 4,40 de 5'),
@@ -235,8 +235,11 @@ ax('A34', 'Calendario de la preapertura', '¿Cuándo se desembolsa la inversión
        ('Garantía de arriendo', '0,0', '3,6', '0,0', '0,0', '0,0', '0,0', '3,6'),
        ('Software', '0,0', '0,0', '0,0', '0,0', '0,0', '26,6', '26,6'),
        ('Desembolso', '6,6', '26,2', '47,6', '53,6', '20,8', '63,9', '218,6'),
-       ('Equivalente en la apertura', '6,8', '26,9', '48,5', '54,3', '20,9', '63,9', '221,3')], num=(1, 2, 3, 4, 5, 6, 7)),
-   'Fuente: Elaboración propia. Millones de pesos, de enero a junio de 2028; la apertura es en julio de 2028.')
+       ('Meses hasta la apertura (n)', '5', '4', '3', '2', '1', '0', ''),
+       ('Equivalente en la apertura', '6,8', '26,9', '48,5', '54,3', '20,9', '63,9', '221,3')], num=(1, 2, 3, 4, 5, 6, 7), grande=True) +
+   NOTA('Equivalente = desembolso × (1 + i)ⁿ · i = (1 + Ku)^(1/12) − 1 = 1,0813^(1/12) − 1 = <b style="color:var(--ac)">0,65% mensual</b>') +
+   NOTA('Costo financiero del calendario: +$2,7 M · todo en enero: +$7,2 M').replace('margin-top:16px', 'margin-top:4px'),
+   'Fuente: Elaboración propia con base en Sapag Chain et al. (2014). Millones de pesos, de enero a junio de 2028; la apertura es en julio de 2028.')
 
 ax('A35', 'Depreciación y valor de desecho', '¿Cómo calcularon la depreciación y el valor de desecho?', ['depreciación', 'valor de desecho', 'valor residual', 'vida útil', 'amortización', 'valor libro'],
    T(['Ítem', 'Inversión', 'Vida útil', 'Valor libro año 5'], [
@@ -325,6 +328,251 @@ ax('A42', 'Gasto y ahorro por kilometraje', '¿Y si el conductor maneja menos?',
    NOTA('Meses para recuperar el precio con IVA. Con 120 km diarios o menos, Plus tarda más de cinco años en pagarse.'),
    'Fuente: Elaboración propia. Seis días a la semana, 10 km por litro (supuesto), bencina 93 a $1.538,9 y ahorro simulado de 14,5% y 18,0%.')
 
+# ------------------------------------------------------------------ Ayuda de memoria para la defensa (06-12)
+# Complementan los anexos con lo que la comisión pregunta de teoría: herramienta, supuesto, alternativa, fórmula y
+# cifra. Solo datos y palabras clave, nunca la respuesta redactada. «*»: cálculo propio para la defensa, rehecho con
+# los flujos del informe.
+PROPIO = ' * Cálculo propio con las cifras del proyecto.'
+F_AUT = 'Fuente: Elaboración propia con base en los autores citados.'
+
+ax('A52', 'PESTEL ponderado', '¿Cómo ponderaron el macroentorno?', ['PESTEL', 'macroentorno', 'pesos', 'puntaje', 'balance', 'entorno', 'legal'],
+   T(['Factor', 'Peso', 'Puntaje', 'Aporte', 'Lo que pesa'], [
+       ('Político', '10%', '+1', '+0,10', 'Dirección climática; nada para el auto en uso'),
+       ('Económico', '15%', '−1', '−0,15', 'Combustible caro; pago en caída; dólar y litio al alza'),
+       ('Social', '15%', '+3', '+0,45', 'El conductor conserva su auto'),
+       ('Tecnológico', '25%', '+4', '+1,00', 'Tecnología a escala, vendida como kit en otros mercados'),
+       ('Ambiental', '10%', '+2', '+0,20', 'Ciudad saturada; reduce emisiones sin eliminarlas'),
+       ('Legal', '25%', '+1', '+0,25', 'Ley de 2026 y vía experimental; sin norma no se vende'),
+       ('Total', '100%', '', '+1,85', 'Favorable moderado')], num=(1, 2, 3), anchos=['16%', '9%', '11%', '10%', '54%']) +
+   NOTA('Escala −5 a +5 · 25%: si el negocio existe · 15%: tamaño de la demanda · 10%: resto · Legal en −1: +1,35*'),
+   'Fuente: Elaboración propia.' + PROPIO)
+
+ax('A53', 'Factores críticos de éxito', '¿Qué exige la industria a cualquier actor?', ['factores críticos', 'FCE', 'Grant', 'industria', 'condición de entrada'],
+   T(['Factor', 'Qué exige', 'Rol'], [
+       ('Gestión regulatoria continua', 'Proyecto experimental; autorizar taller, kit y modelo', 'Condición de entrada'),
+       ('Facilidades de pago', 'Fraccionar varios millones', 'Condición de entrada'),
+       ('Integración y calibración por modelo', 'Calibración que no se compra', 'Calidad · lenta'),
+       ('Técnicos de alta tensión', 'Sobre 60 V en continua; escasez país', 'Calidad · lenta'),
+       ('Logística de insumos críticos', 'Baterías como mercancía peligrosa', 'Margen en régimen'),
+       ('Estandarización del taller', 'Secuencia fija: costo, capacidad, réplica', 'Margen en régimen'),
+       ('Credibilidad del ahorro', 'Probar y observar antes de comprar', 'Interés → compra')], anchos=['34%', '44%', '22%']) +
+   NOTA('Factor crítico (industria): técnicos de alta tensión → fortaleza (Lumine): F4, Habilita → ventaja sostenible: biblioteca'),
+   'Fuente: Elaboración propia con base en Grant (2010) y Rogers (2003).')
+
+def _cuad(nombre, items):
+    filas = ''.join(f'<p style="font:400 24px/1.25 Archivo,sans-serif;padding:7px 0;border-bottom:1px solid var(--ln);white-space:nowrap">'
+                    f'<b style="font:700 24px ArchivoC,sans-serif;color:var(--ac);display:inline-block;width:50px">{c}</b>{t}</p>' for c, t in items)
+    return (f'<div><p style="font:500 24px ArchivoSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);'
+            f'border-bottom:2px solid var(--fg);padding-bottom:6px">{nombre}</p>{filas}</div>')
+ax('A54', 'FODA con sus códigos', '¿Qué dice cada código del FODA?', ['FODA', 'fortalezas', 'debilidades', 'oportunidades', 'amenazas', 'códigos'],
+   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px 56px">' +
+   _cuad('Fortalezas', [('F1', 'Integración propia: calibración por modelo'), ('F2', 'Biblioteca de calibraciones y consumo medido'),
+                        ('F3', 'Ahorro estimado antes y medido a tres meses'), ('F4', 'Formación y validación propias de técnicos'),
+                        ('F5', 'Plataforma comercial con verificador y estimador')]) +
+   _cuad('Debilidades', [('D1', 'Ahorro variable: promesa como intervalo'), ('D2', 'Gestión técnica modelo a modelo'), ('D3', 'Alto precio al contado')]) +
+   _cuad('Oportunidades', [('O1', 'Segmento sin competidores directos (rivalidad)'), ('O2', 'Vía formal para probar (legal)'),
+                           ('O3', 'Gasto alto en un parque que se conserva'), ('O4', 'Componentes maduros a escala (tecnológico)'),
+                           ('O5', 'Metas climáticas sin solución al auto en uso')]) +
+   _cuad('Amenazas', [('A1', 'Sin norma no hay venta ni certificado (legal)'), ('A2', 'Vía abierta a entrantes: Movener, Reborn'),
+                      ('A3', 'Sustitutos sin riesgo regulatorio e inercia'), ('A4', 'Kit importado; dólar y litio al alza'),
+                      ('A5', 'Economía en contracción (económico)'), ('A6', 'Escasez de técnicos de alta tensión')]) + '</div>',
+   'Fuente: Elaboración propia. Entre paréntesis, la herramienta de origen.')
+
+ax('A55', 'Cruce FODA: once estrategias', '¿De qué cruce sale cada estrategia?', ['cruce', 'FODA', 'Weihrich', 'TOWS', 'estrategias', 'FO', 'FA', 'DO', 'DA', 'temas'],
+   T(['N°', 'Estrategia', 'Cruce', 'Tema'], [
+       ('FO1', 'Calibrar primero los modelos más frecuentes del alto kilometraje', 'F1, F2 · O1, O3', 'Acceso comercial'),
+       ('FO2', 'Proyecto experimental y sus resultados para la norma', 'F1, F3 · O2', 'Habilitación formal'),
+       ('FO3', 'Licenciar el método a talleres de regiones, con norma', 'F2, F4 · O1, O2', 'Conocimiento y escala'),
+       ('FA1', 'Mismo auto, sin enchufe ni límite de antigüedad; ahorro frente a cuota', 'F1, F3 · A3', 'Acceso comercial'),
+       ('FA2', 'Validar a cada técnico antes de la alta tensión', 'F4 · A6', 'Conocimiento y escala'),
+       ('FA3', 'Calibraciones como secreto empresarial; retener técnicos', 'F2 · A2', 'Conocimiento y escala'),
+       ('FA4', 'Convenios con aseguradora y planta de revisión técnica', 'F3 · A1', 'Habilitación formal'),
+       ('DO1', 'Medir con línea base y un tercero antes de comunicar', 'D1 · O2', 'Conocimiento y escala'),
+       ('DO2', 'Cuotas con procesador de pagos, sin crédito propio', 'D3 · O3', 'Acceso comercial'),
+       ('DO3', 'Procedimiento común de calibración', 'D2 · O4', 'Conocimiento y escala'),
+       ('DA1', 'Licitación, precio fijo por doce meses y cobertura cambiaria', 'D3 · A4', 'Acceso comercial')],
+     anchos=['7%', '57%', '16%', '20%']),
+   'Fuente: Elaboración propia con base en Weihrich (1982) y Kaplan y Norton (2004).')
+
+# Curva de Bass dibujada con la fórmula (forma, no cifras): central y contraste bajo.
+def _bass_svg(w=820, h=470):
+    import math
+    x0, x1, y0, y1, T_ = 70, w - 20, h - 70, 30, 15
+    def F(t, p, q): return (1 - math.exp(-(p + q) * t)) / (1 + q / p * math.exp(-(p + q) * t))
+    def pts(fn):
+        return ' '.join(f'{x0 + (x1 - x0) * t / T_:.1f},{y0 - (y0 - y1) * fn(t):.1f}' for t in [i / 10 for i in range(0, T_ * 10 + 1)])
+    nuevas = [F(t + .1, .03, .38) - F(t, .03, .38) for t in [i / 10 for i in range(0, T_ * 10)]]
+    mx = max(nuevas)
+    camp = ' '.join(f'{x0 + (x1 - x0) * (i / 10) / T_:.1f},{y0 - (y0 - y1) * .55 * v / mx:.1f}' for i, v in enumerate(nuevas))
+    return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="overflow:visible">'
+            f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" stroke="var(--fg)" stroke-width="2"/>'
+            f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" stroke="var(--fg)" stroke-width="2"/>'
+            f'<polyline points="{camp}" fill="none" stroke="var(--mu)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>'
+            f'<polyline points="{pts(lambda t: F(t, .0026, .53))}" fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="14 10"/>'
+            f'<polyline points="{pts(lambda t: F(t, .03, .38))}" fill="none" stroke="var(--ac)" stroke-width="5"/>'
+            f'<text x="{x0 - 14}" y="{y1 + 8}" text-anchor="end" style="font:500 22px ArchivoC,sans-serif;fill:var(--mu)">m</text>'
+            f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="var(--ln)" stroke-width="1.5" stroke-dasharray="6 6"/>'
+            f'<text x="{x1}" y="{y0 + 40}" text-anchor="end" style="font:400 22px Archivo,sans-serif;fill:var(--mu)">tiempo →</text>'
+            + ''.join(f'<line x1="{x0 + 24}" y1="{y1 + 38 + k * 36}" x2="{x0 + 70}" y2="{y1 + 38 + k * 36}" stroke="{c}" stroke-width="{sw}"{da}/>'
+                      f'<text x="{x0 + 82}" y="{y1 + 46 + k * 36}" style="font:500 22px Archivo,sans-serif;fill:var(--fg)">{t}</text>'
+                      for k, (c, sw, da, t) in enumerate([('var(--ac)', 5, '', 'Acumulada, central'), ('var(--fg)', 3, ' stroke-dasharray="14 10"', 'Acumulada, contraste bajo'),
+                                                          ('var(--mu)', 3, ' stroke-dasharray="2 8" stroke-linecap="round"', 'Nuevas por período, central')]))
+            + '</svg>')
+ax('A56', 'Modelo de Bass', '¿Cómo se reparte la adopción en el tiempo?', ['Bass', 'difusión', 'adopción', 'p', 'q', 'innovación', 'imitación', 'curva S', 'Sultan'],
+   '<div style="display:grid;grid-template-columns:820px 1fr;gap:56px;align-items:start">' + _bass_svg() +
+   T(['', 'Central', 'Contraste bajo'], [
+       ('p (innovación)', '0,03', '0,0026'),
+       ('q (imitación)', '0,38', '0,53'),
+       ('Origen', '213 aplicaciones (Sultan et al., 1990)', 'Híbridos en Chile, 2018–2025'),
+       ('Demanda', '807 → 2.212 autos al año', '≈ 1.100 atendibles en 5 años')], anchos=['26%', '40%', '34%']) + '</div>' +
+   NOTA('m = 22.561 · adopción en t ÷ no adoptantes = p + q × F(t) · instalaciones = mín(pedidos, dúos, kits): 44% a 57% de la demanda atendible'),
+   'Fuente: Elaboración propia con base en Bass (1969), Sultan, Farley y Lehmann (1990) y Massiani y Gohs. Curva ilustrativa.')
+
+ax('A57', 'Fórmulas de las tasas', '¿Cómo se calcula cada tasa?', ['fórmulas', 'CAPM', 'Ku', 'Ke', 'Kd', 'Fisher', 'Hamada', 'beta', 'WACC', 'VAN ajustado', 'Myers', 'pizarra'],
+   T(['Concepto', 'Fórmula', 'Con las cifras de Lumine'], [
+       ('Ku (CAPM, Sharpe)', 'Rf + βu × (Rm − Rf)', '2,63% + 1,03 × 5,33% = 8,13%'),
+       ('Premio (Rm − Rf)', 'Mercado maduro + riesgo país', '4,23% + 1,10% = 5,33%'),
+       ('βu ponderado', 'w × 1,13 + (1 − w) × 0,71', 'w = 76,8% (kit / ingreso) → 1,03'),
+       ('Kd real (Fisher)', '(1 + nominal) / (1 + inflación) − 1', '1,111 / 1,03 − 1 = 7,86%'),
+       ('βd', '(Kd − Rf) / (Rm − Rf)', '(7,86% − 2,63%) / 5,33% = 0,98'),
+       ('βl, Hamada general', 'βu + (βu − βd) × (1 − t) × D/P', '1,03 + 0,05 × 0,77 × 42,37% = 1,05'),
+       ('βl, Hamada clásico', 'βu × [1 + (1 − t) × D/P]', '1,03 × 1,326 = 1,37*'),
+       ('Ke', 'Rf + βl × (Rm − Rf)', '2,63% + 1,05 × 5,33% = 8,22%'),
+       ('WACC (referencia)', 'P/V × Ke + D/V × Kd × (1 − t)', '70,24% × 8,22% + 29,76% × 7,86% × 0,77 = 7,58%'),
+       ('VAN ajustado (Myers)', 'VAN puro + VP del ahorro tributario', '140,2 + 5,2 = $145,4 M')], anchos=['22%', '36%', '42%'], grande=True),
+   'Fuente: Elaboración propia con base en Damodaran (2026a y 2026b) y Banco Central de Chile (2026).' + PROPIO)
+
+ax('A58', 'Fórmulas del flujo', '¿Cómo se calcula cada indicador del flujo?', ['fórmulas', 'VAN', 'TIR', 'recuperación', 'cuota francesa', 'calendario', 'equilibrio', 'escudo tributario', 'pizarra'],
+   T(['Concepto', 'Fórmula', 'Con las cifras de Lumine'], [
+       ('VAN', 'Σ FCₜ / (1 + k)ᵗ', '$140,2 M a Ku · $144,6 M a Ke'),
+       ('TIR', 'Σ FCₜ / (1 + TIR)ᵗ = 0', '16,13% · 18,41% · signos − − + + + +'),
+       ('Recuperación', 'Año previo + saldo / flujo siguiente', '4 + 66,7 / 419,4 = 4,16'),
+       ('Recuperación descontada', 'Con los flujos descontados', '4 + 143,5 / 283,7 = 4,51'),
+       ('Calendario de inversiones', 'Σ desembolso × (1 + i)ⁿ', 'i = 1,0813^(1/12) − 1 = 0,65% al mes'),
+       ('Cuota francesa', 'D × Kd / [1 − (1 + Kd)⁻ⁿ]', '122,6 × 7,86% / [1 − 1,0786⁻⁵] = 30,6'),
+       ('Ahorro tributario', 't × intereses', '23% × 30,4 = 7,0 → a Kd: 5,2'),
+       ('Capital de trabajo', 'Compras antes de abrir + déficit máximo', '49,6 + 180,8 (mes 10) = 230,4'),
+       ('Valor de desecho contable', 'Valor libro + garantía', '54,1 + 3,6 = 57,7'),
+       ('Equilibrio', '(CF + D y A − aporte red) / margen ponderado', '60% Plus · 40% Esencial → 423 · 435')], anchos=['24%', '36%', '40%'], grande=True),
+   'Fuente: Elaboración propia con base en Sapag Chain et al. (2014). Millones de pesos.')
+
+ax('A59', 'Fórmulas del mercado', '¿Cómo se calcula cada cifra del mercado?', ['fórmulas', 'techo', 'muestra', 'costo por cotización', 'conversión', 'capacidad', 'razón de probabilidades', 'pizarra'],
+   T(['Concepto', 'Fórmula', 'Con las cifras de Lumine'], [
+       ('Techo de adopción (m)', 'Potencial × usa bencina × intención', '73.908 × 95,8% × 31,9% ≈ 22.561'),
+       ('Costo por cotización', 'Costo por clic ÷ conversión del clic', 'US$0,70 ÷ 7,52% × $984,49 = $9.164'),
+       ('Conversión a pedido', 'Mes 1 → mes 12', '15% (< 20,9%) → 30% (< 31,9%)'),
+       ('Capacidad', 'Autos al mes por dúo', '15 · 60% y 80% al partir · dúo nuevo sobre 80%'),
+       ('Instalaciones', 'mín(pedidos, capacidad, kits)', '2.850 = 12,6% del techo'),
+       ('Muestra aleatoria', 'n = z² × p × (1 − p) / e²', '1,96² × 0,25 / 0,05² = 384,2 → 385'),
+       ('Razón de probabilidades', 'Chances ≥ 4.000 km ÷ chances < 4.000 km', '2,59'),
+       ('Recuperación del cliente', 'Precio ÷ ahorro mensual', '$5.290.000 ÷ $153.286 = 34,5 meses')], anchos=['26%', '36%', '38%']),
+   'Fuente: Elaboración propia con base en INE (2025) y la encuesta del equipo, n = 196, 2026.')
+
+ax('A60', 'Variantes de las tasas', '¿Y con otro método o con otra tasa?', ['variantes', 'Hamada clásico', 'recargo', 'autopartes', 'riesgo país', 'WACC', 'tasa', 'otro método'],
+   T(['Variante', 'Resultado', 'Caso base'], [
+       ('Hamada clásico*', 'βl 1,37 · Ke 9,93% · VAN del socio ≈ $115 M', 'βl 1,05 · Ke 8,22% · $144,6 M'),
+       ('Kd sin recargo', 'Kd 4,95% · βd 0,44* · βl 1,23* · Ke 9,17%*', 'Kd 7,86% · βd 0,98 · Ke 8,22%'),
+       ('Solo autopartes', 'Ku 8,65%', 'Ku 8,13%'),
+       ('Riesgo país sin beta*', 'Ku 8,10%', 'Ku 8,13%'),
+       ('Ku de 10%*', 'VAN puro ≈ $102,5 M', '$140,2 M'),
+       ('WACC de 7,58%*', 'VAN puro ≈ $152 M', 'VAN ajustado $145,4 M'),
+       ('TIR del flujo puro', 'VAN = 0 a 16,13%', 'Ku 8,13%')], anchos=['24%', '42%', '34%']),
+   'Fuente: Elaboración propia.' + PROPIO)
+
+ax('A61', 'Variantes del flujo', '¿Y si cambia un supuesto del flujo?', ['variantes', 'valor de desecho', 'recuperaciones', 'proyecto experimental', 'desfase', 'umbral', 'pago contra embarque'],
+   T(['Variante', 'Resultado', 'Caso base'], [
+       ('Sin recuperaciones del año 5', 'VAN puro −$14,4 M · socio −$9,4 M', 'Recuperaciones $228,5 M'),
+       ('Desecho económico*', '≈ $2.200 M', 'Contable $57,7 M'),
+       ('Con el proyecto experimental', 'Inversión $443,8 M · VAN $104,9 M', '$402,1 M · $140,2 M'),
+       ('Capital de trabajo por desfase, 60 días*', '≈ $194 M', 'Déficit máximo $180,8 M'),
+       ('Pago contra embarque 5 años', 'VAN puro $118,7 M · +$27,1 M el año 2', '$140,2 M'),
+       ('Toda la preapertura en enero', '+$7,2 M', 'Escalonada +$2,7 M'),
+       ('VAN puro = 0', 'Kit +2,3% (≈ $75.000) · precio −1,96% · dólar ≈ +$30', 'Kit $3,23 M · tope $3,31 M'),
+       ('Equilibrio', '423 el año 1 · 435 el año 2', '270 · 505 instalaciones')], anchos=['30%', '42%', '28%']),
+   'Fuente: Elaboración propia. Millones de pesos.' + PROPIO)
+
+def _paso(cuando, que, ac=False):
+    return (f'<div style="border-top:5px solid {"var(--ac)" if ac else "var(--fg)"};padding-top:14px">'
+            f'<p style="font:700 34px/1.1 ArchivoC,sans-serif;color:{"var(--ac)" if ac else "var(--fg)"}">{cuando}</p>'
+            f'<p style="font:400 24px/1.3 Archivo,sans-serif;color:var(--fg);margin-top:8px">{que}</p></div>')
+def _lista(nombre, items):
+    return (f'<div><p style="font:500 24px ArchivoSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);border-bottom:2px solid var(--fg);padding-bottom:6px">{nombre}</p>'
+            + ''.join(f'<p style="font:400 24px/1.3 Archivo,sans-serif;padding:8px 0;border-bottom:1px solid var(--ln)">{i}</p>' for i in items) + '</div>')
+ax('A62', 'Ruta crítica de la preapertura', '¿Por qué la preapertura dura seis meses?', ['ruta crítica', 'dinamómetro', 'preapertura', 'Gantt', 'plazo', 'atraso', 'seis meses'],
+   '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:22px">' +
+   _paso('Mes −5', 'Orden del dinamómetro, 10% de anticipo', True) + _paso('6 a 8 sem.', 'Fabricación a pedido') + _paso('27 días', 'Flete marítimo a San Antonio') +
+   _paso('≈ 1 sem.', 'Aduana y traslado') + _paso('2 meses', 'Instalar y calibrar') + _paso('Julio 2028', 'Apertura del taller', True) + '</div>'
+   '<div style="position:relative;height:56px;margin-top:14px"><div style="position:absolute;left:0;width:calc(66.6% - 14px);top:8px;height:16px;border:2px solid var(--ac);border-top:0"></div>'
+   '<p style="position:absolute;left:0;width:calc(66.6% - 14px);top:26px;text-align:center;font:700 26px ArchivoC,sans-serif;color:var(--ac)">11 a 13 semanas desde la orden</p></div>'
+   '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:22px">' +
+   _lista('En paralelo', ['Habilitación del local', 'Autorización sanitaria de la bodega', 'Kits: pedidos los dos últimos meses']) +
+   _lista('Personas', ['Responsable Técnico: mes 1', 'Ingeniería de Calibración: mes 3', 'Dos técnicos: dos meses antes']) +
+   _lista('Fuera de Lumine', ['Norma para sistemas aditivos', 'Autorización del taller', 'Atraso de la norma: posterga, no cambia el VAN']) + '</div>',
+   'Fuente: Elaboración propia con plazos de proveedores de noviembre de 2026. Mes −5: enero de 2028.')
+
+ax('A63', 'Recorridos de coherencia', '¿De dónde sale cada meta y dónde pesa en el flujo?', ['coherencia', 'recorrido', 'meta', 'CMI', 'FODA', 'flujo', 'hilo', 'F1', 'F2', 'F3', 'C2', 'A2'],
+   T(['Meta del CMI', 'Origen', 'Dónde se ejecuta', 'En el flujo'], [
+       ('F2 · kit hasta $3,23 M (alerta $3,31 M)', 'D3 × A4 → DA1', 'Abastecimiento: precio fijo y forward', 'Kit 76,8% del ingreso; $3,31 M: VAN puro = 0'),
+       ('C2 · 80% con ahorro sobre el límite', 'D1 × O2 → DO1', 'Posventa: informe a tres meses', 'Conversión → instalaciones (inductor de F1)'),
+       ('F3 · 3, 8 y 16 talleres', 'F2, F4 × O1, O2 → FO3', 'Ansoff: diversificación relacionada', 'Red: $24,1 · $52,8 · $97,0 M'),
+       ('A2 · técnicos válidos al 100%', 'F4 × A6 → FA2', 'Lumine Habilita', '15 autos al mes por dúo → capacidad'),
+       ('F1 · VAN > 0; equilibrio año 2', 'Cima del mapa', 'Teoría de evaluación', '$140,2 M · 505 frente a 435')], anchos=['29%', '19%', '25%', '27%']) +
+   NOTA('Hilo: alza → segmento · PESTEL y Porter → O y A · cadena → F y D · cruce → 11 estrategias, 3 temas · CMI · planes → flujo'),
+   'Fuente: Elaboración propia con base en Kaplan y Norton (2004) y Weihrich (1982).')
+
+ax('A64', 'Estimador de ahorro', '¿Cómo se estimó el ahorro?', ['estimador', 'simulador', 'Willans', 'FASTSim', 'aprendizaje automático', 'conductores sintéticos', 'validación', 'cobertura'],
+   T(['Perfil', 'Esencial', 'P10 a P90', 'Plus', 'P10 a P90'], [
+       ('Colectivo', '14,5%', '13,1% a 15,9%', '18,0%', '16,4% a 19,5%'),
+       ('Aplicación', '12,2%', '11,0% a 13,9%', '14,9%', '13,4% a 16,5%'),
+       ('Particular', '11,8%', '10,2% a 13,0%', '14,1%', '12,5% a 15,7%')], num=(1, 2, 3, 4)) +
+   T(['Etapa', 'Dato'], [
+       ('Simulador', '1.300 kg · línea de Willans contra FASTSim, error 3,4% · asistencia bajo 70 km/h'),
+       ('Conductores', '300 sintéticos (100 por perfil) · 1.037 tramos con GPS y 32 ciclos estándar'),
+       ('Validación', '45 jornadas de 21 vehículos: error 1,1 → 2,0 puntos · cobertura del intervalo de 80%: 33% → 78%'),
+       ('Alternativas', 'Datos del fabricante · ICCT · prueba en ruta (proyecto experimental)')], anchos=['18%', '82%']).replace('<table class="tabla', '<table style="margin-top:26px" class="tabla', 1),
+   'Fuente: Elaboración propia. Ahorro mediano simulado, sin medición en autos chilenos.')
+
+_MET = ['Herramienta', 'Supuesto clave', 'Alternativas']
+_AM = ['26%', '34%', '40%']
+ax('A65', 'Métodos de la estrategia', '¿Por qué esa herramienta y no otra? (estrategia)', ['métodos', 'alternativas', 'supuestos', 'teoría', 'autores', 'por qué no'],
+   T(_MET, [
+       ('PESTEL ponderado', 'Pesos y puntajes por juicio', 'PEST · STEEPLE · matriz EFE (David)'),
+       ('Cinco fuerzas (Porter)', 'Industria definida; fuerzas estables', 'Grupos estratégicos · red de valor'),
+       ('Factores críticos (Grant)', 'Reglas comunes antes de operar', 'Perfil competitivo (David)'),
+       ('Cadena de valor (Porter)', 'Actividades separables', 'Recursos (Grant) · tienda de valor'),
+       ('FODA cruzado (Weihrich)', 'Interno controlable; externo no', 'FODA simple · PEYEA · interna-externa'),
+       ('Genérica (Porter)', 'Costo y diferenciación no se combinan', 'Reloj de Bowman · océano azul'),
+       ('VRIO (Barney)', 'Recursos heterogéneos e inmóviles', 'Clasificación de Grant'),
+       ('CMI (Kaplan y Norton)', 'Causa y efecto como hipótesis', 'Tableau de bord · OKR'),
+       ('Canvas (Osterwalder)', 'Describe; no evalúa ni proyecta', 'Lean Canvas (Maurya)')], anchos=_AM, grande=True),
+   F_AUT)
+
+ax('A66', 'Métodos del mercado', '¿Por qué esa herramienta y no otra? (mercado)', ['métodos', 'alternativas', 'supuestos', 'Lambin', 'Bass', 'muestreo', 'precio', 'por qué no'],
+   T(_MET, [
+       ('Segmentación (Lambin)', 'Segmentos medibles, accesibles, distintos', 'A posteriori, por conglomerados'),
+       ('Ansoff', '«Existente»: autos que circulan', 'BCG · integración vertical'),
+       ('Posicionamiento', 'Beneficio y ocasión de uso', 'Calidad · ecológico · rostro conocido'),
+       ('Precio por valor (Nagle)', 'Piso: costo · techo: ahorro', 'Costo más margen · competencia'),
+       ('Escalera de precios', 'Puede anclar al alza', 'Van Westendorp · Gabor-Granger · conjunto'),
+       ('Bass', 'm fijo; compra única; p y q estables', 'Exponencial · logístico · Delphi'),
+       ('Tamaño (Sapag Chain)', 'Mínimo entre demanda y capacidad', 'Solo demanda · economías de escala'),
+       ('Muestreo por cuotas', 'Sin marco muestral: indicativo', 'Aleatorio (385) · estratificado'),
+       ('Intención declarada', 'Sobrestima la compra', 'Solo «definitiva y precio» · Juster')], anchos=_AM, grande=True),
+   F_AUT)
+
+ax('A67', 'Métodos de las finanzas', '¿Por qué ese método y no otro? (finanzas y operación)', ['métodos', 'alternativas', 'supuestos', 'CAPM', 'Hamada', 'Myers', 'Sapag', 'Mintzberg', 'por qué no'],
+   T(_MET, [
+       ('CAPM (Sharpe)', 'Solo premia el riesgo sistemático', 'Fama y French · APT · acumulación'),
+       ('Hamada, forma general', 'Deuda con riesgo (βd)', 'Hamada clásico · Miles y Ezzell'),
+       ('VAN ajustado (Myers)', 'Separa negocio y deuda', 'WACC: D/V fija, escudo inmediato'),
+       ('Capital de trabajo', 'Déficit acumulado máximo, mes a mes', 'Contable · período de desfase'),
+       ('Valor de desecho contable', 'Taller en marcha', 'Comercial · económico'),
+       ('Escenarios y sensibilidad', 'Sin probabilidades', 'Monte Carlo · opciones reales'),
+       ('Estructura simple (Mintzberg)', 'Empresa joven y pequeña', 'Funcional · burocracia profesional'),
+       ('Formación (Becker, Spencer)', 'Específica: la paga la empresa', 'Formación general'),
+       ('Carta Gantt', 'Duraciones conocidas; ruta crítica', 'PERT')], anchos=_AM, grande=True),
+   F_AUT)
+
 def FIG(nombre, alt):
     return f'<figure class="fig-anx"><img src="img/anexos/{nombre}.png" alt="{alt}"></figure>'
 
@@ -353,23 +601,23 @@ CORTO = {'A2': 'Proyecto experimental', 'A12': 'Encuesta: precio y pago'}
 
 # Índice por área (cada código aparece una vez).
 GRUPOS = [
- ('Estrategia e investigación', ['A51', 'A17', 'A18', 'A19', 'A20', 'A21', 'A46', 'A13', 'A22', 'A27', 'A25', 'A26']),
- ('Plan comercial', ['A45', 'A42', 'A3', 'A4', 'A49', 'A50', 'A14', 'A12', 'A5', 'A23', 'A24']),
- ('Operación y personas', ['A47', 'A2', 'A48', 'A9', 'A44', 'A28', 'A29', 'A43', 'A30', 'A11', 'A31', 'A32', 'A10']),
- ('Números', ['A1', 'A33', 'A34', 'A35', 'A36', 'A37', 'A15', 'A38', 'A7', 'A8', 'A39', 'A40', 'A6', 'A16', 'A41']),
+ ('Estrategia', ['A51', 'A17', 'A52', 'A18', 'A53', 'A19', 'A54', 'A55', 'A20', 'A13', 'A21', 'A46', 'A63', 'A65', 'A49', 'A50']),
+ ('Mercado e investigación', ['A22', 'A25', 'A26', 'A12', 'A27', 'A56', 'A23', 'A5', 'A3', 'A64', 'A42', 'A4', 'A14', 'A24', 'A45', 'A59', 'A66']),
+ ('Operación y personas', ['A47', 'A62', 'A2', 'A48', 'A9', 'A44', 'A28', 'A29', 'A1', 'A15', 'A43', 'A30', 'A11', 'A31', 'A32', 'A10']),
+ ('Números', ['A33', 'A34', 'A35', 'A36', 'A37', 'A38', 'A39', 'A40', 'A7', 'A57', 'A8', 'A58', 'A6', 'A16', 'A41', 'A60', 'A61', 'A67']),
 ]
 
 # Preguntas tipo del cuestionario de Integrador II y el anexo que las respalda.
 PREGUNTAS_TIPO = [
- ('Análisis estratégico', '1 y 2', 'Herramientas del macro y microentorno', 'A17'),
+ ('Análisis estratégico', '1 y 2', 'Herramientas del macro y microentorno', 'A17 y A52'),
  ('Análisis estratégico', '3 y 4', 'Cinco fuerzas y atractivo de la industria', 'A18'),
  ('Análisis estratégico', '5', 'Cadena de valor', 'A19'),
- ('Análisis estratégico', '6', 'FODA', 'lámina 10'),
+ ('Análisis estratégico', '6', 'FODA y su cruce', 'lámina 10, A54 y A55'),
  ('Análisis estratégico', '7 a 11', 'Estrategia genérica y ventaja competitiva', 'A13 y A20'),
  ('Análisis estratégico', '12 a 15', 'Control estratégico, Cuadro de Mando Integral y mapa estratégico', 'A21 y A46'),
  ('Modelo de negocios', '16 a 24', 'Lienzo, propuesta de valor, recursos, costos y canales', 'lámina 12 y A51'),
  ('Plan de marketing', '25 a 29 y 34', 'Segmentación y perfil de clientes', 'A22'),
- ('Plan de marketing', '30 y 31', 'Demanda y pronóstico de ventas', 'A23 y A5'),
+ ('Plan de marketing', '30 y 31', 'Demanda y pronóstico de ventas', 'A23, A5 y A56'),
  ('Plan de marketing', '33', 'Matriz de Ansoff y posicionamiento', 'A49 y A50'),
  ('Plan de marketing', '35 y 37', 'Indicadores de marketing', 'A21'),
  ('Plan de marketing', '36', 'Mix de marketing', 'lámina 24 y A4'),
@@ -378,7 +626,7 @@ PREGUNTAS_TIPO = [
  ('Investigación de mercados', '42 a 49', 'Población, muestra, error y trabajo de campo', 'A25'),
  ('Investigación de mercados', '48 y 50', 'Gráficos e hipótesis', 'lámina 19 y A26'),
  ('Investigación de mercados', '51', 'Entrevistas a expertos', 'láminas 15 y 16'),
- ('Investigación de mercados', '52 a 54', 'Mercado potencial, meta y demanda', 'A27'),
+ ('Investigación de mercados', '52 a 54', 'Mercado potencial, meta y demanda', 'A27 y A59'),
  ('Plan de operaciones', '56 y 57', 'Flujo operacional y equipamiento del taller', 'A48 y A28'),
  ('Plan de operaciones', '58', 'Rendimiento operacional', 'A21, A9 y A44'),
  ('Plan de operaciones', '59 y 60', 'Presupuesto e inversión de operaciones', 'A29 y A28'),
@@ -388,14 +636,19 @@ PREGUNTAS_TIPO = [
  ('Plan de recursos humanos', '68', 'Presupuesto de recursos humanos', 'A32'),
  ('Plan financiero', '69, 102 y 105', 'Flujo de caja, flujo puro y financiado', 'A38 y A36'),
  ('Plan financiero', '70', 'VAN, TIR y período de recuperación', 'A39'),
- ('Plan financiero', '71 a 77 y 101', 'Tasas, CAPM, WACC y beta', 'A7'),
+ ('Plan financiero', '71 a 77 y 101', 'Tasas, CAPM, WACC y beta', 'A7, A57 y A60'),
  ('Plan financiero', '78, 88, 97 y 100', 'Financiamiento y estructura de capital', 'A8 y A38'),
  ('Plan financiero', '79', 'Punto de equilibrio', 'A40'),
- ('Plan financiero', '80', 'Sensibilizaciones', 'A16 y A6'),
+ ('Plan financiero', '80', 'Sensibilizaciones', 'A16, A6 y A61'),
  ('Plan financiero', '81 a 83 y 103', 'Depreciación y valor de desecho', 'A35'),
- ('Plan financiero', '84 a 87 y 104', 'Inversión inicial y su calendario', 'A33 y A34'),
+ ('Plan financiero', '84 a 87 y 104', 'Inversión inicial y su calendario', 'A33, A34 y A62'),
  ('Plan financiero', '90 a 92', 'Capital de trabajo', 'A37 y A15'),
  ('Plan financiero', '93 y 99', 'Costos variables y EBITDA', 'A36 y A1'),
  ('Plan financiero', '94 y 95', 'Supuestos de demanda y crecimiento', 'A23 y A44'),
  ('Plan financiero', '74, 96, 98 y 106', 'Riesgo, inflación y dólar', 'A41'),
+ ('Teoría y método', '', '¿Por qué esa herramienta y no otra?', 'A65, A66 y A67'),
+ ('Teoría y método', '', '¿Y con otro método o supuesto?', 'A60 y A61'),
+ ('Teoría y método', '', 'Fórmulas para la pizarra', 'A57, A58 y A59'),
+ ('Teoría y método', '', 'Recorrido de una meta, del FODA al flujo', 'A63'),
+ ('Teoría y método', '', 'Estimador de ahorro', 'A64 y A3'),
 ]

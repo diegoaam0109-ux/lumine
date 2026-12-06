@@ -84,7 +84,7 @@ h2{margin-top:44px;font-size:22px;padding-bottom:6px;border-bottom:2px solid #11
     h += '<h2>Preguntas tipo de la comisión: qué anexo abrir</h2><p class="resumen">Números del cuestionario de preguntas tipo de Integrador II. Con la tecla P se busca el anexo por palabra.</p><ul class="lista">';
     let area = '';
     D.tipo.forEach(x => { if (x.area !== area) { h += '<li class="q" style="border-bottom:2px solid #111;padding-top:18px">' + x.area + '</li>'; area = x.area; }
-      h += '<li>Preguntas ' + x.n + ': ' + x.tema + ' <b>→ ' + x.anexo + '</b></li>'; });
+      h += '<li>' + (x.n ? 'Preguntas ' + x.n + ': ' : '') + x.tema + ' <b>→ ' + x.anexo + '</b></li>'; });
     h += '</ul>';
   }
   m.innerHTML = h;

@@ -504,7 +504,7 @@ body{font-family:Archivo,sans-serif}
 .organi .o2 p{font:400 28px/1.25 Archivo,sans-serif;border:1.5px solid var(--ln);padding:10px 16px;margin-bottom:12px;background:#fff}
 .organi .o2 small{display:block;font-size:24px;color:var(--mu)}
 .idx-g{position:absolute;font:500 24px ArchivoSC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);border-bottom:2px solid var(--fg);padding-bottom:6px}
-.idx-e{position:absolute;height:40px;font:400 24px/40px Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--ln)}
+.idx-e{position:absolute;height:38px;font:400 24px/38px Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--ln)}
 .idx-e b{font:700 24px ArchivoC,sans-serif;color:var(--ac);display:inline-block;width:56px}
 .tabla.t28 td{font-size:28px;padding:11px 12px}
 /* 4 · gasto según kilómetros */
