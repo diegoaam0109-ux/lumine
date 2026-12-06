@@ -94,7 +94,10 @@
       $('sclk').textContent = fmt(elapsed) + (plan ? ' / ' + fmt(plan) : '');
       $('sclk').classList.toggle('over', plan > 0 && elapsed > plan);
     }, 250);
-    show(cur); send({type: 'hello'});
+    /* Saludo cada segundo: si la presentación se recarga, pierde la referencia a esta ventana y la recupera con
+       el próximo saludo, así el guion no queda en otra lámina. */
+    show(cur); send({type: 'hello', deck: location.pathname});
+    setInterval(() => send({type: 'hello', deck: location.pathname, visto: true}), 1000);
     return;
   }
 
@@ -122,7 +125,7 @@
     const f = scene?.querySelector('iframe.slide-frame');
     if (f?.contentWindow) f.contentWindow.postMessage({lumine: {type: 'frag', n: frag}}, '*');
   }
-  let zoom = false, laser = false, returnOrigin = null;
+  let zoom = false, laser = false, returnOrigin = null, returnFrag = 0;
   const cached = new Map();
   const preload = i => { if (D.slides[i]?.img && !cached.has(i)) { const img = new Image(); img.src = D.slides[i].img; cached.set(i, img); } };
   const place = (el, b) => Object.assign(el.style, {left: b.x + '%', top: b.y + '%', width: b.w + '%', ...(b.h ? {height: b.h + '%'} : {})});
@@ -141,6 +144,9 @@
       const v = document.createElement('video');
       Object.assign(v, {src, muted: true, loop: !intro, playsInline: true, autoplay: true, preload: 'auto'});
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      /* Si el video no carga o no se puede reproducir, no queda un rectángulo negro: se retira y se ve la lámina que
+         tiene debajo (con su imagen fija); si era la apertura, la presentación sigue en la lámina 1. */
+      v.addEventListener('error', () => { if (intro) { if (scene === layer && cur < 0) go(0); } else v.remove(); });
       if (intro) { v.className = 'intro-video'; v.onended = () => { if (scene === layer && cur < 0) go(0); }; }
       else {
         place(v, D.slides[i].video.box);
@@ -184,13 +190,13 @@
     }
     return layer;
   }
-  function go(i, {push = true, jump = false, immediate = false, fromEnd = false} = {}) {
+  function go(i, {push = true, jump = false, immediate = false, fromEnd = false, paso = null} = {}) {
     if (transition?.abandon) transition.abandon(); else finishTransition();
     i = clamp(i);
     if (scene && cur === i) { if (i < 0) { const v = scene.querySelector('video'); v.currentTime = 0; v.play().catch(() => {}); } return; }
     setZoom(false);
     const prev = cur, old = scene, prevFrag = frag;
-    frag = fromEnd ? steps(i) : 0;
+    frag = fromEnd ? steps(i) : Math.min(paso ?? 0, steps(i));
     old?.querySelectorAll('video').forEach(v => v.pause());
     cur = i; scene = makeScene(i); frame.insertBefore(scene, canvas);
     scene.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
@@ -212,7 +218,9 @@
         if (scene !== next) { dispose(next); return; }
         reveal(old, prev, i, jump, immediate);
       };
-      timer = setTimeout(start, 1500);
+      /* Una carga lenta no deja la pantalla vacía: la anterior sigue a la vista hasta que la nueva cargó.
+         Solo si en 15 s no llega el evento «load» se muestra igual, para no quedar detenidos. */
+      timer = setTimeout(start, 15000);
       embedded.addEventListener('load', () => requestAnimationFrame(start), {once: true});
       /* Mientras carga, otra tecla no la fuerza a la vista: si llega una navegación nueva,
          se descarta esta lámina y la anterior sigue visible como punto de partida. */
@@ -282,10 +290,12 @@
   document.addEventListener('fullscreenchange', () => document.body.classList.toggle('is-fs', !!document.fullscreenElement));
   function openSpeaker() { speakerWin = window.open(location.pathname + '?orador#' + (cur + 1), 'lumine-orador', 'width=1280,height=800'); }
   window.addEventListener('message', e => {
-    if (!speakerWin || e.source !== speakerWin) return;
     const m = e.data?.lumine;
+    /* Ventana del orador abierta antes de recargar: se reconoce por su saludo (misma presentación) y se reconecta. */
+    if (m?.type === 'hello' && m.deck === location.pathname && e.source && e.source !== speakerWin && (!speakerWin || speakerWin.closed)) { speakerWin = e.source; notifySpeaker(); return; }
+    if (!speakerWin || e.source !== speakerWin) return;
     if (m?.type === 'step' && [-1, 1].includes(m.d)) step(m.d);
-    if (m?.type === 'hello') notifySpeaker();
+    if (m?.type === 'hello' && !m.visto) notifySpeaker();
     if (m?.type === 'key') {
       if (m.key === 'Home') go(-1, {jump: true});
       if (m.key === 'End') go(D.mainSlides - 1, {jump: true});
@@ -378,7 +388,7 @@
   }
   function openQuestions() {
     finishTransition(); setZoom(false); setLaser(false); document.body.classList.remove('show-help');
-    if (returnOrigin === null) returnOrigin = cur;
+    if (returnOrigin === null) { returnOrigin = cur; returnFrag = frag; }
     search.value = ''; dialog.showModal(); filter(); search.focus();
   }
   function choose(index) {
@@ -387,7 +397,8 @@
   }
   function returnFromQuestions() {
     if (dialog.open) dialog.close();
-    if (returnOrigin !== null) { const origin = returnOrigin; returnOrigin = null; go(origin, {jump: true}); notifySpeaker(); }
+    /* Vuelve a la lámina de origen con los mismos pasos a la vista que tenía al abrir el anexo. */
+    if (returnOrigin !== null) { const origin = returnOrigin; returnOrigin = null; go(origin, {jump: true, paso: returnFrag}); notifySpeaker(); }
     frame.focus({preventScroll: true});
   }
   search.addEventListener('input', filter);
@@ -413,7 +424,7 @@
   function cancelarTecleo() { tecleo = ''; $('jump').style.display = 'none'; }
   function abrirAtajo(n) {
     cancelarTecleo();
-    if (returnOrigin === null) returnOrigin = cur;
+    if (returnOrigin === null) { returnOrigin = cur; returnFrag = frag; }
     go(n - 1, {jump: true}); notifySpeaker();
   }
   function atajo(lower) {

@@ -316,6 +316,11 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   todos los pasos visibles y falla si dos textos se tapan; se corre antes de cada publicación. En la misma pasada: grilla de la
   encuesta (18) de 14 × 14 (las 5 descartadas solo en la leyenda, sin un cuadro suelto), etiquetas de una línea en 6, 24 y 27, rótulo
   del eje con aire en 23 y la cifra del año 0 separada de su rótulo en 34 y 38 (misma escala en ambos flujos).
+- Auditoría externa (Codex, 06-12), verificada en el código antes de corregir: con carga lenta (>1,5 s) la pantalla quedaba vacía;
+  al volver de un anexo se perdían los pasos mostrados; al recargar, la ventana del orador quedaba desconectada; un video fallido
+  quedaba negro. Los cuatro se corrigieron en el motor (vale para las cuatro presentaciones) y `engine/tests/robustez.cjs` los
+  prueba (con el motor anterior falla en los cuatro). Recomendación para el ensayo final: desde el paquete sin conexión, con el
+  Wi-Fi apagado, el PDF abierto de respaldo y el notebook, proyector y clicker reales.
 - Ansoff (lámina 23, 30-11): «relacionada» y «Red Lumine, año 3» en dos líneas dentro de su casilla; la flecha termina antes del rótulo.
 - Portada (Diego, 29-11): título LUMINE MOTORS y «Tu mismo auto, ahora híbrido.» de subtítulo, sin la frase descriptiva. Se le
   advirtió que la guía (slide 1) pide una frase de 15 a 20 palabras con el tipo de solución y el problema; el equipo prefirió la
