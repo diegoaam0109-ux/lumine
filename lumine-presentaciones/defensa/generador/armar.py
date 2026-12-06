@@ -949,7 +949,7 @@ anexo('A4', 'Precio, cuota y recuperación', '¿En cuánto tiempo se paga el kit
       'Fuente: Elaboración propia; crédito de consumo a 24,6% anual (octubre de 2026); ahorro simulado; bencina a $1.538,9 y 10 km por litro (supuesto del equipo).')
 anexo('A5', 'Embudo y conversión', '¿De dónde sale la conversión y cuánto cuesta captar?', ['conversión', 'embudo', 'cotización', 'pauta', 'demanda'],
       kpis([('$10.000', 'por cotización: US$0,70 por clic ÷ 7,52% de conversión × $984,49 = $9.164, redondeado al alza'),
-            ('15% → 30%', 'conversión de cotización a pedido, del primer mes al mes 12'), ('$700.000 → $1.500.000', 'pauta mensual, desde el décimo mes'),
+            ('15% → 30%', 'conversión de cotización a pedido, del mes 1 al 12; bajo 20,9% (con certeza) y 31,9% (definitiva y precio aceptado)'), ('$700.000 → $1.500.000', 'pauta mensual, desde el décimo mes'),
             ('15 autos', 'al mes por dúo; un dúo nuevo cuando los pedidos superan el 80% de la capacidad')]),
       'Fuente: Elaboración propia con base en el costo por clic publicado para Chile y el libro de cálculo del pronóstico.')
 anexo('A6', 'Escenarios completos', '¿Qué variable es la más sensible?', ['escenarios', 'sensibilidad', 'VAN', 'TIR', 'pesimista', 'optimista'],
@@ -998,7 +998,7 @@ anexo('A11', 'Lumine Habilita: niveles', '¿Cómo se forma y valida un técnico?
       '<p class="leyenda" style="margin-top:22px;max-width:none">39 competencias en 13 módulos. Seguridad con evaluador externo y 100% de aprobación; nivel 3 tras 90 días de trabajo observado.</p>',
       'Fuente: Elaboración propia con base en DGUV (2021). Information 209-093. Horas del kit: estimación del equipo.')
 anexo('A12', 'Encuesta: precio y forma de pago', '¿Cuánto pagarían y cómo?', ['encuesta', 'precio', 'disposición a pagar', 'pago', 'crédito', 'cuotas'],
-      kpis([('53 de 194', 'aceptaron $5.990.000'), ('47 de 194', 'aceptaron $4.990.000 tras rechazar el primero'), ('94 de 194', 'rechazaron ambos'),
+      kpis([('53 de 194', 'aceptaron $5.990.000 · 27%'), ('47 de 194', 'aceptaron $4.990.000 tras rechazar el primero · 52% acepta $4.990.000 o más'), ('94 de 194', 'rechazaron ambos'),
             ('50 · 39 · 22', 'de 111 de uso laboral: crédito bancario, cuotas con tarjeta, contado')]),
       F_ENC + ' Escalera de precios descendente, que puede anclar al alza.')
 anexo('A13', 'Nombre de cada estrategia', '¿Cómo se llama la estrategia de…?', ['estrategia', 'precio', 'procesos', 'personas', 'segmentación', 'posicionamiento'],
@@ -1028,11 +1028,12 @@ anexo('A16', 'Sensibilidad de dos variables', '¿Qué pasa si cambian a la vez e
 
 from anexos_extra import ANEXOS as _EXTRA, GRUPOS, PREGUNTAS_TIPO, CORTO
 A.extend(_EXTRA)
+A.sort(key=lambda a: int(a['code'][1:]))  # A52 en adelante se escriben antes de las figuras A43 a A51
 _por = {a['code']: a for a in A}
 assert sorted(c for _, cs in GRUPOS for c in cs) == sorted(_por), 'índice incompleto'
 
 # ---------------------------------------------------------------- índice de anexos (lámina 42)
-IDX_TOP, IDX_X0, IDX_W, IDX_GAP, IDX_H, IDX_FILA = 300, 96, 402, 40, 46, 40
+IDX_TOP, IDX_X0, IDX_W, IDX_GAP, IDX_H, IDX_FILA = 296, 96, 402, 40, 46, 38
 idx = ''
 cajas = {}
 for c, (grupo, codes) in enumerate(GRUPOS):

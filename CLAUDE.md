@@ -321,6 +321,13 @@ artefacto. Si cambian las `DB_RULES` de Habilita, hay que volver a publicar la v
   quedaba negro. Los cuatro se corrigieron en el motor (vale para las cuatro presentaciones) y `engine/tests/robustez.cjs` los
   prueba (con el motor anterior falla en los cuatro). Recomendación para el ensayo final: desde el paquete sin conexión, con el
   Wi-Fi apagado, el PDF abierto de respaldo y el notebook, proyector y clicker reales.
+- Anexos como ayuda de memoria (Diego, 06-12, con el Word de preparación de la defensa, que no se sube): **los anexos no dan la
+  respuesta redactada**; muestran completo lo que hay que recordar (cifras, fórmulas con los números, códigos, autores, supuestos y
+  alternativas). Se sumaron A52 a A67: PESTEL, factores críticos, FODA con códigos y su cruce, Bass, fórmulas (tasas, flujo,
+  mercado), variantes de tasas y del flujo, ruta crítica, recorridos de coherencia, estimador y métodos con sus alternativas. Los
+  cálculos que no están en el informe van con «*» y se rehicieron con los flujos del informe (Hamada clásico, Ku de 10%, WACC,
+  desecho económico, desfase). A34 muestra la tasa del calendario: i = (1 + Ku)^(1/12) − 1 = 0,65% mensual. Índice en 4 columnas
+  de hasta 18 filas; anexos ordenados por número.
 - Ansoff (lámina 23, 30-11): «relacionada» y «Red Lumine, año 3» en dos líneas dentro de su casilla; la flecha termina antes del rótulo.
 - Portada (Diego, 29-11): título LUMINE MOTORS y «Tu mismo auto, ahora híbrido.» de subtítulo, sin la frase descriptiva. Se le
   advirtió que la guía (slide 1) pide una frase de 15 a 20 palabras con el tipo de solución y el problema; el equipo prefirió la
