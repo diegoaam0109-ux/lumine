@@ -140,3 +140,7 @@ ruta de 213 km en la parte superior) y el sistema tipográfico de la Fase 4. 41 
 - **Pruebas:** `node lumine-presentaciones/engine/tests/defensa.cjs` (recorre los 110 clics, orador, P y T, sin red) y
   `node lumine-presentaciones/engine/tests/solapes.cjs [desde] [hasta]` (con todos los pasos visibles, avisa si dos líneas de
   texto se montan; correrla antes de cada publicación).
+- **Robustez en la exposición:** una lámina que tarda en cargar no deja la pantalla vacía (la anterior sigue a la vista hasta
+  que la nueva cargó, con un tope de 15 s); volver de un anexo con Esc recupera los pasos que estaban a la vista; si se recarga la
+  presentación, la ventana del orador se reconecta sola (saludo cada segundo); un video que no carga se retira y deja ver la
+  lámina. Lo prueba `engine/tests/robustez.cjs [defensa|fase3|fase4|ia-aplicada]`.
